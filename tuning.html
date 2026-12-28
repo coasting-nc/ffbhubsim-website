@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to tune force feedback in LMU and RaceRoom · FFB-HUB</title>
+<meta name="description" content="Find a feel you like in Le Mans Ultimate or RaceRoom: which FFB-HUB profile to try, what to change first, and how to set your wheel&#x27;s own software.">
+<link rel="canonical" href="https://www.ffbhubsim.com/tuning.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FFB-HUB">
+<meta property="og:title" content="How to tune force feedback in LMU and RaceRoom · FFB-HUB">
+<meta property="og:description" content="Find a feel you like in Le Mans Ultimate or RaceRoom: which FFB-HUB profile to try, what to change first, and how to set your wheel&#x27;s own software.">
+<meta property="og:url" content="https://www.ffbhubsim.com/tuning.html">
+<meta property="og:image" content="https://www.ffbhubsim.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FFB-HUB, formerly lmuFFB: the FFB app for sim racing">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png">
+<link rel="preload" href="assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem('ffbhub-theme')==='dark')document.documentElement.setAttribute('data-dark','')}catch{}</script>
+</head>
+<body>
+<div class="band"><div class="wrap"><span>Enjoying FFB-HUB?</span><a class="btn small" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg><span class="long">Donate to support this app</span><span class="short">Donate</span></a></div></div>
+<div class="stripe amber plain" id="top"><div class="wrap">
+  <header class="top"><a class="brand" href="index.html" aria-label="FFB-HUB, home page"><img src="assets/logo.png" alt="" width="44" height="44"></a>
+    <nav aria-label="Main"><a href="index.html#why">Why FFB-HUB</a><a href="index.html#adjust">Adjust while driving</a><a href="index.html#setup">Quick setup</a><a href="guides.html" aria-current="true">Guides</a><a href="index.html#videos">Videos</a><a class="mail" href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact us</a></nav><a class="btn small give" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg>Donate</a><a class="ico" href="https://discord.gg/nSp5QFH2dX" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><button class="ico theme" type="button" aria-label="Dark theme"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 2.4a7.6 7.6 0 0 1 0 15.2z" fill="currentColor" stroke="none"/></svg></button></header>
+</div></div>
+<main><div class="guides read">
+<p class="up"><a href="guides.html">Guides</a></p>
+<h1>Tuning guide: how to find a feel you like</h1>
+<div class="intro"><blockquote>
+<p>Updated December 2026 (FFB-HUB 0.8.401). Written mostly for Le Mans Ultimate (LMU). For RaceRoom, the same steps apply, but its built-in profiles are still being improved; see <a href="#raceroom">RaceRoom</a>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Your safety:</strong> a force feedback wheel can move suddenly and hurt you. Read <a href="setup.html#your-safety">your safety</a> first. This guide describes options and what they cost; what you try is your decision.</p>
+</blockquote>
+<p><strong>Use this guide to find a feel you like:</strong> which profile to try, and what to change first. To look up a single control, use the <a href="effects.html">guide to every effect</a>.</p>
+<p><strong>Short version:</strong> set the game up as below, try the built-in profiles first, adjust a few sliders in the Easy view, and only then fine-tune single effects with the help of the <a href="troubleshooting.html">troubleshooting questions and answers</a> and the <a href="effects.html">guide to every effect</a>. You do not need to build a profile from zero: that takes many hours and is rarely better than a built-in with a few changes.</p></div>
+<details class="toc small"><summary>On this page</summary><ul><li><a href="#step-1-set-up-the-game-and-the-wheel-once">Step 1: set up the game and the wheel once</a></li><li><a href="#step-2-try-the-built-in-profiles">Step 2: try the built-in profiles</a></li><li><a href="#step-3-adjust-a-few-sliders-in-the-easy-view">Step 3: adjust a few sliders in the Easy view</a></li><li><a href="#step-4-fine-tune-remaining-issues-with-the-two-guides">Step 4: fine-tune remaining issues with the two guides</a></li><li><a href="#optional-building-a-profile-layer-by-layer">Optional: building a profile layer by layer</a></li><li><a href="#raceroom">RaceRoom</a></li></ul></details>
+<div class="cols"><nav class="toc" aria-label="On this page"><ul><li><a href="#step-1-set-up-the-game-and-the-wheel-once">Step 1: set up the game and the wheel once</a></li><li><a href="#step-2-try-the-built-in-profiles">Step 2: try the built-in profiles</a></li><li><a href="#step-3-adjust-a-few-sliders-in-the-easy-view">Step 3: adjust a few sliders in the Easy view</a></li><li><a href="#step-4-fine-tune-remaining-issues-with-the-two-guides">Step 4: fine-tune remaining issues with the two guides</a></li><li><a href="#optional-building-a-profile-layer-by-layer">Optional: building a profile layer by layer</a></li><li><a href="#raceroom">RaceRoom</a></li></ul></nav>
+<div class="doc">
+<section>
+<h2 id="step-1-set-up-the-game-and-the-wheel-once">Step 1: set up the game and the wheel once</h2>
+<p><strong>LMU:</strong></p>
+<ul>
+<li>With the default <strong>Shaft Torque</strong> source, <strong>LMU's own FFB settings do not change what you feel</strong>, so keep whatever you use when you drive without the app. You do not need to turn LMU's force feedback off or set its Strength to 0 %; older guides and videos said so, but it is out of date.</li>
+<li>Optional: if your LMU version has <strong>Use Constant Steering Force Effect</strong>, turning it off may avoid a short bump when you leave or enter the car.</li>
+<li><strong>If you have a Logitech wheel</strong> and feel no force from FFB-HUB, or a second force, turn off LMU's <strong>Use vendor specific Force Feedback</strong> and <strong>TRUEFORCE</strong>, then <strong>restart LMU</strong>.</li>
+<li>Enable <strong>400 Hz telemetry</strong> for a cleaner force (see the <a href="setup.html#installation--configuration">setup guide</a>), and run the game in <strong>Borderless</strong> mode or VR.</li>
+</ul>
+<p>The <a href="troubleshooting.html#which-in-game-ffb-settings-should-i-use-in-lmu">troubleshooting guide</a> explains what each LMU setting changes with FFB-HUB.</p>
+<p><strong>RaceRoom:</strong> keep your usual force feedback settings. With the app's <strong>Steer Torque Source</strong> on <strong>Steering Rack</strong> (recommended) they do not change what you feel. If two forces seem to fight, <a href="troubleshooting.html#the-wheel-feels-like-two-forces-are-fighting">turn RaceRoom's force feedback off</a>.</p>
+<h3 id="your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others">Your wheel's own software (Pit House, Fanatec, Simucube, Simagic, G HUB and others)</h3>
+<p>Everything the app sends passes through your wheel's own software before you feel it. Its settings change what the app's profiles feel like, so they are worth a few minutes. You do not have to change them; these are suggestions.</p>
+<ul>
+<li><strong>Choose where you set the strength; the choice is yours.</strong> The wheel software's strength and the app's <strong>Master Gain</strong> multiply: with both low (for example 35 % and 47 %), the strength is cut twice. What to weigh:
+<ul>
+<li><strong>Wheel software high, app lower:</strong> the wheel software's strength is often set high, at or near 100 %, to keep the wheel's full range and fine detail and to leave room before the hardest forces go flat. Then <strong>Master Gain</strong> is your everyday control. The cost: the strongest force the wheel can ever produce is then its full torque, which on a strong direct-drive wheel can be a sudden, very strong jolt in a crash, on a big kerb or if something goes wrong.</li>
+<li><strong>Wheel software lower:</strong> a lower strength (or a lower torque limit, where your wheel software has one) lowers the strongest force the wheel can produce, whatever the app or the game sends. Many owners of strong wheels choose this for safety. The cost: you may need a higher <strong>Master Gain</strong>, and on some wheels the finest vibrations get weaker.</li>
+<li>Whatever you choose, start low, raise the strength step by step, and keep your hands and thumbs where a sudden kick cannot hurt them. Follow your wheel maker's safety advice first.</li>
+</ul>
+</li>
+<li><strong>Keep the wheel software's own shaping light when you start.</strong> Its smoothing, damping, friction and inertia settings, and any equalizer, act on everything the app sends: the more of them, the softer and slower the app's cues feel. The built-in profiles are made for wheel software that is close to neutral. For the most detail, try damping, friction and inertia at 0 or very low. The cost: the wheel can move faster and swing more easily, so lower the strength before you try, and <a href="troubleshooting.html#should-i-turn-off-my-wheelbase-softwares-effects">go in small steps</a>. If you like some weight or damping from the wheel software, keep it, and expect to set the app's vibrations and kicks a little stronger.</li>
+<li><strong>Turn off doubled vibrations.</strong> Many wheel programs add their own ABS, gear-shift or engine vibrations. If you turn on the same effect in the app, turn off the wheel software's version, so you feel one clear cue instead of two.</li>
+<li><strong>Keep the wheel's rotation</strong> (steering angle) as you use it in the game.</li>
+</ul>
+<p><strong>MOZA Pit House:</strong></p>
+<ul>
+<li><strong>Game Force Feedback Intensity</strong> is the wheel software's strength, and Pit House's torque limit caps the strongest force (see the first point).</li>
+<li><strong>FFB Effect Equalizer:</strong> lowering its higher sliders turns down the fine vibrations: road texture, slide rumble, kerbs and the app's other vibration cues. Start with it flat (all at 100 %) and use the app's own sliders for these cues. If your cockpit shakes or buzzes, keep the highest one or two sliders low: you lose only a little of the finest detail.</li>
+<li><strong>Natural Inertia</strong>, <strong>Natural Damping</strong> and <strong>Natural Friction</strong> add weight and slow the wheel. Start low; high Natural Inertia dulls the first moment of a slide. A little of them is a matter of taste: with the strength lowered first, compare with 0 (or the lowest value) on the same corners and check whether you lose detail, and whether the wheel stays easy to control.</li>
+<li>Pit House's own <strong>ABS</strong> and <strong>gear-shift vibrations</strong>: keep only one source for each (see above).</li>
+</ul>
+<p><strong>Fanatec, Simucube, Simagic, Logitech G HUB, Thrustmaster and others:</strong> the same ideas apply. Look for the overall strength, any smoothing, damping, friction or inertia setting, and the program's own vibration effects.</p>
+<p>If the app's cues feel faint or you have had to raise them a lot, check these settings first: see <a href="troubleshooting.html#the-cues-feel-faint-or-i-had-to-raise-many-effects-a-lot">the troubleshooting answer</a>.</p>
+<p><strong>In FFB-HUB:</strong></p>
+<ul>
+<li>Select your wheel under <strong>FFB Device</strong>.</li>
+<li>Set <strong>Wheelbase Max Torque</strong> to the maximum your wheel really gives, with the strength set in its own software. Never use it as a strength control.</li>
+</ul>
+</section>
+<section>
+<h2 id="step-2-try-the-built-in-profiles">Step 2: try the built-in profiles</h2>
+<p>At least one built-in should already feel good. Drive a few laps with each candidate, on a car and track you know well, and keep the best one.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>If you want…</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A good all-round start (the default)</td>
+<td data-col="Try"><strong>e-Sports (smooth)</strong></td>
+</tr>
+<tr>
+<td>The same, but lighter in corners, with stronger lock-up vibration and a firmer <strong>Power Kick</strong></td>
+<td data-col="Try"><strong>e-Sports (smooth) v2 (Preview)</strong></td>
+</tr>
+<tr>
+<td>The quickest, rawest feel, every road detail</td>
+<td data-col="Try"><strong>e-Sports</strong></td>
+</tr>
+<tr>
+<td>Clear cues on a calm base</td>
+<td data-col="Try"><strong>Clear Cues All-Round</strong></td>
+</tr>
+<tr>
+<td>Cornering information with nothing added on top</td>
+<td data-col="Try"><strong>Pure Cornering</strong></td>
+</tr>
+<tr>
+<td>Every cue at a moderate level</td>
+<td data-col="Try"><strong>Balanced Feel</strong></td>
+</tr>
+<tr>
+<td>Clear braking and lock-up feedback</td>
+<td data-col="Try"><strong>Clean Steering + Lock-Up</strong></td>
+</tr>
+<tr>
+<td>Mostly the car's own steering</td>
+<td data-col="Try"><strong>Clean Steering</strong>, <strong>Minimalist Steering</strong> or <strong>Game Force Base</strong></td>
+</tr>
+<tr>
+<td>Engine and gear shifts too</td>
+<td data-col="Try"><strong>Immersive</strong></td>
+</tr>
+<tr>
+<td>A Thrustmaster T300 or similar belt or gear wheel</td>
+<td data-col="Try"><strong>T300 Default</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="setup.html#choosing-a-profile-for-lmu">setup guide</a> describes each built-in in more detail.</p>
+<p><strong>Set the strength for your wheel with Master Gain.</strong> The built-ins use the same share of your wheel's torque on every wheel:</p>
+<ul>
+<li><strong>Strong wheels (about 20–25 Nm):</strong> lower Master Gain by about 30 % (for example 40 % → 28 %).</li>
+<li><strong>Weak wheels (about 5 Nm):</strong> raise Master Gain to about 80–100 %, and raise <strong>Minimum Vibration Strength</strong> if vibrations feel faint.</li>
+<li><strong>One car feels different:</strong> use <strong>Car Steering Strength</strong> for that car.</li>
+</ul>
+</section>
+<section>
+<h2 id="step-3-adjust-a-few-sliders-in-the-easy-view">Step 3: adjust a few sliders in the Easy view</h2>
+<p>The <strong>Easy</strong> view (top of the window) opens by itself with a built-in profile. A few sliders each set several related settings for you, keeping the profile's balance. A folded panel opens with a click on its name. Most drivers need only these:</p>
+<ol>
+<li><strong>Master Gain:</strong> overall strength.</li>
+<li><strong>Steering Smoothness:</strong> move right if the road feels grainy or kerbs harsh; left for every detail.</li>
+<li><strong>Cornering Cues:</strong> more or less weight in corners.</li>
+<li><strong>Rear Step-out Cue</strong> and <strong>Kick Strength:</strong> how early and how strongly the wheel tells you the rear is stepping out. Lower them if the wheel shakes by itself on fast straights.</li>
+<li><strong>Brake Feel</strong> and <strong>Lockup Strength:</strong> weight and vibration under braking.</li>
+</ol>
+<p>Change one slider at a time and drive the same corners each time. To keep your changes, save the profile under a new name (built-ins stay as they are).</p>
+</section>
+<section>
+<h2 id="step-4-fine-tune-remaining-issues-with-the-two-guides">Step 4: fine-tune remaining issues with the two guides</h2>
+<p>If one thing still feels wrong, or you want a specific improvement:</p>
+<ul>
+<li>Look up what you feel in the <a href="troubleshooting.html">troubleshooting questions and answers</a>. Each answer says which control to try first and what next.</li>
+<li>Look up any control in the <a href="effects.html">guide to every effect</a>: what it does, which way to move it, and what to watch out for.</li>
+<li><strong>Tip:</strong> paste the links to these two pages into an AI chat assistant, describe what you feel (wheel, car, track, profile), and ask it which settings to change, answering from these two pages only.</li>
+</ul>
+<p>Good habits:</p>
+<ul>
+<li><strong>Save a copy first</strong> (Duplicate), so you can always go back.</li>
+<li><strong>Change one control at a time</strong>, in small steps, and put it back if it does not help.</li>
+<li><strong>Avoid pushing one effect very high:</strong> it tends to hide the others.</li>
+<li><strong>Watch the Force Meter</strong> (General tab): if the force often reaches your wheel's limit, lower Master Gain before raising any effect.</li>
+</ul>
+</section>
+<section>
+<h2 id="optional-building-a-profile-layer-by-layer">Optional: building a profile layer by layer</h2>
+<p>If you enjoy tuning and want to understand each effect on its own, you can build a profile in layers, testing each layer alone. <strong>This takes a long time and is not needed for a good feel.</strong> Start from <strong>Game Force Base</strong> (only the game's force) or from a built-in, and work in this order:</p>
+<ol>
+<li><strong>Strength:</strong> Master Gain, so the strongest corners never hit a flat &quot;wall&quot;.</li>
+<li><strong>The front:</strong> Steering Shaft Gain for the weight on straights and gentle turns; <strong>Understeer Effect</strong> if you want the steering to go light at the front limit.</li>
+<li><strong>Corner weight:</strong> <strong>Cornering Weight</strong>, <strong>Cornering Feel</strong> and <strong>Direction Change Weight</strong>. Small amounts are usually enough; too much makes the wheel shake by itself on fast straights.</li>
+<li><strong>The rear:</strong> <strong>SoP Self-Aligning Torque</strong> for the pull toward counter-steer, then <strong>Rotation Kick</strong>, <strong>Braking Kick</strong> and <strong>Power Kick</strong> for the early warnings. Keep the kicks short and sharp.</li>
+<li><strong>Braking:</strong> <strong>Brake Feel</strong>, then <strong>Lockup Vibration</strong>.</li>
+<li><strong>Textures:</strong> <strong>Road Details</strong>, <strong>Slide Rumble</strong>, <strong>Spin Vibration</strong>, and engine and gear shifts if you like them.</li>
+<li><strong>Refinement:</strong> kerbs (<strong>Kerb Softening</strong>, <strong>Steering Force Response</strong>), grain (<strong>Grain Smoothing</strong>), and stability (<strong>Shake Guard</strong>) only if the wheel shakes by itself.</li>
+</ol>
+<p>The <a href="https://github.com/coasting-nc/LMUFFB/blob/main/docs/user_guides/step_by_step_tuning_guide.md">step-by-step tuning guide</a> and <a href="https://www.youtube.com/watch?v=qAvCqoPBkys">Dalking's video</a> walk through this approach in detail.</p>
+<h3 id="how-the-slide-cues-work-together">How the slide cues work together</h3>
+<p><strong>Rotation Kick</strong>, <strong>SoP Self-Aligning Torque</strong> and <strong>Cornering Feel Boost (Slide)</strong> tell you about a slide in sequence:</p>
+<ol>
+<li><strong>Rotation Kick:</strong> &quot;the rear is starting to go&quot;, a short impulse that comes first.</li>
+<li><strong>SoP Self-Aligning Torque:</strong> &quot;turn the wheel this way to catch it&quot;, a pull that follows quickly.</li>
+<li><strong>Cornering Feel Boost (Slide):</strong> &quot;the car has a lot of momentum&quot;, weight that builds a little more slowly.</li>
+</ol>
+<p>Too much boost makes the wheel feel like a brick and hides the pull; too much pull makes the wheel snap and can make it swing on fast corner exits.</p>
+</section>
+<section>
+<h2 id="raceroom">RaceRoom</h2>
+<p>RaceRoom support came after most of these guides were written, and its built-in profiles are still being improved. The same approach works: set up the game and the wheel once, try the built-ins, then adjust a few sliders.</p>
+<p><strong>Set up once:</strong> keep <strong>Steer Torque Source</strong> on <strong>Steering Rack</strong>, and see <a href="#your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others">your wheel's own software</a>.</p>
+<p><strong>Choose a built-in</strong> (RaceRoom has its own; values do not carry over from LMU):</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>If you want…</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The car's steering force with early warnings of the rear letting go, little else (the default)</td>
+<td data-col="Try"><strong>Pure Steering (DD Default)</strong></td>
+</tr>
+<tr>
+<td>Every cue at a moderate level: cornering weight, understeer, braking weight, dips and gentle road feel</td>
+<td data-col="Try"><strong>Balanced Feel</strong></td>
+</tr>
+<tr>
+<td>Clear weight in corners and a cue when the car starts to slide, without road vibrations; set up to follow the LMU profile e-Sports (smooth)</td>
+<td data-col="Try"><strong>e-Sports (smooth) (Preview)</strong></td>
+</tr>
+<tr>
+<td>Clear braking weight, dips and restrained lock-up and ABS feedback</td>
+<td data-col="Try"><strong>Steering + Braking Feedback</strong></td>
+</tr>
+<tr>
+<td>A calm wheel: softer peaks, gentle cues, quiet kerbs</td>
+<td data-col="Try"><strong>Calm</strong></td>
+</tr>
+<tr>
+<td>Every effect on, newest versions first</td>
+<td data-col="Try"><strong>Latest Features (Preview)</strong></td>
+</tr>
+<tr>
+<td>Only the car's own steering force, to add effects yourself</td>
+<td data-col="Try"><strong>Game Force Base</strong></td>
+</tr>
+<tr>
+<td>A Thrustmaster T300 or similar belt or gear wheel</td>
+<td data-col="Try"><strong>T300 Default</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Then tune in this order, one change at a time, a few laps each, on a car and track you know:</strong></p>
+<ol>
+<li><strong>Strength:</strong> <strong>Master Gain</strong> until the heaviest corners feel strong but not flat at the wheel's limit. If peaks feel harsh, raise <strong>Peak Force Softening</strong> a little.</li>
+<li><strong>Grain:</strong> if the steering feels grainy, raise <strong>Steering Smoothing</strong> a little (the Easy view shows the delay it adds).</li>
+<li><strong>Cornering and grip:</strong> <strong>Cornering Cues</strong> in the Easy view, or on their own <strong>Cornering Feel</strong> (weight that builds with cornering) and <strong>Understeer Effect</strong> (lightening as the front loses grip).</li>
+<li><strong>The rear:</strong> <strong>Rear Step-out Cue</strong> and <strong>Kick Strength</strong> in the Easy view, or on their own <strong>Slide Onset Kick</strong> and the kicks.</li>
+<li><strong>Dips and crests:</strong> <strong>Dip Compression Feel</strong> adds a short thump at the bottom of dips such as Reid Park at Bathurst or Eau Rouge.</li>
+<li><strong>Vibrations:</strong> <strong>Slide Rumble</strong>, <strong>Road Details</strong> and <strong>Spin Vibration</strong>. If a vibration is on much of the time, lower it first.</li>
+<li><strong>Save</strong> the profile under a new name. RaceRoom has no per-car strength yet, so some cars (for example the Audi GT3) can feel heavier than others; a profile per class helps.</li>
+</ol>
+<p>See the <a href="troubleshooting.html#raceroom">RaceRoom answers</a> in the troubleshooting guide and the <a href="effects.html#raceroom-only-controls">RaceRoom-only controls</a>.</p>
+</section>
+</div></div>
+</div></main>
+<div class="night"><footer><a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="36" height="36">FFB-HUB <small>formerly lmuFFB</small></a><a href="guides.html" aria-current="true">Guides</a><a href="https://github.com/coasting-nc/LMUFFB/releases">What’s new</a><a class="mail" href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact us</a><a href="privacy.html#contact">Business contact</a><a href="privacy.html">Privacy</a><a class="ico" href="https://discord.gg/nSp5QFH2dX" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><a class="btn give" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg>Donate to support this app</a><small class="copy">© 2026 Erwin Moss</small></footer></div>
+<script src="assets/site.js"></script>
+</body>
+</html>

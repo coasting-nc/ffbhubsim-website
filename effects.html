@@ -34,10 +34,13 @@
 <div class="intro"><blockquote>
 <p>Updated December 2026 (FFB-HUB 0.8.401). Written for Le Mans Ultimate (LMU); <a href="#raceroom-only-controls">RaceRoom</a> has its own section. Every control in the app also has a tooltip: hover over it.</p>
 </blockquote>
-<p>This guide lists the controls in the order of the app's tabs. For each one it says what you feel, which way to move it, and what to watch out for. If you know what you want to fix but not which control to use, start with the <a href="troubleshooting.html">troubleshooting questions and answers</a>. For the order in which to tune, see the <a href="https://github.com/coasting-nc/LMUFFB/blob/main/docs/user_guides/FFB%20Tuning%20Recommendations.md">tuning recommendations</a>.</p>
+<blockquote>
+<p><strong>Your safety:</strong> a force feedback wheel can move suddenly and hurt you. Read <a href="setup.html#your-safety">your safety</a> first. This guide describes options and what they cost; what you try is your decision.</p>
+</blockquote>
+<p><strong>Use this guide to look up a control.</strong> It lists every control in the order of the app's tabs: what you feel, which way to move it, and what to watch out for. New here, or not sure what to change first? Start with the <a href="tuning.html">tuning guide</a>. If you know what you want to fix but not which control to use, start with the <a href="troubleshooting.html">troubleshooting questions and answers</a>.</p>
 <p><strong>Tip:</strong> you can paste the link to this page and the link to the <a href="troubleshooting.html">troubleshooting guide</a> into an AI chat assistant. Describe what you feel and ask it which controls to change; ask it to answer from these two pages only.</p></div>
-<details class="toc small"><summary>On this page</summary><ul><li><a href="#how-the-effects-fit-together">How the effects fit together</a></li><li><a href="#the-easy-view">The Easy view</a></li><li><a href="#general-tab">General tab</a></li><li><a href="#quick-access-tab">Quick Access tab</a></li><li><a href="#front-axle-tab">Front Axle tab</a></li><li><a href="#cornering-and-rear-axle-tab">Cornering and Rear Axle tab</a></li><li><a href="#power-oversteer-tab">Power Oversteer tab</a></li><li><a href="#grip-tab">Grip tab</a></li><li><a href="#braking-tab">Braking tab</a></li><li><a href="#vibrations-tab">Vibrations tab</a></li><li><a href="#advanced-tab">Advanced tab</a></li><li><a href="#safety-tab">Safety tab</a></li><li><a href="#raceroom-only-controls">RaceRoom-only controls</a></li></ul></details>
-<div class="cols"><nav class="toc" aria-label="On this page"><ul><li><a href="#how-the-effects-fit-together">How the effects fit together</a></li><li><a href="#the-easy-view">The Easy view</a></li><li><a href="#general-tab">General tab</a></li><li><a href="#quick-access-tab">Quick Access tab</a></li><li><a href="#front-axle-tab">Front Axle tab</a></li><li><a href="#cornering-and-rear-axle-tab">Cornering and Rear Axle tab</a></li><li><a href="#power-oversteer-tab">Power Oversteer tab</a></li><li><a href="#grip-tab">Grip tab</a></li><li><a href="#braking-tab">Braking tab</a></li><li><a href="#vibrations-tab">Vibrations tab</a></li><li><a href="#advanced-tab">Advanced tab</a></li><li><a href="#safety-tab">Safety tab</a></li><li><a href="#raceroom-only-controls">RaceRoom-only controls</a></li></ul></nav>
+<details class="toc small"><summary>On this page</summary><ul><li><a href="#how-the-effects-fit-together">How the effects fit together</a></li><li><a href="#try-one-effect-at-a-time">Try one effect at a time</a></li><li><a href="#the-easy-view">The Easy view</a></li><li><a href="#general-tab">General tab</a></li><li><a href="#quick-access-tab">Quick Access tab</a></li><li><a href="#front-axle-tab">Front Axle tab</a></li><li><a href="#cornering-and-rear-axle-tab">Cornering and Rear Axle tab</a></li><li><a href="#power-oversteer-tab">Power Oversteer tab</a></li><li><a href="#grip-tab">Grip tab</a></li><li><a href="#braking-tab">Braking tab</a></li><li><a href="#vibrations-tab">Vibrations tab</a></li><li><a href="#advanced-tab">Advanced tab</a></li><li><a href="#safety-tab">Safety tab</a></li><li><a href="#raceroom-only-controls">RaceRoom-only controls</a></li></ul></details>
+<div class="cols"><nav class="toc" aria-label="On this page"><ul><li><a href="#how-the-effects-fit-together">How the effects fit together</a></li><li><a href="#try-one-effect-at-a-time">Try one effect at a time</a></li><li><a href="#the-easy-view">The Easy view</a></li><li><a href="#general-tab">General tab</a></li><li><a href="#quick-access-tab">Quick Access tab</a></li><li><a href="#front-axle-tab">Front Axle tab</a></li><li><a href="#cornering-and-rear-axle-tab">Cornering and Rear Axle tab</a></li><li><a href="#power-oversteer-tab">Power Oversteer tab</a></li><li><a href="#grip-tab">Grip tab</a></li><li><a href="#braking-tab">Braking tab</a></li><li><a href="#vibrations-tab">Vibrations tab</a></li><li><a href="#advanced-tab">Advanced tab</a></li><li><a href="#safety-tab">Safety tab</a></li><li><a href="#raceroom-only-controls">RaceRoom-only controls</a></li></ul></nav>
 <div class="doc">
 <section>
 <h2 id="how-the-effects-fit-together">How the effects fit together</h2>
@@ -56,6 +59,71 @@
 </ul>
 </section>
 <section>
+<h2 id="try-one-effect-at-a-time">Try one effect at a time</h2>
+<p>To learn what an effect feels like, load <strong>Game Force Base</strong>, raise only that effect, and provoke the situation on purpose. Use a private practice session on a track with wide run-off areas, such as Paul Ricard. Start with a low wheel strength and keep your thumbs off the spokes.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>To feel</th>
+<th>Raise</th>
+<th>Do this</th>
+<th>What you should notice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The front running out of grip</td>
+<td data-col="Raise"><strong>Understeer Effect</strong></td>
+<td data-col="Do this">In a medium corner, keep turning past the point where the car follows</td>
+<td data-col="What you should notice">The steering gets lighter. Unwind a little and the weight comes back</td>
+</tr>
+<tr>
+<td>The rear sliding</td>
+<td data-col="Raise"><strong>SoP Self-Aligning Torque</strong></td>
+<td data-col="Do this">Traction control off, full throttle in a slow 2nd-gear corner</td>
+<td data-col="What you should notice">The wheel pulls toward counter-steer</td>
+</tr>
+<tr>
+<td>The rear starting to rotate</td>
+<td data-col="Raise"><strong>Rotation Kick</strong></td>
+<td data-col="Do this">On a wide run-off area, steer one way and quickly back the other way</td>
+<td data-col="What you should notice">A short push as the rear steps out, none in a steady corner</td>
+</tr>
+<tr>
+<td>Tyres scrubbing</td>
+<td data-col="Raise"><strong>Slide Rumble</strong></td>
+<td data-col="Do this">At 80–100 km/h on a run-off area, turn the wheel quickly and hold it</td>
+<td data-col="What you should notice">A rumble while the tyres slide, none in normal cornering</td>
+</tr>
+<tr>
+<td>Locked wheels</td>
+<td data-col="Raise"><strong>Lockup Vibration</strong></td>
+<td data-col="Do this">ABS off, brake fully from high speed</td>
+<td data-col="What you should notice">A strong vibration until you release the brake a little</td>
+</tr>
+<tr>
+<td>Wheelspin</td>
+<td data-col="Raise"><strong>Spin Vibration</strong></td>
+<td data-col="Do this">Traction control off, full throttle in 1st gear</td>
+<td data-col="What you should notice">A hum that rises as the wheels spin up</td>
+</tr>
+<tr>
+<td>ABS working</td>
+<td data-col="Raise"><strong>ABS Pulse</strong></td>
+<td data-col="Do this">ABS on, brake fully</td>
+<td data-col="What you should notice">A quick pulse. None in cars without ABS</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>When things happen together:</strong></p>
+<ul>
+<li><strong>Braking into a corner:</strong> the steering gets heavier as the front loads up. If it suddenly goes light, you asked too much of the front tyres.</li>
+<li><strong>Power slide:</strong> the wheel pulls toward counter-steer while the wheelspin hum plays.</li>
+<li><strong>The rear grips again:</strong> the pull changes direction quickly. Straighten the wheel at once.</li>
+</ul>
+<p>Then load your usual profile again.</p>
+</section>
+<section>
 <h2 id="the-easy-view">The Easy view</h2>
 <p>The <strong>Easy</strong> view (switch at the top of the window; two small icons when the window is narrow or the profile row is folded) shows the essential settings on one page. A few sliders each move several related settings in the Advanced view, keeping the profile's balance. Switching views never changes a setting.</p>
 <p><strong>Panels fold.</strong> Click the name of a panel, in either view, to fold or open it. A folded panel shows its most important values, and its settings keep working. In the Easy view, <strong>Strength</strong> and <strong>Steering</strong> start folded; Strength still shows the <strong>Master Gain</strong> slider. A panel opens by itself when something in it needs a look. The buttons beside the profile fold too, with the arrow in front of <strong>Profile</strong>; the <strong>Profile</strong> menu has them as well.</p>
@@ -71,7 +139,7 @@
 <tr>
 <td><strong>Invert FFB Signal</strong></td>
 <td data-col="What you feel">Fixes a wheel that pushes away from centre</td>
-<td data-col="How to tune">On by default. Change it only if the force goes the wrong way. LMU's own invert setting does not matter for FFB-HUB</td>
+<td data-col="How to tune">On by default. Change it only if the force goes the wrong way, with the strength low and your hands clear. LMU's own invert setting does not matter for FFB-HUB</td>
 </tr>
 <tr>
 <td><strong>Wheelbase Max Torque</strong></td>
@@ -741,7 +809,7 @@
 </section>
 <section>
 <h2 id="safety-tab">Safety tab</h2>
-<p>These protect you and your wheel from jolts, for example when the game stutters. <strong>Leave them at the recommended values</strong> unless you are asked to change them in a report.</p>
+<p>These soften some sudden jolts, for example when the game stutters. They cannot stop every sudden force, so keep to <a href="setup.html#your-safety">the safety advice</a> with them on too. <strong>Leave them at the recommended values</strong> unless you are asked to change them in a report.</p>
 <div class="tab"><table>
 <thead>
 <tr>
