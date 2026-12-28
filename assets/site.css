@@ -289,10 +289,12 @@ footer .brand small{font-size:.85rem;font-weight:400;color:var(--soft);margin-le
 .gs .do{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
 .gs .btn{min-height:46px;padding:0 18px}
 .bot{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:start;margin-top:20px;padding:26px 24px;border-radius:18px;border:1.5px solid var(--line)}
-.bot .art{width:64px;height:60px;grid-row:1/4}
+.bot .art{width:64px;height:60px;grid-row:1/5}
 .bot h2{font-size:1.4rem;letter-spacing:-.02em;margin:0}
 .bot p{margin:0;color:var(--soft)}
-.bot q{color:var(--ink);font-weight:600}
+.ask{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 8px}
+.ask select{font:inherit;font-weight:600;color:inherit;background-color:var(--panel);border:1px solid #8a94a8;border-radius:12px;min-height:46px;padding:0 14px;cursor:pointer}
+.ask .btn{min-height:46px}
 @media(max-width:860px){
   .gs{grid-template-columns:minmax(0,1fr)}
 }

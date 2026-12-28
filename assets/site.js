@@ -100,6 +100,28 @@
     b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.copy).then(() => say('Copied'), () => say('Not copied')));
   });
 
+  // Guides: ask a chatbot. The link holds the question; where a link cannot carry it, the question is copied
+  const ask = $('.ask');
+  if (ask) {
+    const pick = $('select', ask), go = $('a', ask), question = new URL(go.href).searchParams.get('q');
+    const copies = () => !pick.value.endsWith('q=');
+    const show = () => {
+      go.textContent = !copies() ? 'Ask' : pick.value ? 'Copy question and open' : 'Copy question';
+      go.href = copies() ? pick.value || '#' : pick.value + encodeURIComponent(question);
+    };
+    const copy = () => {
+      const box = document.createElement('textarea'); box.value = question; box.style.cssText = 'position:fixed;top:0;opacity:0';
+      ask.append(box); box.select(); let done = false; try { done = document.execCommand('copy'); } catch {}
+      box.remove(); go.focus({ preventScroll: true }); return done;
+    };
+    pick.addEventListener('change', show); show();
+    go.addEventListener('click', e => {
+      if (!copies()) return;
+      const done = copy(); if (!pick.value || !done) e.preventDefault();
+      go.textContent = done ? 'Copied' : 'Not copied'; setTimeout(show, 2000);
+    });
+  }
+
   // Guides: a link to an answer opens it
   const doc = $('.doc');
   if (doc) {
