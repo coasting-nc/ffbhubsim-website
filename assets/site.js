@@ -100,6 +100,47 @@
     b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.copy).then(() => say('Copied'), () => say('Not copied')));
   });
 
+  // Guides: a link to an answer opens it
+  const doc = $('.doc');
+  if (doc) {
+    const open = () => {
+      let e = null; try { e = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch {}
+      const qa = e && e.closest('.qa'); if (!qa) return;
+      qa.open = true; e.scrollIntoView({ behavior: 'instant' });
+    };
+    addEventListener('hashchange', open); open();
+    doc.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) open(); });
+    const small = $('details.toc'); small.addEventListener('click', e => { if (e.target.closest('a')) small.open = false; });
+
+    // The menu shows which part is being read
+    const parts = $$('.doc h2'), links = $$('nav.toc a');
+    const mark = () => {
+      const now = parts.filter(h => h.offsetParent && h.getBoundingClientRect().top < 140).pop();
+      links.forEach(a => a.toggleAttribute('aria-current', !!now && a.hash === '#' + now.id));
+    };
+    addEventListener('scroll', mark, { passive: true }); mark();
+
+    // Search: first in the questions and names; in the full text when that finds less than three
+    const find = $('#find');
+    if (find) {
+      const none = $('.find .none'), low = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ');
+      const items = $$('.qa, .doc tbody tr', doc).filter(e => !e.parentElement.closest('.qa')).map(e => ({ e, name: low($('summary, td', e).textContent), all: low(e.textContent) }));
+      const search = () => {
+        const words = low(find.value).split(' ').filter(Boolean), on = words.length > 0;
+        let hits = items.filter(i => words.every(w => i.name.includes(w)));
+        if (hits.length < 3) hits = items.filter(i => words.every(w => i.all.includes(w)));
+        items.forEach(i => { i.e.hidden = on && !hits.includes(i); });
+        $('.read').classList.toggle('finding', on);
+        $$('.doc section, .doc .tab').forEach(b => { b.hidden = on && !items.some(i => !i.e.hidden && b.contains(i.e)); });
+        if (!on) none.textContent = '';
+        else if (hits.length) none.textContent = hits.length + ' found';
+        else none.innerHTML = 'Nothing found. <a href="contact.html">Ask us</a>';
+        mark();
+      };
+      find.addEventListener('input', search); if (find.value) search();
+    }
+  }
+
   // Contact address: scrambled in the page, put together only after a click, and then shown in words
   $$('[data-reach]').forEach(b => b.addEventListener('click', () => {
     const clear = s => [...s].reverse().map(c => c === ' ' ? c : String.fromCharCode((c.charCodeAt(0) - 97 + 19) % 26 + 97)).join('');

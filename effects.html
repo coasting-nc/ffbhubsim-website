@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every force feedback effect and setting explained · FFB-HUB</title>
+<meta name="description" content="What each FFB-HUB effect feels like in Le Mans Ultimate and RaceRoom, which way to move it, and what to watch out for.">
+<link rel="canonical" href="https://www.ffbhubsim.com/effects.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FFB-HUB">
+<meta property="og:title" content="Every force feedback effect and setting explained · FFB-HUB">
+<meta property="og:description" content="What each FFB-HUB effect feels like in Le Mans Ultimate and RaceRoom, which way to move it, and what to watch out for.">
+<meta property="og:url" content="https://www.ffbhubsim.com/effects.html">
+<meta property="og:image" content="https://www.ffbhubsim.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FFB-HUB, formerly lmuFFB: the FFB app for sim racing">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png">
+<link rel="preload" href="assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem('ffbhub-theme')==='dark')document.documentElement.setAttribute('data-dark','')}catch{}</script>
+</head>
+<body>
+<div class="band"><div class="wrap"><span>Enjoying FFB-HUB?</span><a class="btn small" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg><span class="long">Donate to support this app</span><span class="short">Donate</span></a></div></div>
+<div class="stripe amber plain" id="top"><div class="wrap">
+  <header class="top"><a class="brand" href="index.html" aria-label="FFB-HUB, home page"><img src="assets/logo.png" alt="" width="44" height="44"></a>
+    <nav aria-label="Main"><a href="index.html#why">Why FFB-HUB</a><a href="index.html#adjust">Adjust while driving</a><a href="index.html#setup">Quick setup</a><a href="guides.html" aria-current="true">Guides</a><a href="index.html#videos">Videos</a><a class="mail" href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact us</a></nav><a class="btn small give" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg>Donate</a><a class="ico" href="https://discord.gg/nSp5QFH2dX" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><button class="ico theme" type="button" aria-label="Dark theme"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 2.4a7.6 7.6 0 0 1 0 15.2z" fill="currentColor" stroke="none"/></svg></button></header>
+</div></div>
+<main><div class="guides read">
+<p class="up"><a href="guides.html">Guides</a></p>
+<h1>Guide to every FFB-HUB effect and how to tune it</h1>
+<div class="find"><label for="find">Find a setting</label><input id="find" type="search" autocomplete="off" placeholder="For example: Brake Feel"><p class="none" role="status"></p></div>
+<div class="intro"><blockquote>
+<p>Updated December 2026 (FFB-HUB 0.8.400). Written for Le Mans Ultimate (LMU); <a href="#raceroom-only-controls">RaceRoom</a> has its own section. Every control in the app also has a tooltip: hover over it.</p>
+</blockquote>
+<p>This guide lists the controls in the order of the app's tabs. For each one it says what you feel, which way to move it, and what to watch out for. If you know what you want to fix but not which control to use, start with the <a href="troubleshooting.html">troubleshooting questions and answers</a>. For the order in which to tune, see the <a href="https://github.com/coasting-nc/LMUFFB/blob/main/docs/user_guides/FFB%20Tuning%20Recommendations.md">tuning recommendations</a>.</p>
+<p><strong>Tip:</strong> you can paste the link to this page and the link to the <a href="troubleshooting.html">troubleshooting guide</a> into an AI chat assistant. Describe what you feel and ask it which controls to change; ask it to answer from these two pages only.</p></div>
+<details class="toc small"><summary>On this page</summary><ul><li><a href="#how-the-effects-fit-together">How the effects fit together</a></li><li><a href="#the-easy-view">The Easy view</a></li><li><a href="#general-tab">General tab</a></li><li><a href="#quick-access-tab">Quick Access tab</a></li><li><a href="#front-axle-tab">Front Axle tab</a></li><li><a href="#cornering-and-rear-axle-tab">Cornering and Rear Axle tab</a></li><li><a href="#power-oversteer-tab">Power Oversteer tab</a></li><li><a href="#grip-tab">Grip tab</a></li><li><a href="#braking-tab">Braking tab</a></li><li><a href="#vibrations-tab">Vibrations tab</a></li><li><a href="#advanced-tab">Advanced tab</a></li><li><a href="#safety-tab">Safety tab</a></li><li><a href="#raceroom-only-controls">RaceRoom-only controls</a></li></ul></details>
+<div class="cols"><nav class="toc" aria-label="On this page"><ul><li><a href="#how-the-effects-fit-together">How the effects fit together</a></li><li><a href="#the-easy-view">The Easy view</a></li><li><a href="#general-tab">General tab</a></li><li><a href="#quick-access-tab">Quick Access tab</a></li><li><a href="#front-axle-tab">Front Axle tab</a></li><li><a href="#cornering-and-rear-axle-tab">Cornering and Rear Axle tab</a></li><li><a href="#power-oversteer-tab">Power Oversteer tab</a></li><li><a href="#grip-tab">Grip tab</a></li><li><a href="#braking-tab">Braking tab</a></li><li><a href="#vibrations-tab">Vibrations tab</a></li><li><a href="#advanced-tab">Advanced tab</a></li><li><a href="#safety-tab">Safety tab</a></li><li><a href="#raceroom-only-controls">RaceRoom-only controls</a></li></ul></nav>
+<div class="doc">
+<section>
+<h2 id="how-the-effects-fit-together">How the effects fit together</h2>
+<p>What you feel is made of four layers:</p>
+<ol>
+<li><strong>The car's steering force</strong>, from the game. This is the base of every profile: weight, self-centring, the road.</li>
+<li><strong>Weight cues</strong> added on top: weight that builds in corners (Cornering Feel, Cornering Weight, Direction Change Weight), under braking (Brake Feel), and lightening when the front runs out of grip (Understeer Effect).</li>
+<li><strong>Slide cues and kicks</strong>: short pushes and pulls toward counter-steer when the rear starts to step out (Rotation Kick, Braking Kick, Power Kick, SoP Self-Aligning Torque).</li>
+<li><strong>Vibrations</strong>: lock-up, ABS, wheelspin, road and slide textures, engine and gear shifts.</li>
+</ol>
+<p>Three rules of thumb:</p>
+<ul>
+<li><strong>One very strong effect hides the others.</strong> Several small changes usually beat one big one.</li>
+<li><strong>Everything adds up.</strong> If the strongest corners hit your wheel's limit, detail disappears. Lower <strong>Master Gain</strong> so every cue keeps room.</li>
+<li><strong>Smoothing costs time.</strong> Every smoothing control shows the delay it adds. Keep smoothing as low as you can enjoy.</li>
+</ul>
+</section>
+<section>
+<h2 id="the-easy-view">The Easy view</h2>
+<p>The <strong>Easy</strong> view (switch at the top of the window; two small icons when the window is narrow or the profile row is folded) shows the essential settings on one page. A few sliders each move several related settings in the Advanced view, keeping the profile's balance. Switching views never changes a setting.</p>
+<p><strong>Panels fold.</strong> Click the name of a panel, in either view, to fold or open it. A folded panel shows its most important values, and its settings keep working. In the Easy view, <strong>Strength</strong> and <strong>Steering</strong> start folded; Strength still shows the <strong>Master Gain</strong> slider. A panel opens by itself when something in it needs a look. The buttons beside the profile fold too, with the arrow in front of <strong>Profile</strong>; the <strong>Profile</strong> menu has them as well.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What you feel</th>
+<th>How to tune</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Invert FFB Signal</strong></td>
+<td data-col="What you feel">Fixes a wheel that pushes away from centre</td>
+<td data-col="How to tune">On by default. Change it only if the force goes the wrong way. LMU's own invert setting does not matter for FFB-HUB</td>
+</tr>
+<tr>
+<td><strong>Wheelbase Max Torque</strong></td>
+<td data-col="What you feel">Nothing directly: tells the app your wheel's strength</td>
+<td data-col="How to tune">Set it to the maximum your wheel really gives</td>
+</tr>
+<tr>
+<td><strong>Master Gain</strong></td>
+<td data-col="What you feel">Everything stronger or weaker</td>
+<td data-col="How to tune">Your main strength control. See <a href="troubleshooting.html#strength">strong and weak wheels</a></td>
+</tr>
+<tr>
+<td><strong>Steering Shaft Gain</strong> (or <strong>In-Game FFB Gain</strong>)</td>
+<td data-col="What you feel">The game's steering force compared with the added effects</td>
+<td data-col="How to tune">Raise for more of the car's own feel, lower to let the effects stand out</td>
+</tr>
+<tr>
+<td><strong>Car Steering Strength</strong></td>
+<td data-col="What you feel">This car only, lighter or heavier</td>
+<td data-col="How to tune">100 % to start with; higher makes this car heavier. Remembered per car</td>
+</tr>
+<tr>
+<td><strong>Steering Smoothness</strong></td>
+<td data-col="What you feel">Left: every road detail, quickest. Right: calmer road grain, then softer kerbs and a softer ABS shake, a little later</td>
+<td data-col="How to tune">Move right if the road feels grainy or kerbs harsh</td>
+</tr>
+<tr>
+<td><strong>Understeer Effect</strong></td>
+<td data-col="What you feel">The steering goes light as the front tyres run out of grip</td>
+<td data-col="How to tune">Raise for a clearer warning; lower if it feels like understeer that is not there</td>
+</tr>
+<tr>
+<td><strong>Game Force Only</strong></td>
+<td data-col="What you feel">Only the game's own force, every effect off</td>
+<td data-col="How to tune">For comparing. Leave it off to use the profile</td>
+</tr>
+<tr>
+<td><strong>Cornering Cues</strong></td>
+<td data-col="What you feel">Weight at turn-in first, then weight that grows with cornering load</td>
+<td data-col="How to tune">Raise for a heavier, more informative corner; lower if it feels heavy or shakes on fast straights</td>
+</tr>
+<tr>
+<td><strong>Rear Step-out Cue</strong></td>
+<td data-col="What you feel">How strongly the wheel tells you the rear is stepping out</td>
+<td data-col="How to tune">Raise to feel slides earlier; lower if the wheel starts to shake</td>
+</tr>
+<tr>
+<td><strong>Kerb Calming</strong></td>
+<td data-col="What you feel">Mutes the rear counter-steering cue on kerbs</td>
+<td data-col="How to tune">Raise if kerbs pull the wheel sideways</td>
+</tr>
+<tr>
+<td><strong>Brake Feel</strong></td>
+<td data-col="What you feel">Heavier steering under braking, lighter under power</td>
+<td data-col="How to tune">Raise for more braking weight; lower if turn-in feels heavy</td>
+</tr>
+<tr>
+<td><strong>Lockup Vibration</strong>, <strong>Lockup Strength</strong></td>
+<td data-col="What you feel">A vibration as the tyres reach and pass the braking limit</td>
+<td data-col="How to tune">Lower if braking feels too busy</td>
+</tr>
+<tr>
+<td><strong>ABS Pulse</strong></td>
+<td data-col="What you feel">The app's own ABS pulse, only while the car's ABS works</td>
+<td data-col="How to tune">Off in most built-ins. To soften the game's own ABS shake, raise Steering Smoothness instead</td>
+</tr>
+<tr>
+<td><strong>Kick Strength</strong></td>
+<td data-col="What you feel">The short kicks when the car starts to rotate: under braking, while turning and under power</td>
+<td data-col="How to tune">100 % is the built-ins' strength for direct-drive wheels. Lower on weak wheels if kicks feel harsh, or if the wheel shakes</td>
+</tr>
+<tr>
+<td><strong>Global Vibrations Strength</strong></td>
+<td data-col="What you feel">Road, slide, wheelspin and bottoming vibrations together</td>
+<td data-col="How to tune">Lower if vibrations cover the steering</td>
+</tr>
+<tr>
+<td><strong>Engine Vibration</strong>, <strong>Gear Shift</strong></td>
+<td data-col="What you feel">Engine hum and gear-shift knocks, for immersion</td>
+<td data-col="How to tune">Off by default; turn on and set their strength to taste</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="general-tab">General tab</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What you feel</th>
+<th>How to tune</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FFB Device</strong></td>
+<td data-col="What you feel">—</td>
+<td data-col="How to tune">Your wheel. Not a pedal set or button box</td>
+</tr>
+<tr>
+<td><strong>Invert FFB Signal</strong></td>
+<td data-col="What you feel">Force direction</td>
+<td data-col="How to tune">See the Easy view</td>
+</tr>
+<tr>
+<td><strong>Wheelbase Max Torque</strong></td>
+<td data-col="What you feel">—</td>
+<td data-col="How to tune">The maximum your wheel really gives; less than its rating if you lowered the strength in its own software. Do not raise it for headroom: use <strong>Strength Margin</strong>. A wrong value changes the damping, and with some older or shared profiles the steering too</td>
+</tr>
+<tr>
+<td><strong>Minimum Vibration Strength</strong></td>
+<td data-col="What you feel">Keeps vibrations noticeable on weak wheels or low strength</td>
+<td data-col="How to tune">Start at 0; raise if vibrations feel too faint. Belongs to your wheel, not the profile</td>
+</tr>
+<tr>
+<td><strong>Master Gain</strong></td>
+<td data-col="What you feel">Everything</td>
+<td data-col="How to tune">Main strength control</td>
+</tr>
+<tr>
+<td><strong>Steering Scale</strong></td>
+<td data-col="What you feel">Steering, car-motion cues and vibrations of this profile together; damping stays as it is</td>
+<td data-col="How to tune">100 % matches your wheel's torque. For more vibration compared with the steering, raise Global Vibrations Strength</td>
+</tr>
+<tr>
+<td><strong>Strength Margin</strong></td>
+<td data-col="What you feel">Steering, cues and vibrations lower, damping unchanged</td>
+<td data-col="How to tune">Use it to make damping relatively stronger, or for headroom. Most built-in profiles use 0 %</td>
+</tr>
+<tr>
+<td><strong>Min Force</strong></td>
+<td data-col="What you feel">Very small forces near centre made stronger</td>
+<td data-col="How to tune">Only for wheels with a real dead zone (some belt and gear wheels). 0 on direct-drive wheels</td>
+</tr>
+<tr>
+<td><strong>Stationary Damping</strong></td>
+<td data-col="What you feel">Resistance when stopped or slow; fades with speed</td>
+<td data-col="How to tune">Raise if the wheel shakes or flops in the pits</td>
+</tr>
+<tr>
+<td><strong>Smart Hands-off Protection</strong></td>
+<td data-col="What you feel">Steadies the wheel when it swings back and forth by itself at speed</td>
+<td data-col="How to tune">Start low. It can resist quick corrections a little</td>
+</tr>
+<tr>
+<td><strong>Hands-off Smoothing</strong></td>
+<td data-col="What you feel">How calmly hands-off protection reacts</td>
+<td data-col="How to tune">Leave at the recommended 15 ms</td>
+</tr>
+<tr>
+<td><strong>Shake Guard</strong>, <strong>Guard Strength</strong></td>
+<td data-col="What you feel">Calms Cornering Feel and the rear cues only while the wheel shakes by itself</td>
+<td data-col="How to tune">Turn on if the wheel oscillates on fast straights or corner exits. Off by default</td>
+</tr>
+<tr>
+<td><strong>Center Feel</strong>, <strong>Fade</strong>, <strong>Center Feel Smoothing</strong></td>
+<td data-col="What you feel">A little weight around centre, fading after a few degrees</td>
+<td data-col="How to tune">Off in every built-in. Try LMU's 400 Hz first, then add a little if the centre still feels vague</td>
+</tr>
+<tr>
+<td><strong>Steering lock from the game</strong></td>
+<td data-col="What you feel">Correct steering lock</td>
+<td data-col="How to tune">Leave on</td>
+</tr>
+<tr>
+<td><strong>Force Meter</strong></td>
+<td data-col="What you feel">Shows how often the force reaches your wheel's limit</td>
+<td data-col="How to tune">View &gt; Force Meter keeps it on screen. Many hits mean lower Master Gain</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="quick-access-tab">Quick Access tab</h2>
+<p>Shortcuts to the settings people change most (Brake Feel, Understeer Effect, SoP Self-Aligning Torque, Rotation Kick, Braking Kick, Car Steering Strength), plus <strong>Recently Introduced Settings</strong>: new controls from recent versions, so you can find and try them quickly. Every slider here is the same setting as on its own tab.</p>
+<p><strong>Detail Boost</strong> (Cornering Weight, Cornering Feel, Rear Align) makes light and medium corners feel stronger while the hardest corners stay close to their usual force. 1.00× is off. High values also make quick direction changes and kerbs stronger.</p>
+</section>
+<section>
+<h2 id="front-axle-tab">Front Axle tab</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What you feel</th>
+<th>How to tune</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Steer Torque Source</strong></td>
+<td data-col="What you feel">Where the steering force comes from</td>
+<td data-col="How to tune"><strong>Shaft Torque</strong> (default): the car's own steering force; LMU's FFB settings do not change it. <strong>In-Game FFB</strong>: LMU's own force feedback, after LMU's Strength, Sensitivity, Minimum Steering Torque and Smoothing. Both are equally detailed and quick, apart from LMU's Smoothing</td>
+</tr>
+<tr>
+<td><strong>Steering Shaft Gain</strong> / <strong>In-Game FFB Gain</strong></td>
+<td data-col="What you feel">The game's steering force</td>
+<td data-col="How to tune">Raise for more of the car's own feel</td>
+</tr>
+<tr>
+<td><strong>Car Strength</strong></td>
+<td data-col="What you feel">The steering strength for the car</td>
+<td data-col="How to tune">Only with Shaft Torque and Self-adjusting Strength off. Usually leave the built-in value</td>
+</tr>
+<tr>
+<td><strong>Car Steering Strength</strong></td>
+<td data-col="What you feel">This car only</td>
+<td data-col="How to tune">100 % to start with; higher is heavier. Remembered per car, for every profile</td>
+</tr>
+<tr>
+<td><strong>Keep Game Steering Weight</strong></td>
+<td data-col="What you feel">The game's steering weight stays as it is</td>
+<td data-col="How to tune">Ticked, Understeer Effect, Brake Feel and Dip Compression Feel no longer change it</td>
+</tr>
+<tr>
+<td><strong>Game Force Only</strong></td>
+<td data-col="What you feel">Only the game's force</td>
+<td data-col="How to tune">For comparing</td>
+</tr>
+<tr>
+<td><strong>Steering Smoothing</strong></td>
+<td data-col="What you feel">Smoother steering force, a little later</td>
+<td data-col="How to tune">Keep low. A few ms softens a grainy feel or the game's ABS shake</td>
+</tr>
+<tr>
+<td><strong>Steering Force Response</strong></td>
+<td data-col="What you feel">How quickly the steering force reaches the wheel</td>
+<td data-col="How to tune"><strong>Direct</strong>: quickest and grainiest. <strong>Responsive</strong>: softer road and kerbs with almost no delay. <strong>Smooth</strong>: softest, about 5 ms later at LMU 400 Hz (7.5 ms at 100 Hz)</td>
+</tr>
+<tr>
+<td><strong>Kerb Softening (Preview)</strong></td>
+<td data-col="What you feel">Softens sharp jolts on kerbs, verges and grass; the road is unchanged</td>
+<td data-col="How to tune">Start at 100 % if kerbs feel harsh; lower if they feel too muted</td>
+</tr>
+<tr>
+<td><strong>Grain Smoothing (Preview)</strong></td>
+<td data-col="What you feel">Calms the fine grain on normal road; kerbs, grass and gravel keep full strength</td>
+<td data-col="How to tune">Raise if the road feels grainy, mostly at 400 Hz. The delay is shown</td>
+</tr>
+<tr>
+<td><strong>Understeer Effect</strong></td>
+<td data-col="What you feel">Steering lightens as the front runs out of grip. LMU's own steering already does this; the effect mostly makes it deeper and clearer, not earlier</td>
+<td data-col="How to tune">Raise for a clearer warning; lower if it lightens when there is no understeer, or if the wheel feels almost empty in a front slide</td>
+</tr>
+<tr>
+<td><strong>Understeer Mode</strong></td>
+<td data-col="What you feel">Legacy, or <strong>Progressive Understeer (Preview)</strong>: lightening that builds as you approach the limit</td>
+<td data-col="How to tune">Try both</td>
+</tr>
+<tr>
+<td><strong>Understeer Curve</strong></td>
+<td data-col="What you feel">When the lightening comes</td>
+<td data-col="How to tune">Below 1.0 lightens early and gently; above 1.0 later, with more margin</td>
+</tr>
+<tr>
+<td><strong>Onset Timing</strong>, <strong>Response Delay</strong></td>
+<td data-col="What you feel">Earlier or later start, quicker or smoother build</td>
+<td data-col="How to tune">Small steps. Lower Response Delay feels crisper</td>
+</tr>
+<tr>
+<td><strong>Adapt to Each Car (Preview)</strong></td>
+<td data-col="What you feel">Fine-tunes the lightening point for each car after a few corners at the limit</td>
+<td data-col="How to tune">Optional</td>
+</tr>
+<tr>
+<td><strong>Understeer Scrub (Preview)</strong></td>
+<td data-col="What you feel">A scrubbing texture when the front slides well past its limit</td>
+<td data-col="How to tune">0 = off</td>
+</tr>
+<tr>
+<td><strong>Dip Compression Feel</strong></td>
+<td data-col="What you feel">Extra weight and a low thud in dips and compressions. In LMU it stays quiet when the car lands after a kerb</td>
+<td data-col="How to tune">Off by default; immersion</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="cornering-and-rear-axle-tab">Cornering and Rear Axle tab</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What you feel</th>
+<th>How to tune</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cornering Weight</strong>, <strong>Cornering Weight Curve</strong></td>
+<td data-col="What you feel">Weight as the car leans into a corner, consistent across car classes</td>
+<td data-col="How to tune">Raise for a steadier sense of how hard you push. High values can reach the wheel's limit on downforce cars</td>
+</tr>
+<tr>
+<td><strong>Cornering Feel</strong></td>
+<td data-col="What you feel">The car's sideways load in the steering</td>
+<td data-col="How to tune">Small amounts are usually enough. Too much can make the wheel oscillate on fast straights and corner exits, or feel muddy</td>
+</tr>
+<tr>
+<td><strong>Cornering Feel Smoothing</strong>, <strong>Cornering Feel Range</strong></td>
+<td data-col="What you feel">Calmer Cornering Feel; how far it keeps building in hard corners</td>
+<td data-col="How to tune">Smoothing adds delay</td>
+</tr>
+<tr>
+<td><strong>Direction Change Weight</strong>, <strong>Full Weight Angle</strong></td>
+<td data-col="What you feel">Weight through quick left-right changes, building gradually off centre</td>
+<td data-col="How to tune">Raise if quick corrections feel empty; raise the angle for a lighter first turn of the wheel</td>
+</tr>
+<tr>
+<td><strong>SoP Self-Aligning Torque</strong> (Rear Align)</td>
+<td data-col="What you feel">A pull toward counter-steer as the rear tyres start to slide</td>
+<td data-col="How to tune">Raise to be guided into the catch. Too much can make the wheel swing on fast corner exits</td>
+</tr>
+<tr>
+<td><strong>Rear Align Version</strong></td>
+<td data-col="What you feel"><strong>Legacy</strong> (default): warns a little earlier. <strong>New (Preview)</strong>: pulls as soon as the rear steps out and grows with the slide; steady corners feel lighter</td>
+<td data-col="How to tune">Try both</td>
+</tr>
+<tr>
+<td><strong>Slide Pull</strong></td>
+<td data-col="What you feel">New (Preview) only: how strongly a slide pulls</td>
+<td data-col="How to tune">1.00× as designed</td>
+</tr>
+<tr>
+<td><strong>Kerb Calming</strong></td>
+<td data-col="What you feel">Mutes the rear cue on kerbs</td>
+<td data-col="How to tune">Raise if kerbs pull the wheel left and right</td>
+</tr>
+<tr>
+<td><strong>Cornering Feel Boost (Slide)</strong></td>
+<td data-col="What you feel">Extra weight during a slide, a sense of its size</td>
+<td data-col="How to tune">Very high values feel unnatural</td>
+</tr>
+<tr>
+<td><strong>Rotation Kick</strong></td>
+<td data-col="What you feel">A short push as the rear starts to rotate: the earliest slide cue. Also steadies the wheel on corner exits</td>
+<td data-col="How to tune">Lower if kerbs, bumps or fast straights feel harsh or shaky</td>
+</tr>
+<tr>
+<td><strong>Activation Threshold</strong>, <strong>Kick Response</strong></td>
+<td data-col="What you feel">How sharply the car must rotate to trigger it; how sharp the kick is</td>
+<td data-col="How to tune">Raise the threshold if bumps or high speed set it off</td>
+</tr>
+<tr>
+<td><strong>Grip Smoothing</strong></td>
+<td data-col="What you feel">Calmer grip feel, without delaying a sudden loss</td>
+<td data-col="How to tune">Recommended 30–60 ms</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="power-oversteer-tab">Power Oversteer tab</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What you feel</th>
+<th>How to tune</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Power Kick: Gain</strong></td>
+<td data-col="What you feel">A kick toward counter-steer when the rear snaps under throttle</td>
+<td data-col="How to tune">Raise to catch power slides earlier. Lower on cars you drive sideways on purpose</td>
+</tr>
+<tr>
+<td><strong>Threshold</strong>, <strong>TC Slip Target</strong></td>
+<td data-col="What you feel">How early it reacts</td>
+<td data-col="How to tune">Lower values react earlier</td>
+</tr>
+<tr>
+<td><strong>Curve</strong>, <strong>Snap</strong></td>
+<td data-col="What you feel">How it builds; an extra push at the start</td>
+<td data-col="How to tune">Snap 0 for a softer kick</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="grip-tab">Grip tab</h2>
+<p>These settings change how several effects judge grip at once. <strong>Leave them at the built-in values unless you know why you are changing them.</strong></p>
+<p>The first four settings show only while something uses them: <strong>Understeer Effect</strong> above 0 in <strong>Legacy</strong> mode, or <strong>Cornering Feel Boost (Slide)</strong> above 0. Otherwise the tab shows a short note instead, and your values are kept. With the default profile they are hidden.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What you feel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable Load-aware Grip</strong></td>
+<td data-col="What you feel">Grip that depends on each tyre's load. More realistic, can feel grainy on some direct-drive wheels</td>
+</tr>
+<tr>
+<td><strong>Grip Signal Smoothing</strong></td>
+<td data-col="What you feel">Calmer grip feel over bumps and kerbs, for Understeer Effect and the rear cue</td>
+</tr>
+<tr>
+<td><strong>Cornering Grip Peak</strong></td>
+<td data-col="What you feel">How far the car corners before the steering lightens. Raise it if the wheel feels too light at the limit</td>
+</tr>
+<tr>
+<td><strong>Braking Grip Peak</strong></td>
+<td data-col="What you feel">The braking or power slip with the most grip</td>
+</tr>
+<tr>
+<td><strong>Enable Grip Limit Detection</strong> and its sliders</td>
+<td data-col="What you feel">Lets the app find the grip limit by itself as tyres and track change. While on, the two Grip Peak settings are not used</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="braking-tab">Braking tab</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What you feel</th>
+<th>How to tune</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brake Feel</strong></td>
+<td data-col="What you feel">Heavier steering under braking, lighter under power</td>
+<td data-col="How to tune">Raise for a clearer sense of braking load. Lower if turn-in feels heavy: it adds up with Cornering Feel as you release the brake</td>
+</tr>
+<tr>
+<td><strong>Do not lighten FFB under power</strong></td>
+<td data-col="What you feel">Brake Feel only adds weight</td>
+<td data-col="How to tune">Tick if the wheel feels light when accelerating out</td>
+</tr>
+<tr>
+<td><strong>Even Brake Feel across car classes</strong></td>
+<td data-col="What you feel">Braking weight about equally strong in every class</td>
+<td data-col="How to tune">On in the built-ins that use Brake Feel</td>
+</tr>
+<tr>
+<td><strong>Brake Feel Smoothing</strong>, <strong>Onset</strong>, <strong>Curve</strong></td>
+<td data-col="What you feel">Smoother, later or differently shaped braking weight</td>
+<td data-col="How to tune">0 for the earliest cue</td>
+</tr>
+<tr>
+<td><strong>Lockup Vibration</strong>, <strong>Lockup Strength</strong></td>
+<td data-col="What you feel">A vibration as the tyres reach and pass the braking limit</td>
+<td data-col="How to tune">Lower if braking feels busy. Global Vibrations Strength does not change it</td>
+</tr>
+<tr>
+<td><strong>Lock-up Mode</strong></td>
+<td data-col="What you feel">Legacy, or <strong>Progressive Lock-up Cues (Preview)</strong></td>
+<td data-col="How to tune">Try both</td>
+</tr>
+<tr>
+<td><strong>Feedback Style</strong></td>
+<td data-col="What you feel"><strong>Warning Only</strong>: quiet until you over-brake. <strong>Threshold + Warning</strong>: calm at peak braking, stronger past it. <strong>Full Progressive</strong>: also a subtle build-up before the limit</td>
+<td data-col="How to tune">Pick the one that helps you brake at the limit</td>
+</tr>
+<tr>
+<td><strong>Approach</strong>, <strong>At-the-Limit</strong>, <strong>Over-Braking</strong>, <strong>Lock-Up Alarm Balance</strong></td>
+<td data-col="What you feel">The strength of each stage</td>
+<td data-col="How to tune">Lower a stage you find too busy</td>
+</tr>
+<tr>
+<td><strong>Lock-up Slip (start – full)</strong></td>
+<td data-col="What you feel">When the warning starts and when it is at full strength</td>
+<td data-col="How to tune">Move the markers right for later warnings</td>
+</tr>
+<tr>
+<td><strong>Warning Timing</strong></td>
+<td data-col="What you feel">Earlier or later warnings</td>
+<td data-col="How to tune">Small steps</td>
+</tr>
+<tr>
+<td><strong>Texture Feel / Tone</strong> (Progressive), <strong>Vibration Pitch</strong> (Legacy)</td>
+<td data-col="What you feel">Deeper thud or finer buzz</td>
+<td data-col="How to tune">Match your wheel: see <a href="#vibration-pitch">vibration pitch</a></td>
+</tr>
+<tr>
+<td><strong>Rear Lock-up Emphasis</strong> / <strong>Rear Boost</strong></td>
+<td data-col="What you feel">Rear lock-ups stronger than front</td>
+<td data-col="How to tune">Lower if rear locks feel too strong</td>
+</tr>
+<tr>
+<td><strong>Front Wheel Lightening</strong></td>
+<td data-col="What you feel">Lighter steering when the fronts lock while turning</td>
+<td data-col="How to tune">Optional</td>
+</tr>
+<tr>
+<td><strong>Lock-Onset Kick</strong></td>
+<td data-col="What you feel">A crisp pulse as a wheel starts to lock</td>
+<td data-col="How to tune">Optional</td>
+</tr>
+<tr>
+<td><strong>Kerb Calming</strong> (lock-up)</td>
+<td data-col="What you feel">Bumps and kerbs do not set off the light warning</td>
+<td data-col="How to tune">Raise if kerbs trigger it</td>
+</tr>
+<tr>
+<td><strong>Brake Load Cap</strong></td>
+<td data-col="What you feel">Lets the lock-up vibration grow under heavy braking load</td>
+<td data-col="How to tune">1.0 = the same at any load</td>
+</tr>
+<tr>
+<td><strong>Braking Kick: Gain</strong></td>
+<td data-col="What you feel">A kick toward counter-steer when the rear goes light under braking or lift-off</td>
+<td data-col="How to tune">Raise to catch entry slides. Keep <strong>Threshold</strong> and <strong>Unload Sens.</strong> at 1.0: a low threshold with a high sensitivity can make the wheel wobble</td>
+</tr>
+<tr>
+<td><strong>ABS Pulse</strong>, <strong>Pulse Gain</strong>, <strong>Pulse Frequency</strong></td>
+<td data-col="What you feel">The app's own ABS vibration while the car's ABS works. Silent on cars without ABS</td>
+<td data-col="How to tune">Off by default</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="vibrations-tab">Vibrations tab</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What you feel</th>
+<th>How to tune</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Global Vibrations Strength</strong></td>
+<td data-col="What you feel">Road, slide, wheelspin and bottoming together</td>
+<td data-col="How to tune">Lower if vibrations cover the steering</td>
+</tr>
+<tr>
+<td><strong>Vibration Load Limit</strong></td>
+<td data-col="What you feel">Stops Road Details and Slide Rumble getting violent under downforce</td>
+<td data-col="How to tune">Lower if they shake hard at high speed</td>
+</tr>
+<tr>
+<td><strong>Enable Self-adjusting Tyre Feel</strong></td>
+<td data-col="What you feel">Road, slide and lock-up vibrations equally strong on every car</td>
+<td data-col="How to tune">Leave on</td>
+</tr>
+<tr>
+<td><strong>Slide Rumble</strong>, <strong>Gain</strong>, <strong>Damping</strong>, <strong>Pitch</strong></td>
+<td data-col="What you feel">A rumble as the tyres slide or scrub</td>
+<td data-col="How to tune">Raise to feel slides as texture</td>
+</tr>
+<tr>
+<td><strong>Road Details</strong>, <strong>Road Gain</strong>, <strong>Road Smoothing</strong></td>
+<td data-col="What you feel">Road cracks and bumps</td>
+<td data-col="How to tune">About half strength gives a sense of the road; full can feel grainy</td>
+</tr>
+<tr>
+<td><strong>Spin Vibration</strong>, <strong>Spin Strength</strong>, <strong>Spin Pitch</strong></td>
+<td data-col="What you feel">A hum as the driven wheels spin</td>
+<td data-col="How to tune">Turn off if it annoys you</td>
+</tr>
+<tr>
+<td><strong>Wheelspin Force Reduction</strong></td>
+<td data-col="What you feel">Lighter steering during wheelspin</td>
+<td data-col="How to tune">0 % (off) recommended: it can hide information while you catch a slide</td>
+</tr>
+<tr>
+<td><strong>Engine Vibration</strong>, <strong>Strength</strong>, <strong>Pitch</strong>, <strong>Rev Limiter Kick</strong>, <strong>Load Feel</strong>, <strong>Style</strong>, <strong>Hum When Standing Still</strong></td>
+<td data-col="What you feel">The engine through the wheel</td>
+<td data-col="How to tune">Immersion only; off by default</td>
+</tr>
+<tr>
+<td><strong>Gear Shift</strong>, <strong>Strength</strong>, <strong>Style</strong>, <strong>Downshift Feel</strong>, <strong>Click When Standing Still</strong></td>
+<td data-col="What you feel">A knock when shifting</td>
+<td data-col="How to tune">Immersion only; off by default</td>
+</tr>
+<tr>
+<td><strong>Bottoming Effect</strong>, <strong>Strength</strong>, <strong>Style</strong></td>
+<td data-col="What you feel">Scrapes or hits when the car bottoms out</td>
+<td data-col="How to tune">Turn off if the hits are too strong</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="vibration-pitch">Vibration pitch</h3>
+<p>Pitch is how fast a vibration shakes the wheel; strength is how hard. A low pitch feels like a deep thud or rumble, a high pitch like a fine buzz. Every wheel passes on some pitches better than others, so there is no single right value.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Vibration</th>
+<th>Control</th>
+<th>What happens by itself</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lock-up</td>
+<td data-col="Control"><strong>Texture Feel / Tone</strong>, or <strong>Vibration Pitch</strong> in Legacy mode (Braking tab)</td>
+<td data-col="What happens by itself">Rear lock-ups have a lower pitch than front ones, so you can tell them apart. In Legacy mode the pitch also rises with your speed</td>
+</tr>
+<tr>
+<td>ABS</td>
+<td data-col="Control"><strong>Pulse Frequency</strong> (Braking tab)</td>
+<td data-col="What happens by itself">Nothing: it stays where you set it, at any speed</td>
+</tr>
+<tr>
+<td>Wheelspin</td>
+<td data-col="Control"><strong>Spin Pitch</strong></td>
+<td data-col="What happens by itself">Rises as the wheels spin faster</td>
+</tr>
+<tr>
+<td>Slide</td>
+<td data-col="Control"><strong>Slide Pitch</strong></td>
+<td data-col="What happens by itself">Rises as the tyres slide faster</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td data-col="Control"><strong>Engine Pitch</strong></td>
+<td data-col="What happens by itself">Follows the engine speed</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>It feels buzzy, harsh or tiring:</strong> lower the pitch. Belt and gear wheels often feel better with a lower pitch.</li>
+<li><strong>It feels vague or slow:</strong> raise the pitch. Direct-drive wheels reproduce a high pitch more clearly.</li>
+<li><strong>You can hardly feel it:</strong> raise that vibration's strength first, then try another pitch.</li>
+<li><strong>Two vibrations feel the same:</strong> give one a lower pitch and the other a higher one.</li>
+</ul>
+<p>Change one pitch at a time, in small steps, and save the profile. Profiles keep their pitch settings.</p>
+</section>
+<section>
+<h2 id="advanced-tab">Advanced tab</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What you feel</th>
+<th>How to tune</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Force Response</strong></td>
+<td data-col="What you feel">How quickly every force reaches the wheel</td>
+<td data-col="How to tune"><strong>Instant</strong>: the quickest, with the most detail; the built-in driving profiles use it. <strong>Direct</strong>: no added delay, as in earlier versions; try it if Instant feels harsh on kerbs or your wheel has problems. The two differ only with LMU at 400 Hz. <strong>Responsive</strong>: about 2.5 ms later, smoother. <strong>Smooth</strong>: about 6 ms later, softest</td>
+</tr>
+<tr>
+<td><strong>Texture Response</strong></td>
+<td data-col="What you feel">How quickly the vibrations follow the car</td>
+<td data-col="How to tune">Responsive recommended</td>
+</tr>
+<tr>
+<td><strong>Car Motion Response</strong></td>
+<td data-col="What you feel">How quickly Cornering Feel, Cornering Weight and Brake Feel follow the car</td>
+<td data-col="How to tune"><strong>Direct</strong> (default) is quickest; the smoother choices are calmer and later</td>
+</tr>
+<tr>
+<td><strong>Speed (mute – full)</strong></td>
+<td data-col="What you feel">Vibrations muted at very low speed</td>
+<td data-col="How to tune">Leave as is</td>
+</tr>
+<tr>
+<td><strong>Window Troubleshooting</strong></td>
+<td data-col="What you feel">How the window redraws</td>
+<td data-col="How to tune">Only if other programs' overlays flicker. Your forces are not affected</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="safety-tab">Safety tab</h2>
+<p>These protect you and your wheel from jolts, for example when the game stutters. <strong>Leave them at the recommended values</strong> unless you are asked to change them in a report.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Safety Duration</strong>, <strong>Gain Reduction</strong>, <strong>Safety Smoothing</strong>, <strong>Recovery Ramp Time</strong></td>
+<td data-col="What it does">How long and how strongly the force is softened after a jolt or a crash. <strong>Recovery Ramp Time</strong> only sets how gently the force comes back around a crash; on kerbs it changes nothing</td>
+</tr>
+<tr>
+<td><strong>Safety on Stuttering</strong>, <strong>Stutter Threshold</strong></td>
+<td data-col="What it does">Softens the force when the game stutters</td>
+</tr>
+<tr>
+<td><strong>Jolt Guard</strong>, <strong>Instant Jolt Guard</strong></td>
+<td data-col="What it does">How abrupt a jolt must be before the force is softened</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="raceroom-only-controls">RaceRoom-only controls</h2>
+<p>RaceRoom has its own built-in profiles (new installs start on <strong>Pure Steering (DD Default)</strong>); we are still improving them. Values do not carry over from LMU. Most effects have the same names and feel the same way; these differ:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What you feel</th>
+<th>How to tune</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Steer Torque Source</strong></td>
+<td data-col="What you feel"><strong>Steering Rack</strong> (recommended): the car's own steering force; RaceRoom's FFB settings do not change it. <strong>Game FFB</strong>: RaceRoom's own force feedback, which follows its settings</td>
+<td data-col="How to tune">Keep Steering Rack, unless you want RaceRoom's own feel</td>
+</tr>
+<tr>
+<td><strong>Master Gain</strong>, <strong>Steering Rack Gain</strong>, <strong>Game FFB Gain</strong></td>
+<td data-col="What you feel">Strength</td>
+<td data-col="How to tune">Steering Scale, Strength Margin and Car Strength are LMU-only</td>
+</tr>
+<tr>
+<td><strong>Steering Smoothing</strong></td>
+<td data-col="What you feel">Smooths a grainy feel in RaceRoom's force</td>
+<td data-col="How to tune">Off keeps it raw; the delay is shown</td>
+</tr>
+<tr>
+<td><strong>Understeer Smoothing</strong>, <strong>Understeer Release</strong></td>
+<td data-col="What you feel">Smoother lightening as grip goes and as it returns</td>
+<td data-col="How to tune">Lower is quicker</td>
+</tr>
+<tr>
+<td><strong>Cornering Cues</strong> (Easy)</td>
+<td data-col="What you feel">Weight that follows cornering and tyre load</td>
+<td data-col="How to tune">100 % is the strongest built-in for direct-drive wheels</td>
+</tr>
+<tr>
+<td><strong>Rear Step-out Cue</strong> (Easy)</td>
+<td data-col="What you feel">The rear starting to slide, also early under power</td>
+<td data-col="How to tune">As above</td>
+</tr>
+<tr>
+<td><strong>Kick Strength</strong> (Easy)</td>
+<td data-col="What you feel">The kicks while turning, under braking and under power</td>
+<td data-col="How to tune">As above</td>
+</tr>
+<tr>
+<td><strong>Slide Onset Kick</strong></td>
+<td data-col="What you feel">A kick toward counter-steer as the car starts to slide while coasting</td>
+<td data-col="How to tune"></td>
+</tr>
+<tr>
+<td><strong>Power Slide Early Cue</strong></td>
+<td data-col="What you feel">An early push when power breaks the rear loose in a corner</td>
+<td data-col="How to tune"></td>
+</tr>
+<tr>
+<td><strong>Power Kick</strong>, <strong>Braking Kick</strong></td>
+<td data-col="What you feel">Kicks under power and under braking</td>
+<td data-col="How to tune"></td>
+</tr>
+<tr>
+<td><strong>TC Pulse</strong></td>
+<td data-col="What you feel">A vibration while traction control cuts power</td>
+<td data-col="How to tune">A low setting is enough</td>
+</tr>
+<tr>
+<td><strong>Stationary Damping</strong></td>
+<td data-col="What you feel">Resistance when stopped</td>
+<td data-col="How to tune"></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</div></div>
+</div></main>
+<div class="night"><footer><a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="36" height="36">FFB-HUB <small>formerly lmuFFB</small></a><a href="guides.html" aria-current="true">Guides</a><a href="https://github.com/coasting-nc/LMUFFB/releases">What’s new</a><a class="mail" href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact us</a><a href="privacy.html#contact">Business contact</a><a href="privacy.html">Privacy</a><a class="ico" href="https://discord.gg/nSp5QFH2dX" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><a class="btn give" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg>Donate to support this app</a><small class="copy">© 2026 Erwin Moss</small></footer></div>
+<script src="assets/site.js"></script>
+</body>
+</html>

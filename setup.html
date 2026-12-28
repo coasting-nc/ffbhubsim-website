@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to set up FFB-HUB for LMU and RaceRoom · FFB-HUB</title>
+<meta name="description" content="Install FFB-HUB, set up Le Mans Ultimate or RaceRoom, choose a profile, set the strength for your wheel, and update without losing your settings.">
+<link rel="canonical" href="https://www.ffbhubsim.com/setup.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FFB-HUB">
+<meta property="og:title" content="How to set up FFB-HUB for LMU and RaceRoom · FFB-HUB">
+<meta property="og:description" content="Install FFB-HUB, set up Le Mans Ultimate or RaceRoom, choose a profile, set the strength for your wheel, and update without losing your settings.">
+<meta property="og:url" content="https://www.ffbhubsim.com/setup.html">
+<meta property="og:image" content="https://www.ffbhubsim.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FFB-HUB, formerly lmuFFB: the FFB app for sim racing">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png">
+<link rel="preload" href="assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem('ffbhub-theme')==='dark')document.documentElement.setAttribute('data-dark','')}catch{}</script>
+</head>
+<body>
+<div class="band"><div class="wrap"><span>Enjoying FFB-HUB?</span><a class="btn small" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg><span class="long">Donate to support this app</span><span class="short">Donate</span></a></div></div>
+<div class="stripe amber plain" id="top"><div class="wrap">
+  <header class="top"><a class="brand" href="index.html" aria-label="FFB-HUB, home page"><img src="assets/logo.png" alt="" width="44" height="44"></a>
+    <nav aria-label="Main"><a href="index.html#why">Why FFB-HUB</a><a href="index.html#adjust">Adjust while driving</a><a href="index.html#setup">Quick setup</a><a href="guides.html" aria-current="true">Guides</a><a href="index.html#videos">Videos</a><a class="mail" href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact us</a></nav><a class="btn small give" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg>Donate</a><a class="ico" href="https://discord.gg/nSp5QFH2dX" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><button class="ico theme" type="button" aria-label="Dark theme"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 2.4a7.6 7.6 0 0 1 0 15.2z" fill="currentColor" stroke="none"/></svg></button></header>
+</div></div>
+<main><div class="guides read">
+<p class="up"><a href="guides.html">Guides</a></p>
+<h1>FFB-HUB setup guide</h1>
+<details class="toc small"><summary>On this page</summary><ul><li><a href="#installation--configuration">Installation &amp; Configuration</a></li><li><a href="#where-your-settings-are">Where your settings are</a></li><li><a href="#updating-to-a-new-version-without-losing-your-settings">Updating to a new version without losing your settings</a></li><li><a href="#easy-and-advanced-views-lmu">Easy and Advanced views (LMU)</a></li><li><a href="#choosing-a-profile-for-lmu">Choosing a profile for LMU</a></li><li><a href="#strength-and-vibration-settings-lmu">Strength and vibration settings (LMU)</a></li><li><a href="#weaker-and-stronger-wheels-set-the-strength-with-master-gain-lmu">Weaker and stronger wheels: set the strength with Master Gain (LMU)</a></li><li><a href="#button-bindings">Button bindings</a></li><li><a href="#recording-a-log-to-report-a-problem">Recording a log to report a problem</a></li></ul></details>
+<div class="cols"><nav class="toc" aria-label="On this page"><ul><li><a href="#installation--configuration">Installation &amp; Configuration</a></li><li><a href="#where-your-settings-are">Where your settings are</a></li><li><a href="#updating-to-a-new-version-without-losing-your-settings">Updating to a new version without losing your settings</a></li><li><a href="#easy-and-advanced-views-lmu">Easy and Advanced views (LMU)</a></li><li><a href="#choosing-a-profile-for-lmu">Choosing a profile for LMU</a></li><li><a href="#strength-and-vibration-settings-lmu">Strength and vibration settings (LMU)</a></li><li><a href="#weaker-and-stronger-wheels-set-the-strength-with-master-gain-lmu">Weaker and stronger wheels: set the strength with Master Gain (LMU)</a></li><li><a href="#button-bindings">Button bindings</a></li><li><a href="#recording-a-log-to-report-a-problem">Recording a log to report a problem</a></li></ul></nav>
+<div class="doc">
+<section>
+<h2 id="installation--configuration">Installation &amp; Configuration</h2>
+<p>For both LMU and RaceRoom:</p>
+<ol>
+<li>
+<p>Extract the zip to a folder where you can write files, such as a folder in Documents or Downloads. Do not use Program Files.</p>
+</li>
+<li>
+<p>Start FFBHUB.exe</p>
+</li>
+<li>
+<p>Select your wheel under FFB Device.</p>
+</li>
+<li>
+<p>Choose LMU or RaceRoom using the Game selector at the top of the app.</p>
+</li>
+<li>
+<p>Run the game in Borderless Mode or VR (you can run the game before or after the app, it does not make any difference).</p>
+</li>
+<li>
+<p>In RaceRoom, you can keep your usual force feedback settings: with Front Axle tab -&gt; Steer Torque Source on <strong>Steering Rack</strong> (recommended) they do not change what you feel. <strong>Game FFB</strong>, which the T300 Default profile uses, follows RaceRoom's own FFB settings; with RaceRoom's FFB Strength at 0% the two feel the same. If two forces seem to fight, turn RaceRoom's force feedback off.</p>
+</li>
+<li>
+<p>In LMU, you can keep your usual force feedback settings: with the default <strong>Shaft Torque</strong> source (step 8) they do not change what you feel, so you do not need to change them when you switch between the app and LMU's own force feedback. You do not need to turn LMU's force feedback off or set its Strength to 0%; older guides and videos said so, but it is out of date.</p>
+<ul>
+<li>Optional: if your LMU version has &quot;Use Constant Steering Force Effect&quot;, turning it off may avoid a short bump when you leave or enter the car.</li>
+<li><strong>If you have a Logitech wheel</strong> and feel no force from FFB-HUB, or a second force, turn off LMU's <strong>Use vendor specific Force Feedback</strong> and <strong>TRUEFORCE</strong>, then <strong>restart LMU</strong>. The restart matters. You can turn them on again when you drive without FFB-HUB.</li>
+<li>The <a href="troubleshooting.html#which-in-game-ffb-settings-should-i-use-in-lmu">troubleshooting guide</a> explains what each LMU setting changes with the app.</li>
+</ul>
+</li>
+<li>
+<p>With the default <strong>Shaft Torque</strong> source, LMU's FFB settings do not change what you feel. With Front Axle tab -&gt; <strong>In-Game FFB</strong>, LMU's Strength, Sensitivity, Minimum Steering Torque and Smoothing shape the force, as they do without the app; for LMU's plain force use Strength 100%, Sensitivity 100%, Minimum Steering Torque 0% and Smoothing 0, and set the strength in the app.</p>
+</li>
+<li>
+<p><strong>Enable LMU's 400 Hz telemetry (recommended).</strong> By default LMU sends its data 100 times per second. With 400 Hz telemetry, FFB-HUB gets each update sooner and the force feels cleaner. To enable it:</p>
+<ol>
+<li>Close LMU.</li>
+<li>Open the <code>UserData\player</code> folder inside LMU's install folder. FFB-HUB's notice has a button that opens it.</li>
+<li>Open <strong>Settings.JSON</strong> in a text editor.</li>
+<li>Search for <strong>Plugin Mask</strong> (Ctrl+F; the file is long) and set it to <strong>1</strong> (by default it is <strong>4</strong>).</li>
+<li>Save the file and start LMU again.</li>
+</ol>
+<p>The status line then shows &quot;Connected to LMU (400 Hz)&quot;. While LMU runs at 100 Hz, FFB-HUB shows a notice with these steps; you can dismiss it and reopen it with the yellow button next to the status. LMU keeps this setting when FFB-HUB is closed; to go back to 100 Hz, set <strong>Plugin Mask</strong> to <strong>4</strong> again.</p>
+</li>
+<li>
+<p>Check <strong>Wheelbase Max Torque</strong> (asked at the first start; later under <strong>Tools &gt; Quick Setup: Your Wheel...</strong>), choose a profile (see &quot;Choosing a profile&quot; below) and adjust <strong>Master Gain</strong>. The same window can give wheel buttons to Master Gain and Car Steering Strength (optional).</p>
+</li>
+</ol>
+<p>When not in VR, make sure the game <strong>Display Mode</strong> is <strong>Borderless</strong> (prevents crashes and minimizing, and lets FFB-HUB's on-screen messages appear over the game).</p>
+</section>
+<section>
+<h2 id="where-your-settings-are">Where your settings are</h2>
+<ul>
+<li>FFB-HUB keeps your settings and profiles in the <strong>settings-v2</strong> folder next to FFBHUB.exe (profiles in <code>settings-v2/user_presets</code>). The folder button next to the profile list opens it.</li>
+<li>When you update from an older version, your settings and profiles are converted once, and the original files are kept in <code>settings-v2/legacy-backup</code>.</li>
+<li>To use a profile someone shared, use <strong>Import</strong> (any folder works), or copy it into <code>settings-v2/user_presets</code>. A profile copied into the old <code>user_presets</code> folder is imported at the next start.</li>
+<li>To go back to an older version, run it from its own folder.</li>
+</ul>
+</section>
+<section>
+<h2 id="updating-to-a-new-version-without-losing-your-settings">Updating to a new version without losing your settings</h2>
+<p>To keep both the old and the new version of the app, in separate folders:</p>
+<ol>
+<li>Extract the new zip to a new folder and close FFB-HUB if it is running.</li>
+<li>Copy the <strong>settings-v2</strong> folder from the old folder next to the new FFBHUB.exe.</li>
+<li>If you are coming from a version before 0.8 (no <strong>settings-v2</strong> folder), copy <code>config.toml</code>, the <code>user_presets</code> folder and, for RaceRoom, the <code>r3e</code> folder instead; they are converted at the first start.</li>
+<li>Start the new FFBHUB.exe.</li>
+</ol>
+<p>You can also make an extra backup of your current profile(s) using the <strong>Export</strong> button in the app (in the profile bar at the top), and save them somewhere safe. You can later use the <strong>Import</strong> button to bring them back.</p>
+<p>If you no longer need the old version, you can delete its folder once you have a backup of your previous settings and have checked that everything is in the new version.</p>
+<hr />
+<p><strong>Alternative option (update &quot;in place&quot;):</strong></p>
+<p>The download contains only the app and its documents, never a <code>settings-v2</code> folder, so you can also update &quot;in place&quot;: your settings, profiles, car bindings and logs are kept.</p>
+<p>To do that:</p>
+<ol>
+<li>Close FFB-HUB.</li>
+<li>Make a backup of your existing FFB-HUB folder.</li>
+<li>Copy the new app version into the existing app folder: Extract the new zip into the folder that holds your current FFBHUB.exe, and choose <strong>Replace the files</strong> when Windows asks.</li>
+<li>Start FFBHUB.exe. Your settings and profiles are as you left them.</li>
+</ol>
+</section>
+<section>
+<h2 id="easy-and-advanced-views-lmu">Easy and Advanced views (LMU)</h2>
+<p>The window opens in <strong>Easy</strong> when you use a built-in profile: one page with the essential settings, where a few sliders each set several related settings for you. <strong>Advanced</strong> shows every tab and setting. Switch at the top of the window at any time; switching never changes a setting. <strong>Game and Wheel</strong> folds itself to one line once the game is connected and your wheel works, and opens again if something needs a look.</p>
+</section>
+<section>
+<h2 id="choosing-a-profile-for-lmu">Choosing a profile for LMU</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Effects</th>
+<th>Balance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>e-Sports (smooth)</strong></td>
+<td data-col="Effects">• The default, and where new users start<br>• Like <strong>e-Sports</strong>, with <strong>Steering Force Response</strong> on Responsive for a smoother road and <strong>Kerb Softening (Preview)</strong> at 100 % for softer hits on kerbs<br>• A very small cost in quickness against e-Sports</td>
+<td data-col="Balance">e-Sports' early cues without the grain and the sharp kerb hits.</td>
+</tr>
+<tr>
+<td><strong>e-Sports (smooth) v2 (Preview)</strong></td>
+<td data-col="Effects">• Like <strong>e-Sports (smooth)</strong>, but lighter in corners, with stronger lock-up vibration and a firmer <strong>Power Kick</strong><br>• A preview: tell us which of the two you prefer</td>
+<td data-col="Balance">For drivers who find <strong>e-Sports (smooth)</strong> heavy in corners, or want to notice a lock-up sooner.</td>
+</tr>
+<tr>
+<td><strong>Clear Cues All-Round</strong></td>
+<td data-col="Effects">• For every car (the default until 0.8.283)<br>• Clear rear and rotation cues from <strong>Cornering Feel</strong>, <strong>SoP Self-Aligning Torque</strong> and the kicks<br>• Clear <strong>Cornering Weight</strong> and <strong>Brake Feel</strong>, light <strong>Direction Change Weight</strong><br>• A light <strong>Lock-up Vibration</strong> that never covers the steering<br>• Off: <strong>Understeer Effect</strong>, <strong>Center Feel</strong>, ABS and surface vibrations</td>
+<td data-col="Balance">Clear cues on a calm base, without clipping at 12 Nm.</td>
+</tr>
+<tr>
+<td><strong>Pure Cornering</strong></td>
+<td data-col="Effects">• The most direct and raw<br>• Strongest <strong>Cornering Feel</strong> and a firm <strong>SoP Self-Aligning Torque</strong><br>• <strong>Direction Change Weight</strong>, like Clear Cues All-Round<br>• The earliest <strong>Rotation Kick</strong> and strongest <strong>Power Kick</strong> (as in e-Sports)<br>• Off: <strong>Understeer Effect</strong>, <strong>Brake Feel</strong>, <strong>Smart Hands-off Protection</strong> and all added vibrations (lock-up, ABS, slide)</td>
+<td data-col="Balance">What the car does in corners, with nothing added on top.</td>
+</tr>
+<tr>
+<td><strong>e-Sports</strong></td>
+<td data-col="Effects">• The quickest response: no setting adds delay between the car and your wheel<br>• Built on Clear Cues All-Round, with stronger rear and rotation cues from <strong>SoP Self-Aligning Torque</strong> and the kicks (as strong as in Pure Cornering)<br>• <strong>Steering Force Response</strong> on Direct: the road can feel a little grainier; Responsive smooths it at a very small cost in quickness<br>• Clear <strong>Cornering Weight</strong> and <strong>Brake Feel</strong>, a light <strong>Lock-up Vibration</strong><br>• Off: <strong>Understeer Effect</strong>, <strong>Center Feel</strong>, ABS and surface vibrations</td>
+<td data-col="Balance">The earliest cues, for drivers who want every reaction as soon as possible. Set LMU to 400 Hz and keep your wheelbase software's smoothing low.</td>
+</tr>
+<tr>
+<td><strong>Immersive</strong></td>
+<td data-col="Effects">• <strong>e-Sports (smooth)</strong> with <strong>Engine Vibration</strong> and <strong>Gear Shift</strong> on<br>• The rest as <strong>e-Sports (smooth)</strong></td>
+<td data-col="Balance">For drivers who want to feel the engine and the gear changes. Lower <strong>Gear Shift</strong> if the knocks feel too strong.</td>
+</tr>
+<tr>
+<td><strong>Balanced Feel</strong></td>
+<td data-col="Effects">• The all-round profile<br>• Medium <strong>Cornering Feel</strong> with <strong>Cornering Feel Boost (Slide)</strong><br>• The strongest <strong>Brake Feel</strong><br>• A clear <strong>Understeer Effect</strong> and a noticeable <strong>Slide Rumble</strong><br>• Moderate kicks, light smoothing, some <strong>Kerb Calming</strong> and light <strong>Smart Hands-off Protection</strong><br>• Off: lock-up and ABS vibrations</td>
+<td data-col="Balance">Every cue present at a moderate level, a little softer than Pure Cornering.</td>
+</tr>
+<tr>
+<td><strong>Clean Steering + Lock-Up</strong></td>
+<td data-col="Effects">• The braking profile<br>• <strong>Lock-up Vibration</strong> and <strong>ABS Pulse</strong> both on<br>• Strong <strong>Cornering Feel</strong> (slightly smoothed)<br>• The strongest <strong>SoP Self-Aligning Torque</strong>, <strong>Braking Kick</strong> and <strong>Cornering Weight</strong><br>• Some <strong>Brake Feel</strong> and a clear <strong>Understeer Effect</strong><br>• Off: <strong>Power Kick</strong><br>• Slightly lower Steering Scale and Master Gain than the others</td>
+<td data-col="Balance">Steering-led, with clear feedback when you brake hard or lock a tyre.</td>
+</tr>
+<tr>
+<td><strong>Clean Steering</strong></td>
+<td data-col="Effects">• Mostly the car's own steering force<br>• Light <strong>Cornering Feel</strong>, <strong>SoP Self-Aligning Torque</strong>, <strong>Understeer Effect</strong> and <strong>Brake Feel</strong><br>• A small <strong>Power Kick</strong><br>• Off: <strong>Braking Kick</strong> and all added vibrations</td>
+<td data-col="Balance">Clean and steering-led, with few added effects.</td>
+</tr>
+<tr>
+<td><strong>Minimalist Steering</strong></td>
+<td data-col="Effects">• The calmest<br>• The weakest <strong>Cornering Feel</strong>, <strong>SoP Self-Aligning Torque</strong> and <strong>Understeer Effect</strong><br>• The strongest <strong>Kerb Calming</strong> and the most smoothing<br>• A light <strong>Slide Rumble</strong> and light <strong>Cornering Weight</strong><br>• Off: <strong>Brake Feel</strong><br>• Vibrations a little quieter overall</td>
+<td data-col="Balance">Smooth and calm, with soft kerbs.</td>
+</tr>
+<tr>
+<td><strong>Classic Feel (Shaft Torque)</strong></td>
+<td data-col="Effects">• For direct-drive wheels, like early versions of the app<br>• Light steering, so <strong>Cornering Feel</strong> and <strong>SoP Self-Aligning Torque</strong> stand out<br>• Off: <strong>Understeer Effect</strong>, <strong>Brake Feel</strong>, <strong>Cornering Weight</strong> and all added vibrations</td>
+<td data-col="Balance">Light steering with clear cornering and rear cues.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other profiles:</p>
+<ul>
+<li>T300 Default: Thrustmaster T300 and similar belt or gear wheels.</li>
+</ul>
+</section>
+<section>
+<h2 id="strength-and-vibration-settings-lmu">Strength and vibration settings (LMU)</h2>
+<ul>
+<li><strong>Car Steering Strength</strong> (Front Axle tab): each car starts at a similar strength automatically. If one car feels too heavy or too light, adjust it here, also while driving or with a wheel button; FFB-HUB remembers it for that car on your computer. 100% is the automatic strength; a higher value makes the steering heavier. RaceRoom has it too: there every car starts at 100%, the strength the game gives it.</li>
+<li><strong>Minimum Vibration Strength</strong> (General tab, Wheelbase Configuration): on weaker wheels, raise it if road, lock-up or other vibrations feel too faint. It belongs to your wheel, not to the profile.</li>
+</ul>
+</section>
+<section>
+<h2 id="weaker-and-stronger-wheels-set-the-strength-with-master-gain-lmu">Weaker and stronger wheels: set the strength with Master Gain (LMU)</h2>
+<p>The built-in profiles use the same share of your wheel's maximum torque on every wheel, so on a weak wheel they feel light and on a very strong wheel they can feel heavy. Keep <strong>Wheelbase Max Torque</strong> at what your wheel really gives: its maximum torque, or less if you lowered the strength in the wheel's own software. Change only <strong>Master Gain</strong>: Wheelbase Max Torque is not a strength control. Most of the force does not change with it, but the damping does. Master Gain scales the steering, the car cues and the vibrations together, so nothing else needs changing. Starting points:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Built-in profile</th>
+<th style="text-align:right">Master Gain as shipped</th>
+<th style="text-align:right">5 Nm wheel</th>
+<th style="text-align:right">25 Nm wheel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>e-Sports (smooth), its v2 (Preview), Clear Cues All-Round, e-Sports, Immersive</td>
+<td style="text-align:right" data-col="Master Gain as shipped">40 %</td>
+<td style="text-align:right" data-col="5 Nm wheel">80–100 %</td>
+<td style="text-align:right" data-col="25 Nm wheel">about 28 %</td>
+</tr>
+<tr>
+<td>Balanced Feel, Pure Cornering</td>
+<td style="text-align:right" data-col="Master Gain as shipped">44 %</td>
+<td style="text-align:right" data-col="5 Nm wheel">80–100 %</td>
+<td style="text-align:right" data-col="25 Nm wheel">about 31 %</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Strong wheels (about 25 Nm):</strong> lower Master Gain by about 30 %. Drivers on strong wheels settled at about 5 Nm at the heaviest steering, where the shipped value gives about 7 Nm.</li>
+<li><strong>Weak wheels (about 5 Nm):</strong> raise Master Gain to 80–100 %, about 2 to 2½ times the shipped value. Going higher adds weight in normal corners but makes the hardest corners go flat at the wheel's limit. Lower <strong>Global Vibrations Strength</strong> only if the vibrations then feel too strong.</li>
+<li><strong>Switching cars:</strong> within GT3, cars come out at a similar strength, so no change is needed. If one car still feels different, use <strong>Car Steering Strength</strong> for that car.</li>
+</ul>
+<p>These are starting points from drivers' logs; adjust to taste.</p>
+</section>
+<section>
+<h2 id="button-bindings">Button bindings</h2>
+<ul>
+<li>In the <strong>Button Bindings</strong> tab you can bind wheel or controller buttons to Master Gain, other settings, profile switching and <strong>Start / Stop Logging</strong>.</li>
+<li>Bindings work whenever LMU is running (garage, pits, menus or on track), even when FFB-HUB is not the active window. Settings that can only change while parked show a message if you press them while moving.</li>
+<li><strong>Logging:</strong> with one button bound, it starts and stops logging. Bind a second button if you want separate Start and Stop buttons.</li>
+<li><strong>On-screen messages</strong> confirm each change. Starting a recording shows a red circle and &quot;STARTED RECORDING&quot;; stopping shows a grey square and &quot;STOPPED RECORDING&quot; with the saved file name. They appear over the game in borderless or windowed mode, not in exclusive fullscreen or VR. You can turn them off with &quot;Show overlay confirmation&quot; in the Button Bindings tab.</li>
+</ul>
+</section>
+<section>
+<h2 id="recording-a-log-to-report-a-problem">Recording a log to report a problem</h2>
+<p>Whenever you run into a problem or feel something on the wheel you dislike, recording a log right as it happens helps us see what occurred and fix it quickly.</p>
+<ol>
+<li>
+<p><strong>Bind a wheel button to Start / Stop Logging (recommended):</strong></p>
+<ul>
+<li>
+<p>Open the <strong>Button Bindings</strong> tab and find <strong>Start / Stop Logging</strong>.</p>
+</li>
+<li>
+<p><strong>Click to assign</strong> in the <strong>Increase / Toggle / On</strong> column and press a button on your wheel (<code>Esc</code> cancels).</p>
+</li>
+<li>
+<p>With <strong>one button</strong> bound, it acts as a toggle: press it once while driving to start recording as soon as you feel the issue, and press it a second time to stop.</p>
+</li>
+<li>
+<p>If you want separate buttons instead, bind a second button under <strong>Decrease / Off</strong>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Overlay Confirmation Messages</p>
+<ul>
+<li>
+<p>Optional: The app shows overlay messages to confirm when it starts or stops recording a log.</p>
+</li>
+<li>
+<p>They show over the game in Borderless mode. If they do not, check that <strong>Show overlay confirmation</strong> is ticked in <strong>Button Bindings</strong>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Find the log and attach it to a GitHub issue:</strong></p>
+<ul>
+<li>Logs are saved inside the <strong><code>logs</code></strong> folder next to <code>FFBHUB.exe</code>. If you change car or track while recording, the app starts a new log file.</li>
+<li><strong>Keep recordings short:</strong> start recording just before the problem and stop soon after it. A log grows by about 15 MB per minute of driving. Two to ten minutes that include the problem are usually enough; longer recordings, up to a full race, are welcome too.</li>
+<li>If you change car or track while recording, the app starts a new log file, so a single recording can generate multiple log files. For convenience, you can zip the whole logs folder and share that.</li>
+<li><a href="https://github.com/coasting-nc/LMUFFB/issues">Open a GitHub issue</a>, describe the problem and attach the <code>.log</code> files, or zip the whole <strong><code>logs</code></strong> folder and attach the zip.</li>
+<li>GitHub limits single attachments to <strong>25 MB</strong> (under two minutes of driving). For a larger file, or if you have any other issues uploading the file to GitHub, upload it to a file-sharing site (for example Google Drive, OneDrive or Dropbox) and post the link in the issue.</li>
+</ul>
+</li>
+</ol>
+</section>
+</div></div>
+</div></main>
+<div class="night"><footer><a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="36" height="36">FFB-HUB <small>formerly lmuFFB</small></a><a href="guides.html" aria-current="true">Guides</a><a href="https://github.com/coasting-nc/LMUFFB/releases">What’s new</a><a class="mail" href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact us</a><a href="privacy.html#contact">Business contact</a><a href="privacy.html">Privacy</a><a class="ico" href="https://discord.gg/nSp5QFH2dX" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><a class="btn give" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg>Donate to support this app</a><small class="copy">© 2026 Erwin Moss</small></footer></div>
+<script src="assets/site.js"></script>
+</body>
+</html>
