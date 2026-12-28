@@ -1,0 +1,142 @@
+// FFB-HUB website. Every part runs only on the pages that have its elements.
+(() => {
+  const root = document.documentElement;
+  const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
+
+  // Theme: light, unless the visitor chose dark before. Stored only after a choice.
+  const themes = $$('.theme');
+  const showTheme = () => { const dark = root.hasAttribute('data-dark'); themes.forEach(b => { b.setAttribute('aria-pressed', dark); b.title = dark ? 'Switch to light' : 'Switch to dark'; }); };
+  themes.forEach(b => b.addEventListener('click', () => {
+    const dark = root.toggleAttribute('data-dark'); showTheme();
+    try { localStorage.setItem('ffbhub-theme', dark ? 'dark' : 'light'); } catch {}
+  }));
+  showTheme();
+
+  // The donation bar gets lower after scrolling
+  const band = $('.band');
+  const lower = () => band.classList.toggle('down', scrollY > 24);
+  if (band) { addEventListener('scroll', lower, { passive: true }); lower(); }
+
+  // The game buttons move together
+  const picks = $$('button[data-pick]');
+  picks.forEach(b => b.addEventListener('click', () => {
+    picks.forEach(x => x.setAttribute('aria-pressed', x.dataset.pick === b.dataset.pick));
+    $$('[data-game]').forEach(e => { e.hidden = e.dataset.game !== b.dataset.pick; });
+  }));
+
+  // The big name fills the width of its box, up to data-max pixels
+  const names = $$('.name1');
+  const fit = () => names.forEach(el => {
+    el.style.fontSize = '100px'; el.style.width = 'max-content';
+    const w = el.getBoundingClientRect().width; el.style.width = '';
+    el.style.fontSize = Math.min(+el.dataset.max, 100 * el.parentElement.clientWidth / w * .985) + 'px';
+  });
+  if (names.length) { addEventListener('resize', fit); document.fonts.addEventListener('loadingdone', fit); fit(); }
+
+  // The ring around a drawn wheel, filled from 0 to 1
+  const ring = (arc, part, colour) => { arc.style.strokeDasharray = `${part * 283 || .01} 400`; arc.style.stroke = colour; };
+
+  // "Set Master Gain to taste": no number is shown
+  $$('[data-gain]').forEach(box => {
+    const input = $('input', box), arc = $('.arc', box);
+    $('.rim', box).style.transform = 'rotate(-24deg)';
+    const go = () => { const v = +input.value; ring(arc, .1 + v * .009, 'var(--gauge)'); input.setAttribute('aria-valuetext', v < 34 ? 'Lighter' : v < 67 ? 'In between' : 'Heavier'); };
+    input.addEventListener('input', go); go();
+  });
+
+  // "Press while you drive": the two buttons change Master Gain, and the message says so
+  const bind = $('[data-bind]');
+  if (bind) {
+    const arc = $('.grip .arc', bind), now = $('.toast span', bind); let gain = 42;
+    const show = () => ring(arc, gain / 100, 'var(--gauge)');
+    $$('[data-step]', bind).forEach(b => b.addEventListener('click', () => {
+      const step = +b.dataset.step, next = Math.min(100, Math.max(0, gain + step)); if (next === gain) return;
+      gain = next; show(); now.innerHTML = `${gain}% <i>(${step > 0 ? '+' : ''}${step})</i>`;
+    }));
+    show();
+  }
+
+  // "Overlay confirmations": a still picture of a road at night
+  const screen = $('.screen');
+  if (screen) {
+    const cv = $('canvas', screen), g = cv.getContext('2d'), t = 2.2, bend = Math.sin(t * .42) * .8 + Math.sin(t * .17 + 1) * .35;
+    const draw = () => {
+      const r = Math.min(devicePixelRatio || 1, 2), W = screen.clientWidth, H = screen.clientHeight, hor = H * .36;
+      cv.width = W * r; cv.height = H * r; g.setTransform(r, 0, 0, r, 0, 0);
+      const sky = g.createLinearGradient(0, 0, 0, hor); sky.addColorStop(0, '#05070c'); sky.addColorStop(1, '#15224a');
+      g.fillStyle = sky; g.fillRect(0, 0, W, hor + 1);
+      g.fillStyle = '#090d18'; g.beginPath(); g.moveTo(0, hor + 1);
+      for (let x = 0; x <= W; x += 8) { const u = x / W * 6 + t * .1 * bend + bend; g.lineTo(x, hor - 16 - 11 * Math.sin(u * 1.3) - 7 * Math.sin(u * 3.1)); }
+      g.lineTo(W, hor + 1); g.fill();
+      for (let y = Math.floor(hor); y < H; y++) {
+        const p = (y - hor) / (H - hor), s = t * 9 + 7 / (p + .035), far = (1 - p) ** 2.4;
+        const mid = W / 2 + bend * far * W * .4, half = W * (.012 + .6 * p), kerb = half * .11;
+        g.fillStyle = Math.floor(s / 3) & 1 ? '#0a101c' : '#0c1322'; g.fillRect(0, y, W, 1);
+        g.fillStyle = Math.floor(s) & 1 ? '#3f62f0' : '#dfe6fb'; g.fillRect(mid - half - kerb, y, 2 * (half + kerb), 1);
+        g.fillStyle = '#1b2232'; g.fillRect(mid - half, y, 2 * half, 1);
+        g.fillStyle = '#c9d2ea'; g.fillRect(mid - half * .96, y, half * .022, 1); g.fillRect(mid + half * .938, y, half * .022, 1);
+      }
+      const lamp = g.createRadialGradient(W / 2, H * .72, 10, W / 2, H * .72, W * .42); lamp.addColorStop(0, '#fff2d838'); lamp.addColorStop(1, '#fff2d800');
+      g.fillStyle = lamp; g.fillRect(0, hor, W, H - hor);
+    };
+    addEventListener('resize', draw); draw();
+  }
+
+  // Videos: the arrows slide by one screen; swiping and the Tab key work too
+  const slide = $('.slide');
+  if (slide) {
+    const back = $('.go-on.back'), next = $('.go-on.next');
+    const mark = () => { back.hidden = slide.scrollLeft < 8; next.hidden = slide.scrollLeft > slide.scrollWidth - slide.clientWidth - 8; };
+    const go = by => slide.scrollBy({ left: by * (slide.clientWidth + 30) });
+    back.addEventListener('click', () => { go(-1); next.hidden = false; next.focus({ preventScroll: true }); });
+    next.addEventListener('click', () => { go(1); back.hidden = false; back.focus({ preventScroll: true }); });
+    slide.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+  }
+
+  // Guides: copy the address of a guide
+  $$('[data-copy]').forEach(b => {
+    const words = b.lastElementChild, before = words.textContent; let timer = 0;
+    const say = t => { words.textContent = t; clearTimeout(timer); timer = setTimeout(() => { words.textContent = before; }, 2000); };
+    b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.copy).then(() => say('Copied'), () => say('Not copied')));
+  });
+
+  // Contact address: scrambled in the page, put together only after a click, and then shown in words
+  $$('[data-reach]').forEach(b => b.addEventListener('click', () => {
+    const clear = s => [...s].reverse().map(c => c === ' ' ? c : String.fromCharCode((c.charCodeAt(0) - 97 + 19) % 26 + 97)).join('');
+    const [who, site, end] = clear(b.dataset.reach).split(' '), real = () => who + String.fromCharCode(64) + site + '.' + end;
+    const box = document.createElement('div'), say = document.createElement('span'), copy = b.cloneNode(false), mail = b.cloneNode(false);
+    box.className = 'reach'; say.className = 'addr'; say.tabIndex = -1; say.textContent = `${who} (at) ${site} (dot) ${end}`;
+    copy.removeAttribute('data-reach'); mail.removeAttribute('data-reach'); copy.textContent = 'Copy address'; mail.textContent = 'Write an email';
+    copy.addEventListener('click', () => navigator.clipboard.writeText(real()).then(() => { copy.textContent = 'Copied'; }, () => { copy.textContent = 'Copy failed'; }));
+    mail.addEventListener('click', () => { location.href = 'mail' + 'to:' + real(); });
+    box.append(say, copy, mail); b.replaceWith(box); say.focus();
+  }));
+
+  // Contact form: shows only the fields that fit the choice. Nothing is loaded or sent before "Send"; the text stays if sending fails.
+  const form = $('[data-form]');
+  if (form) {
+    const done = $('.done'), fail = $('.fail', form), start = Date.now(), says = () => $('[name=kind]:checked', form);
+    const show = () => {
+      const kind = says().value;
+      $$('[data-for]', form).forEach(e => { e.hidden = !e.dataset.for.split(' ').includes(kind); });
+      $$('[data-must]', form).forEach(e => { e.required = e.dataset.must === kind; });
+      $$('.row input', form).forEach(e => { e.disabled = !!e.closest('[data-for][hidden]'); });
+    };
+    const asked = new URLSearchParams(location.search).get('about');
+    $$('[name=kind]', form).forEach(e => { if (e.value === asked) e.checked = true; });
+    form.addEventListener('change', show); show(); form.hidden = false;
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); if (form.ariaBusy === 'true') return;
+      const about = says().nextElementSibling.textContent, data = { access_key: form.dataset.form, from_name: 'FFB-HUB website', About: about };
+      for (const [k, v] of new FormData(form)) if (k !== 'kind' && v.trim()) data[k] = v.trim();
+      const words = (data.message || '').replace(/\s+/g, ' '), mark = Math.random().toString(36).slice(2, 6).toUpperCase();
+      data.subject = `[Website Form] ${about}: ${words.length > 50 ? words.slice(0, 50) + '…' : words} (${mark})`;
+      form.ariaBusy = 'true'; fail.hidden = true; let sent = false;
+      if (data.message && !data.botcheck && Date.now() - start > 3000) try {
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout(20000) });
+        sent = r.ok && (await r.json()).success === true;
+      } catch {}
+      form.ariaBusy = 'false'; form.hidden = sent; fail.hidden = sent; done.hidden = !sent; if (sent) done.focus();
+    });
+  }
+})();
