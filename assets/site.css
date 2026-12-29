@@ -144,6 +144,11 @@ footer a:not(.brand):not(.ico){text-underline-offset:4px}
   .band.down .btn:hover{text-decoration:underline;text-underline-offset:4px}
 }
 @media(max-height:480px){.band{position:relative}}
+/* After a click on Download */
+.got{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center;max-width:620px;margin-top:20px;padding:18px 22px;border:1px solid #ffa51f;border-radius:16px}
+.got b{display:block}
+.got .else{grid-column:1/-1;color:var(--soft);font-size:.95rem}
+@media(max-width:700px){.got{grid-template-columns:1fr}}
 /* Why donate */
 .free{display:grid;grid-template-columns:1fr auto;gap:18px 48px;align-items:center;width:min(1080px,100% - 64px);margin:clamp(70px,8vw,120px) auto 0;padding:clamp(24px,3vw,38px);border-radius:18px;background:var(--panel)}
 .free h2{font-size:clamp(1.5rem,2.2vw,2rem)}
@@ -165,8 +170,8 @@ footer a:not(.brand):not(.ico){text-underline-offset:4px}
 .screen{width:84%;aspect-ratio:16/10;border:5px solid #38445e;border-radius:10px;background:#05070c;position:relative;overflow:hidden}
 .screen canvas{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:1140px){
-  .top nav{display:none}
-  .top .brand{margin-right:auto}
+  .top nav{margin-left:14px}
+  .top nav a:not([href$="guides.html"]){display:none}  /* the guides stay in sight on every screen */
 }
 @media(max-width:860px){
   .hero{grid-template-columns:minmax(0,1fr)}
@@ -176,6 +181,7 @@ footer a:not(.brand):not(.ico){text-underline-offset:4px}
   .wrap,.hang .win,.sec{width:calc(100% - 36px)}
   .band,.band::before,.band .wrap{height:48px}
   .band .wrap{gap:12px;font-size:1rem}
+  .band .wrap>span{white-space:normal;line-height:1.15;text-wrap:balance}  /* two rows on small phones */
   .band .btn.small{min-height:34px;gap:8px}
   .band .long{display:none}
   .band .short{display:inline}
@@ -411,6 +417,8 @@ details.toc{display:none}
 .finding .intro,.finding .toc{display:none}
 .finding .cols{display:block;margin-top:20px}
 /* Language: a globe and the present language; on phones only the globe */
+.own{margin:0 0 14px;text-align:right}
+.own a{display:inline-block;padding:9px 0;color:#ffc56b;font-weight:600;text-underline-offset:4px}
 .lang{position:relative;flex:none}
 .lang summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 9px;border-radius:22px;font-weight:600;cursor:pointer;list-style:none}
 .lang summary::-webkit-details-marker{display:none}
@@ -425,9 +433,10 @@ details.toc{display:none}
 .write .note,.priv .note,.guides .note{width:auto;font-size:1rem}
 /* French needs more room than English: smaller gaps, and the menu folds away earlier */
 html:not([lang=en]) .top nav{gap:clamp(14px,calc(2vw - 8px),22px);margin-left:20px}
-@media(max-width:1240px){html:not([lang=en]) .top nav{display:none}html:not([lang=en]) .top .brand{margin-right:auto}}
-@media(max-width:380px){.top .give{padding:0 10px;margin-right:0}.lang summary{padding:0 9px}}
-@media(max-width:340px){.band .wrap>span{display:none}}
+@media(max-width:1240px){html:not([lang=en]) .top nav{margin-left:14px}html:not([lang=en]) .top nav a:not([href$="guides.html"]){display:none}}
+@media(max-width:430px){.top{gap:0}.top nav,html:not([lang=en]) .top nav{margin-left:10px}.top .give{padding:0 10px;margin-right:0}.top .give .i{display:none}html:not([lang=en]) .top .give{padding:0 9px;font-size:.92rem}.lang summary{padding:0 9px}}
+@media(max-width:350px){.top .brand img{width:38px;height:38px}.top nav,html:not([lang=en]) .top nav{margin-left:6px}.top nav a{font-size:.92rem}html:not([lang=en]) .top .give{letter-spacing:-.02em}.top .ico{width:34px}.top .ico:last-child{margin-right:-8px}.lang summary{padding:0 7px}.top .give,html:not([lang=en]) .top .give{padding:0 7px;font-size:.84rem}}
+@media(max-width:340px){.band .wrap>span{font-size:.92rem}.band .btn.small{padding:0 12px}}
 .guides .safe{margin-top:clamp(40px,5vw,70px);max-width:46em}
 .safe p,.safe ul{margin-top:14px}
 .safe ul{padding-left:22px;list-style:disc}

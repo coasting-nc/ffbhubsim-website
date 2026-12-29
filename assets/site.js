@@ -5,20 +5,35 @@
 
   // Words that this script writes into translated pages.
   // Made by scripts/make_website_pages.py from the texts of each language
-  const said = {"fr": {"Lighter": "Plus léger", "Heavier": "Plus lourd", "In between": "Entre les deux", "Switch to light": "Passer au thème clair", "Switch to dark": "Passer au thème sombre", "Ask": "Demander", "Copied": "Copié", "Not copied": "Non copié", "Copy question and open": "Copier la question et ouvrir", "Copy question": "Copier la question", "(at)": "(arobase)", "(dot)": "(point)", "Copy address": "Copier l’adresse", "Write an email": "Écrire un e-mail", "Copy failed": "Échec de la copie", "found": "résultat(s)", "Nothing found.": "Aucun résultat.", "Ask us": "Posez-nous la question"}, "es": {"Lighter": "Más ligero", "Heavier": "Más pesado", "In between": "Intermedio", "Switch to light": "Cambiar al tema claro", "Switch to dark": "Cambiar al tema oscuro", "Ask": "Preguntar", "Copied": "Copiado", "Not copied": "No se ha copiado", "Copy question and open": "Copiar la pregunta y abrir", "Copy question": "Copiar la pregunta", "(at)": "(arroba)", "(dot)": "(punto)", "Copy address": "Copiar la dirección", "Write an email": "Escribir un correo", "Copy failed": "No se ha podido copiar", "found": "resultado(s)", "Nothing found.": "No se ha encontrado nada.", "Ask us": "Pregúntanos"}};
-  const T = s => said[root.lang]?.[s] || s;
+  const said = {"fr": {"This page is also in English.": "Cette page existe aussi en français.", "Lighter": "Plus léger", "Heavier": "Plus lourd", "In between": "Entre les deux", "Switch to light": "Passer au thème clair", "Switch to dark": "Passer au thème sombre", "Ask": "Demander", "Copied": "Copié", "Not copied": "Non copié", "Copy question and open": "Copier la question et ouvrir", "Copy question": "Copier la question", "(at)": "(arobase)", "(dot)": "(point)", "Copy address": "Copier l’adresse", "Write an email": "Écrire un e-mail", "Copy failed": "Échec de la copie", "found": "résultat(s)", "Nothing found.": "Aucun résultat.", "Ask us": "Posez-nous la question"}, "es": {"This page is also in English.": "Esta página también está en español.", "Lighter": "Más ligero", "Heavier": "Más pesado", "In between": "Intermedio", "Switch to light": "Cambiar al tema claro", "Switch to dark": "Cambiar al tema oscuro", "Ask": "Preguntar", "Copied": "Copiado", "Not copied": "No se ha copiado", "Copy question and open": "Copiar la pregunta y abrir", "Copy question": "Copiar la pregunta", "(at)": "(arroba)", "(dot)": "(punto)", "Copy address": "Copiar la dirección", "Write an email": "Escribir un correo", "Copy failed": "No se ha podido copiar", "found": "resultado(s)", "Nothing found.": "No se ha encontrado nada.", "Ask us": "Pregúntanos"}};
+  const T = (s, code = root.lang) => said[code]?.[s] || s;
 
   // Each part runs on its own: if one fails in some browser or on some page, the others still work
   const part = f => { try { f(); } catch (e) { console.error(e); } };
   const toClipboard = async text => navigator.clipboard.writeText(text);
 
-  // The language list closes with a click elsewhere or with Escape
+  // The language list closes with a click elsewhere or with Escape. A choice is kept in the browser, for the English pages
   part(() => {
     const lang = $('.lang');
     if (lang) {
       addEventListener('click', e => { if (!lang.contains(e.target)) lang.open = false; });
       lang.addEventListener('keydown', e => { if (e.key === 'Escape') { lang.open = false; $('summary', lang).focus(); } });
+      const keep = e => { try { localStorage.setItem('ffbhub-language', e.currentTarget.lang); } catch {} };
+      $$('a', lang).forEach(a => { a.addEventListener('click', keep); a.addEventListener('chosen', keep); });
     }
+  });
+
+  // A page in another language than the visitor's: one line offers it in theirs. A choice from the list counts more than the browser
+  part(() => {
+    const lang = $('.lang'); if (!lang) return;
+    let wanted = navigator.languages; try { const kept = localStorage.getItem('ffbhub-language'); if (kept) wanted = [kept]; } catch {}
+    const has = code => code === root.lang || $$('link[rel=alternate]').some(l => l.hreflang === code);
+    const code = [...wanted].map(name => name.toLowerCase().split('-')[0]).find(has); if (!code || code === root.lang) return;
+    const there = $(`a[lang="${code}"]`, lang);
+    const line = document.createElement('p'), link = document.createElement('a');
+    line.className = 'own'; line.lang = link.lang = code; link.href = there.getAttribute('href') + location.search + location.hash;
+    link.textContent = T('This page is also in English.', code); link.addEventListener('click', () => there.dispatchEvent(new Event('chosen')));
+    line.append(link); $('.top').after(line);
   });
 
   // Theme: light, unless the visitor chose dark before. Stored only after a choice.
@@ -37,6 +52,26 @@
     const band = $('.band');
     const lower = () => band.classList.toggle('down', scrollY > 24);
     if (band) { addEventListener('scroll', lower, { passive: true }); lower(); }
+  });
+
+  // Download: the newest zip straight from GitHub, asked for at the click, and a message below the button. When GitHub does
+  // not answer or the release holds no single zip, the download page opens instead, as it does without this script.
+  part(() => {
+    const buttons = $$('[data-get]'), app = /^https:\/\/github\.com\/coasting-nc\/LMUFFB\/releases\/download\/[^/]+\/FFBHUB-[\d.]+\.zip$/;  // never GitHub's source code zip
+    let zip = '', busy = false;
+    const show = b => { $$('.got').forEach(m => { m.hidden = m !== b.parentElement.nextElementSibling; }); };
+    buttons.forEach(b => b.addEventListener('click', async e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || b.href === zip) return;  // a new tab shows the download page
+      e.preventDefault(); if (busy) return; busy = true;
+      const page = b.href, stop = new AbortController(), late = setTimeout(() => stop.abort(), 5000);
+      try {
+        const answer = await fetch('https://api.github.com/repos/coasting-nc/LMUFFB/releases/latest', { signal: stop.signal });
+        const zips = (await answer.json()).assets.map(a => a.browser_download_url).filter(u => app.test(u));
+        if (zips.length !== 1) throw new Error('no single zip');
+        zip = b.href = zips[0]; b.click(); show(b);
+      } catch { zip = page; b.click(); }
+      clearTimeout(late); b.href = page; zip = ''; busy = false;
+    }));
   });
 
   // The game buttons move together
