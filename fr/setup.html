@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comment installer et configurer FFB-HUB pour LMU et RaceRoom · FFB-HUB</title>
+<meta name="description" content="Installez FFB-HUB, préparez Le Mans Ultimate ou RaceRoom, choisissez un profil, réglez la force pour votre volant et faites les mises à jour sans perdre vos réglages.">
+<link rel="canonical" href="https://www.ffbhubsim.com/fr/setup.html">
+<link rel="alternate" hreflang="en" href="https://www.ffbhubsim.com/setup.html">
+<link rel="alternate" hreflang="fr" href="https://www.ffbhubsim.com/fr/setup.html">
+<link rel="alternate" hreflang="x-default" href="https://www.ffbhubsim.com/setup.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="FFB-HUB">
+<meta property="og:title" content="Comment installer et configurer FFB-HUB pour LMU et RaceRoom · FFB-HUB">
+<meta property="og:description" content="Installez FFB-HUB, préparez Le Mans Ultimate ou RaceRoom, choisissez un profil, réglez la force pour votre volant et faites les mises à jour sans perdre vos réglages.">
+<meta property="og:url" content="https://www.ffbhubsim.com/fr/setup.html">
+<meta property="og:image" content="https://www.ffbhubsim.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FFB-HUB, anciennement lmuFFB : l’application FFB pour le sim racing">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preload" href="../assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=c7099d1d">
+<script>try{if(localStorage.getItem('ffbhub-theme')==='dark')document.documentElement.setAttribute('data-dark','')}catch{}</script>
+</head>
+<body>
+<div class="band"><div class="wrap"><span>Vous aimez FFB-HUB ?</span><a class="btn small" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg><span class="long">Soutenir par un don</span><span class="short">Faire un don</span></a></div></div>
+<div class="stripe amber plain" id="top"><div class="wrap">
+  <header class="top"><a class="brand" href="index.html" aria-label="FFB-HUB, page d’accueil"><img src="../assets/logo.png" alt="" width="44" height="44"></a>
+    <nav aria-label="Menu principal"><a href="index.html#why">Pourquoi FFB-HUB</a><a href="index.html#adjust">Régler en roulant</a><a href="index.html#setup">Démarrage rapide</a><a href="guides.html" aria-current="true">Guides</a><a href="index.html#videos">Vidéos</a><a class="mail" href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Nous écrire</a></nav><a class="btn small give" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg>Faire un don</a><a class="ico" href="https://discord.gg/nSp5QFH2dX" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><details class="lang"><summary aria-label="Langue : français"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M2.4 10h15.200M10 2.400c5 4.600 5 10.600 0 15.200c-5-4.600-5-10.600 0-15.200"/></svg>FR</summary><div><a href="../setup.html" lang="en" hreflang="en">English</a><a href="setup.html" lang="fr" aria-current="true">Français</a></div></details><button class="ico theme" type="button" aria-label="Thème sombre"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 2.4a7.6 7.6 0 0 1 0 15.2z" fill="currentColor" stroke="none"/></svg></button></header>
+</div></div>
+<main><div class="guides read">
+<p class="up"><a href="guides.html">Guides</a></p>
+<h1>Guide d’installation de FFB-HUB</h1>
+<details class="toc small"><summary>Sur cette page</summary><ul><li><a href="#installation--configuration">Installation et configuration</a></li><li><a href="#your-safety">Votre sécurité</a></li><li><a href="#install-and-set-up">Installer et configurer</a></li><li><a href="#where-your-settings-are">Où se trouvent vos réglages</a></li><li><a href="#updating-to-a-new-version-without-losing-your-settings">Passer à une nouvelle version sans perdre vos réglages</a></li><li><a href="#easy-and-advanced-views">Les vues Easy et Advanced</a></li><li><a href="#choosing-a-profile-for-lmu">Choisir un profil pour LMU</a></li><li><a href="#strength-and-vibration-settings-lmu">Réglages de force et de vibration (LMU)</a></li><li><a href="#weaker-and-stronger-wheels-set-the-strength-with-master-gain-lmu">Volants plus ou moins puissants : réglez la force avec Master Gain (LMU)</a></li><li><a href="#button-bindings">Attribution des boutons</a></li><li><a href="#recording-a-log-to-report-a-problem">Enregistrer un log pour signaler un problème</a></li></ul></details>
+<div class="cols"><nav class="toc" aria-label="Sur cette page"><ul><li><a href="#installation--configuration">Installation et configuration</a></li><li><a href="#your-safety">Votre sécurité</a></li><li><a href="#install-and-set-up">Installer et configurer</a></li><li><a href="#where-your-settings-are">Où se trouvent vos réglages</a></li><li><a href="#updating-to-a-new-version-without-losing-your-settings">Passer à une nouvelle version sans perdre vos réglages</a></li><li><a href="#easy-and-advanced-views">Les vues Easy et Advanced</a></li><li><a href="#choosing-a-profile-for-lmu">Choisir un profil pour LMU</a></li><li><a href="#strength-and-vibration-settings-lmu">Réglages de force et de vibration (LMU)</a></li><li><a href="#weaker-and-stronger-wheels-set-the-strength-with-master-gain-lmu">Volants plus ou moins puissants : réglez la force avec Master Gain (LMU)</a></li><li><a href="#button-bindings">Attribution des boutons</a></li><li><a href="#recording-a-log-to-report-a-problem">Enregistrer un log pour signaler un problème</a></li></ul></nav>
+<div class="doc">
+<section>
+<h2 id="installation--configuration">Installation et configuration</h2>
+
+</section>
+<section>
+<h2 id="your-safety">Votre sécurité</h2>
+<p>Un volant à retour de force peut bouger brusquement et avec force, surtout un volant direct drive, et vous blesser aux mains, aux poignets ou aux bras. Aucun réglage dans FFB-HUB, dans le jeu ou dans le logiciel de votre volant n’élimine complètement ce risque.</p>
+<ul>
+<li><strong>Suivez les consignes de sécurité du fabricant de votre volant.</strong> Si elles diffèrent de nos guides, celles du fabricant passent avant.</li>
+<li><strong>Commencez avec une force faible.</strong> Après l’installation, et avant toute modification qui peut rendre le volant plus fort ou le laisser bouger plus librement, baissez la force. Roulez d’abord lentement, puis augmentez-la étape par étape, sans jamais dépasser ce que vous pouvez tenir confortablement.</li>
+<li><strong>Attention à vos mains.</strong> Gardez les pouces à l’écart des branches. Gardez les mains, les cheveux, les vêtements amples et les bijoux loin du volant pendant le démarrage de l’application ou du jeu, et chaque fois que vous ne conduisez pas.</li>
+<li><strong>Sachez comment arrêter le volant.</strong> Gardez à portée de main son arrêt d’urgence, le bouton qui coupe le couple ou l’interrupteur d’alimentation. Si le volant bouge d’une façon que vous ne pouvez pas contrôler, lâchez-le, restez à distance et éteignez-le. N’essayez pas d’attraper un volant qui oscille ou tourne tout seul.</li>
+<li><strong>Tenez les enfants et les animaux à distance,</strong> et expliquez tout cela à toute autre personne qui conduit.</li>
+<li><strong>Arrêtez si quelque chose vous fait mal</strong> ou si le volant se comporte de façon inattendue.</li>
+</ul>
+<p>Nos guides décrivent des options, ce qu’elles apportent et leurs inconvénients. Ils ne peuvent pas connaître votre volant, votre équipement ou votre santé. Ce que vous essayez, et jusqu’où vous allez, relève donc de votre décision et de votre responsabilité. Le contrat de licence que vous acceptez dans l’application s’applique.</p>
+</section>
+<section>
+<h2 id="install-and-set-up">Installer et configurer</h2>
+<p>Pour LMU et RaceRoom :</p>
+<ol>
+<li>
+<p>Extrayez le fichier zip dans un dossier où vous pouvez écrire, par exemple un dossier dans Documents ou Téléchargements. N’utilisez pas Program Files (Programmes).</p>
+</li>
+<li>
+<p>Lancez FFBHUB.exe</p>
+</li>
+<li>
+<p>Sélectionnez votre volant dans FFB Device.</p>
+</li>
+<li>
+<p>Choisissez LMU ou RaceRoom avec le sélecteur Game, en haut de l’application.</p>
+</li>
+<li>
+<p>Lancez le jeu en mode fenêtré sans bordures (Borderless) ou en VR. Vous pouvez lancer le jeu avant ou après l’application, cela ne change rien.</p>
+</li>
+<li>
+<p>Dans RaceRoom, vous pouvez garder vos réglages habituels de retour de force : avec l’onglet Front Axle -&gt; Steer Torque Source sur <strong>Steering Rack</strong> (recommandé), ils ne changent pas ce que vous ressentez. <strong>Game FFB</strong>, utilisé par le profil T300 Default, suit les réglages FFB de RaceRoom ; avec le FFB Strength de RaceRoom à 0%, les deux donnent la même sensation. Si deux forces semblent se combattre, désactivez le retour de force de RaceRoom.</p>
+</li>
+<li>
+<p>Dans LMU, vous pouvez garder vos réglages habituels de retour de force : avec la source par défaut <strong>Shaft Torque</strong> (étape 8), ils ne changent pas ce que vous ressentez. Vous n’avez donc pas à les modifier quand vous passez de l’application au retour de force de LMU, ou l’inverse. Inutile de désactiver le retour de force de LMU ou de mettre son Strength à 0% ; d’anciens guides et vidéos le disaient, mais ce n’est plus valable.</p>
+<ul>
+<li>Facultatif : si votre version de LMU propose « Use Constant Steering Force Effect », le désactiver peut éviter un petit à-coup quand vous quittez la voiture ou y montez.</li>
+<li><strong>Si vous avez un volant Logitech</strong> et ne sentez aucune force de FFB-HUB, ou si vous sentez une deuxième force, désactivez <strong>Use vendor specific Force Feedback</strong> et <strong>TRUEFORCE</strong> dans LMU, puis <strong>redémarrez LMU</strong>. Ce redémarrage est important. Vous pouvez les réactiver quand vous roulez sans FFB-HUB.</li>
+<li>Le <a href="troubleshooting.html#which-in-game-ffb-settings-should-i-use-in-lmu">guide de dépannage</a> explique ce que chaque réglage de LMU change avec l’application.</li>
+</ul>
+</li>
+<li>
+<p>Avec la source par défaut <strong>Shaft Torque</strong>, les réglages FFB de LMU ne changent pas ce que vous ressentez. Avec l’onglet Front Axle -&gt; <strong>In-Game FFB</strong>, les réglages Strength, Sensitivity, Minimum Steering Torque et Smoothing de LMU modifient la force, comme sans l’application. Pour la force brute de LMU, utilisez Strength 100%, Sensitivity 100%, Minimum Steering Torque 0% et Smoothing 0, et réglez la force dans l’application.</p>
+</li>
+<li>
+<p><strong>Activez la télémétrie 400 Hz de LMU (recommandé).</strong> Par défaut, LMU envoie ses données 100 fois par seconde. Avec la télémétrie 400 Hz, FFB-HUB reçoit chaque mise à jour plus tôt et la force est plus nette. Pour l’activer :</p>
+<ol>
+<li>Fermez LMU.</li>
+<li>Ouvrez le dossier <code>UserData\player</code> dans le dossier d’installation de LMU. Le message de FFB-HUB a un bouton qui l’ouvre.</li>
+<li>Ouvrez <strong>Settings.JSON</strong> dans un éditeur de texte.</li>
+<li>Cherchez <strong>Plugin Mask</strong> (Ctrl+F ; le fichier est long) et mettez-le sur <strong>1</strong> (par défaut, il est sur <strong>4</strong>).</li>
+<li>Enregistrez le fichier et relancez LMU.</li>
+</ol>
+<p>La ligne d’état affiche alors « Connected to LMU (400 Hz) ». Tant que LMU tourne à 100 Hz, FFB-HUB affiche un message avec ces étapes ; vous pouvez le fermer et le rouvrir avec le bouton jaune à côté de l’état. LMU garde ce réglage quand FFB-HUB est fermé ; pour revenir à 100 Hz, remettez <strong>Plugin Mask</strong> sur <strong>4</strong>.</p>
+</li>
+<li>
+<p>Vérifiez <strong>Wheelbase Max Torque</strong> (demandé au premier démarrage ; plus tard dans <strong>Tools &gt; Quick Setup: Your Wheel...</strong>), choisissez un profil (voir « Choisir un profil » plus bas) et réglez <strong>Master Gain</strong>. La même fenêtre permet d’attribuer des boutons du volant à Master Gain et à Car Steering Strength (facultatif).</p>
+</li>
+</ol>
+<p>Hors VR, vérifiez que le <strong>Display Mode</strong> du jeu est sur <strong>Borderless</strong> : cela évite les plantages et la réduction de la fenêtre, et permet aux messages de FFB-HUB de s’afficher par-dessus le jeu.</p>
+</section>
+<section>
+<h2 id="where-your-settings-are">Où se trouvent vos réglages</h2>
+<ul>
+<li>FFB-HUB garde vos réglages et vos profils dans le dossier <strong>settings-v2</strong>, à côté de FFBHUB.exe (les profils sont dans <code>settings-v2/user_presets</code>). Le bouton en forme de dossier, à côté de la liste des profils, l’ouvre.</li>
+<li>Quand vous passez d’une ancienne version à une nouvelle, vos réglages et vos profils sont convertis une seule fois, et les fichiers d’origine sont conservés dans <code>settings-v2/legacy-backup</code>.</li>
+<li>Pour utiliser un profil que quelqu’un a partagé, utilisez <strong>Import</strong> (depuis n’importe quel dossier), ou copiez-le dans <code>settings-v2/user_presets</code>. Un profil copié dans l’ancien dossier <code>user_presets</code> est importé au démarrage suivant.</li>
+<li>Pour revenir à une ancienne version, lancez-la depuis son propre dossier.</li>
+</ul>
+</section>
+<section>
+<h2 id="updating-to-a-new-version-without-losing-your-settings">Passer à une nouvelle version sans perdre vos réglages</h2>
+<p>Pour garder l’ancienne et la nouvelle version de l’application, dans des dossiers séparés :</p>
+<ol>
+<li>Extrayez le nouveau zip dans un nouveau dossier et fermez FFB-HUB s’il est ouvert.</li>
+<li>Copiez le dossier <strong>settings-v2</strong> de l’ancien dossier à côté du nouveau FFBHUB.exe.</li>
+<li>Si vous venez d’une version antérieure à la 0.8 (sans dossier <strong>settings-v2</strong>), copiez plutôt <code>config.toml</code>, le dossier <code>user_presets</code> et, pour RaceRoom, le dossier <code>r3e</code> ; ils sont convertis au premier démarrage.</li>
+<li>Lancez le nouveau FFBHUB.exe.</li>
+</ol>
+<p>Vous pouvez aussi faire une sauvegarde supplémentaire de vos profils avec le bouton <strong>Export</strong> de l’application (dans la barre des profils, en haut), et la garder en lieu sûr. Le bouton <strong>Import</strong> permet ensuite de les récupérer.</p>
+<p>Si vous n’avez plus besoin de l’ancienne version, vous pouvez supprimer son dossier, une fois que vous avez une sauvegarde de vos anciens réglages et que vous avez vérifié que tout est bien dans la nouvelle version.</p>
+<hr />
+<p><strong>Autre possibilité (mise à jour « sur place ») :</strong></p>
+<p>Le téléchargement ne contient que l’application et ses documents, jamais de dossier <code>settings-v2</code>. Vous pouvez donc aussi mettre à jour « sur place » : vos réglages, profils, profils associés aux voitures et logs sont conservés.</p>
+<p>Pour cela :</p>
+<ol>
+<li>Fermez FFB-HUB.</li>
+<li>Faites une sauvegarde de votre dossier FFB-HUB actuel.</li>
+<li>Copiez la nouvelle version dans le dossier existant : extrayez le nouveau zip dans le dossier qui contient votre FFBHUB.exe actuel, et choisissez <strong>Remplacer les fichiers</strong> quand Windows le demande.</li>
+<li>Lancez FFBHUB.exe. Vos réglages et vos profils sont tels que vous les avez laissés.</li>
+</ol>
+</section>
+<section>
+<h2 id="easy-and-advanced-views">Les vues Easy et Advanced</h2>
+<p>La fenêtre s’ouvre dans la vue <strong>Easy</strong> quand vous utilisez un profil intégré : une seule page avec les réglages essentiels, où quelques curseurs règlent chacun pour vous plusieurs paramètres liés. <strong>Advanced</strong> montre tous les onglets et tous les réglages. Changez de vue en haut à gauche avec <strong>Easy</strong> et <strong>Advanced</strong> (dans une fenêtre étroite, un curseur pour Easy, trois curseurs pour Advanced) ; changer de vue ne modifie jamais un réglage. Si un guide cite un réglage ou un onglet que vous ne voyez pas, cliquez sur <strong>Advanced</strong>. <strong>Game and Wheel</strong> se replie sur une ligne une fois le jeu connecté et votre volant opérationnel, et s’ouvre à nouveau si quelque chose demande votre attention.</p>
+</section>
+<section>
+<h2 id="choosing-a-profile-for-lmu">Choisir un profil pour LMU</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Profil</th>
+<th>Effets</th>
+<th>Équilibre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>e-Sports (smooth)</strong></td>
+<td data-col="Effets">• Le profil par défaut, celui des nouveaux utilisateurs<br>• Comme <strong>e-Sports</strong>, avec <strong>Steering Force Response</strong> sur Responsive pour une route plus douce et <strong>Kerb Softening (Preview)</strong> à 100 % pour des chocs plus doux sur les vibreurs<br>• Très légèrement moins vif qu’e-Sports</td>
+<td data-col="Équilibre">Les informations précoces d’e-Sports, sans le grain ni les chocs secs des vibreurs.</td>
+</tr>
+<tr>
+<td><strong>e-Sports (smooth) v2 (Preview)</strong></td>
+<td data-col="Effets">• Comme <strong>e-Sports (smooth)</strong>, mais plus léger en virage, avec une vibration de blocage des roues plus forte et un <strong>Power Kick</strong> plus ferme<br>• Un aperçu : dites-nous lequel des deux vous préférez</td>
+<td data-col="Équilibre">Pour ceux qui trouvent <strong>e-Sports (smooth)</strong> lourd en virage, ou qui veulent remarquer plus tôt un blocage des roues.</td>
+</tr>
+<tr>
+<td><strong>Clear Cues All-Round</strong></td>
+<td data-col="Effets">• Pour toutes les voitures (le profil par défaut jusqu’à la version 0.8.283)<br>• Des informations claires sur l’arrière et la rotation avec <strong>Cornering Feel</strong>, <strong>SoP Self-Aligning Torque</strong> et les effets Kick<br>• <strong>Cornering Weight</strong> et <strong>Brake Feel</strong> bien présents, <strong>Direction Change Weight</strong> léger<br>• Un <strong>Lock-up Vibration</strong> léger qui ne couvre jamais la direction<br>• Désactivés : <strong>Understeer Effect</strong>, <strong>Center Feel</strong>, vibrations de l’ABS et de la route</td>
+<td data-col="Équilibre">Des informations claires sur une base calme, sans saturation à 12 Nm.</td>
+</tr>
+<tr>
+<td><strong>Pure Cornering</strong></td>
+<td data-col="Effets">• Le plus direct et le plus brut<br>• Le <strong>Cornering Feel</strong> le plus fort et un <strong>SoP Self-Aligning Torque</strong> ferme<br>• <strong>Direction Change Weight</strong> comme dans Clear Cues All-Round<br>• Le <strong>Rotation Kick</strong> le plus précoce et le <strong>Power Kick</strong> le plus fort (comme dans e-Sports)<br>• Désactivés : <strong>Understeer Effect</strong>, <strong>Brake Feel</strong>, <strong>Smart Hands-off Protection (Preview)</strong> et toutes les vibrations ajoutées (blocage, ABS, glisse)</td>
+<td data-col="Équilibre">Ce que fait la voiture en virage, sans rien de plus.</td>
+</tr>
+<tr>
+<td><strong>e-Sports</strong></td>
+<td data-col="Effets">• La réponse la plus rapide : aucun réglage n’ajoute de délai entre la voiture et votre volant<br>• Basé sur Clear Cues All-Round, avec des informations plus fortes sur l’arrière et la rotation grâce à <strong>SoP Self-Aligning Torque</strong> et aux effets Kick (aussi forts que dans Pure Cornering)<br>• <strong>Steering Force Response</strong> sur Direct : la route peut sembler un peu plus granuleuse ; Responsive la lisse, en étant à peine moins vif<br>• <strong>Cornering Weight</strong> et <strong>Brake Feel</strong> bien présents, <strong>Lock-up Vibration</strong> léger<br>• Désactivés : <strong>Understeer Effect</strong>, <strong>Center Feel</strong>, vibrations de l’ABS et de la route</td>
+<td data-col="Équilibre">Les informations les plus précoces, pour ceux qui veulent sentir chaque réaction le plus tôt possible. Réglez LMU sur 400 Hz et gardez un lissage faible dans le logiciel de votre base.</td>
+</tr>
+<tr>
+<td><strong>Immersive</strong></td>
+<td data-col="Effets">• <strong>e-Sports (smooth)</strong> avec <strong>Engine Vibration</strong> et <strong>Gear Shift</strong> activés<br>• Le reste comme <strong>e-Sports (smooth)</strong></td>
+<td data-col="Équilibre">Pour ceux qui veulent sentir le moteur et les changements de rapport. Baissez <strong>Gear Shift</strong> si les à-coups sont trop forts.</td>
+</tr>
+<tr>
+<td><strong>Balanced Feel</strong></td>
+<td data-col="Effets">• Le profil polyvalent<br>• <strong>Cornering Feel</strong> moyen avec <strong>Cornering Feel Boost (Slide)</strong><br>• Le <strong>Brake Feel</strong> le plus fort<br>• Un <strong>Understeer Effect</strong> net et un <strong>Slide Rumble</strong> bien perceptible<br>• Des effets Kick modérés, un lissage léger et un peu de <strong>Kerb Calming</strong><br>• Désactivées : vibrations de blocage et d’ABS</td>
+<td data-col="Équilibre">Toutes les informations sont là, à un niveau modéré, un peu plus douces que dans Pure Cornering.</td>
+</tr>
+<tr>
+<td><strong>Clean Steering + Lock-Up</strong></td>
+<td data-col="Effets">• Le profil du freinage<br>• <strong>Lock-up Vibration</strong> et <strong>ABS Pulse</strong> tous deux activés<br>• <strong>Cornering Feel</strong> fort (légèrement lissé)<br>• <strong>SoP Self-Aligning Torque</strong>, <strong>Braking Kick</strong> et <strong>Cornering Weight</strong> à leur plus haut niveau<br>• Un peu de <strong>Brake Feel</strong> et un <strong>Understeer Effect</strong> net<br>• Désactivé : <strong>Power Kick</strong><br>• Steering Scale et Master Gain légèrement plus bas que dans les autres</td>
+<td data-col="Équilibre">La direction avant tout, avec un retour clair quand vous freinez fort ou bloquez une roue.</td>
+</tr>
+<tr>
+<td><strong>Clean Steering</strong></td>
+<td data-col="Effets">• Surtout la force de direction propre à la voiture<br>• <strong>Cornering Feel</strong>, <strong>SoP Self-Aligning Torque</strong>, <strong>Understeer Effect</strong> et <strong>Brake Feel</strong> légers<br>• Un petit <strong>Power Kick</strong><br>• Désactivés : <strong>Braking Kick</strong> et toutes les vibrations ajoutées</td>
+<td data-col="Équilibre">Net, la direction avant tout, avec peu d’effets ajoutés.</td>
+</tr>
+<tr>
+<td><strong>Minimalist Steering</strong></td>
+<td data-col="Effets">• Le plus calme<br>• <strong>Cornering Feel</strong>, <strong>SoP Self-Aligning Torque</strong> et <strong>Understeer Effect</strong> à leur plus bas niveau<br>• Le <strong>Kerb Calming</strong> le plus fort et le lissage le plus marqué<br>• <strong>Slide Rumble</strong> et <strong>Cornering Weight</strong> légers<br>• Désactivé : <strong>Brake Feel</strong><br>• Des vibrations un peu plus discrètes dans l’ensemble</td>
+<td data-col="Équilibre">Doux et calme, avec des vibreurs adoucis.</td>
+</tr>
+<tr>
+<td><strong>Classic Feel (Shaft Torque)</strong></td>
+<td data-col="Effets">• Pour les volants direct drive, comme les premières versions de l’application<br>• Une direction légère, qui fait ressortir <strong>Cornering Feel</strong> et <strong>SoP Self-Aligning Torque</strong><br>• Désactivés : <strong>Understeer Effect</strong>, <strong>Brake Feel</strong>, <strong>Cornering Weight</strong> et toutes les vibrations ajoutées</td>
+<td data-col="Équilibre">Une direction légère, avec des informations claires en virage et sur l’arrière.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Autres profils :</p>
+<ul>
+<li>T300 Default : Thrustmaster T300 et volants semblables à courroie ou à engrenages.</li>
+</ul>
+</section>
+<section>
+<h2 id="strength-and-vibration-settings-lmu">Réglages de force et de vibration (LMU)</h2>
+<ul>
+<li><strong>Car Steering Strength</strong> (onglet Front Axle) : chaque voiture part automatiquement d’une force comparable. Si une voiture vous semble trop lourde ou trop légère, réglez-la ici, aussi en roulant ou avec un bouton du volant ; FFB-HUB retient la valeur pour cette voiture sur votre ordinateur. 100% correspond à la force automatique ; une valeur plus haute rend la direction plus lourde. RaceRoom l’a aussi : chaque voiture y part à 100%, la force que le jeu lui donne.</li>
+<li><strong>Minimum Vibration Strength</strong> (onglet General, Wheelbase Configuration) : sur un volant peu puissant, augmentez-le si les vibrations de la route, du blocage des roues ou d’autres vibrations sont trop faibles. Ce réglage appartient à votre volant, pas au profil.</li>
+</ul>
+</section>
+<section>
+<h2 id="weaker-and-stronger-wheels-set-the-strength-with-master-gain-lmu">Volants plus ou moins puissants : réglez la force avec Master Gain (LMU)</h2>
+<p>Les profils intégrés utilisent la même part du couple maximal de votre volant, quel que soit le volant : ils sont donc légers sur un volant peu puissant et peuvent être lourds sur un volant très puissant. Gardez <strong>Wheelbase Max Torque</strong> à ce que votre volant donne vraiment : son couple maximal, ou moins si vous avez baissé la force dans le logiciel du volant. Changez uniquement <strong>Master Gain</strong> : Wheelbase Max Torque ne sert pas à régler la force. La plus grande partie de la force n’en dépend pas, mais l’amortissement, si. Master Gain agit à la fois sur la direction, les informations sur la voiture et les vibrations : rien d’autre n’est à changer. Points de départ :</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Profil intégré</th>
+<th style="text-align:right">Master Gain d’origine</th>
+<th style="text-align:right">Volant de 5 Nm</th>
+<th style="text-align:right">Volant de 25 Nm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>e-Sports (smooth), sa v2 (Preview), Clear Cues All-Round, e-Sports, Immersive</td>
+<td style="text-align:right" data-col="Master Gain d’origine">40 %</td>
+<td style="text-align:right" data-col="Volant de 5 Nm">80–100 %</td>
+<td style="text-align:right" data-col="Volant de 25 Nm">environ 28 %</td>
+</tr>
+<tr>
+<td>Balanced Feel, Pure Cornering</td>
+<td style="text-align:right" data-col="Master Gain d’origine">44 %</td>
+<td style="text-align:right" data-col="Volant de 5 Nm">80–100 %</td>
+<td style="text-align:right" data-col="Volant de 25 Nm">environ 31 %</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Volants puissants (environ 25 Nm) :</strong> baissez Master Gain d’environ 30 %. Les pilotes qui ont un volant puissant se sont arrêtés à environ 5 Nm quand la direction est la plus lourde, là où la valeur d’origine donne environ 7 Nm.</li>
+<li><strong>Volants peu puissants (environ 5 Nm) :</strong> augmentez Master Gain étape par étape, jusqu’à 80–100 %, soit environ 2 à 2½ fois la valeur d’origine. Une valeur plus haute donne plus de poids dans les virages normaux, mais la force plafonne à la limite du volant dans les virages les plus exigeants. Baissez <strong>Global Vibrations Strength</strong> seulement si les vibrations sont alors trop fortes.</li>
+<li><strong>Changer de voiture :</strong> entre GT3, les voitures ont une force comparable, il n’y a donc rien à changer. Si une voiture reste différente, utilisez <strong>Car Steering Strength</strong> pour cette voiture.</li>
+</ul>
+<p>Ce sont des points de départ tirés des logs de pilotes ; adaptez-les à votre goût.</p>
+</section>
+<section>
+<h2 id="button-bindings">Attribution des boutons</h2>
+<ul>
+<li>Dans l’onglet <strong>Button Bindings</strong>, vous pouvez attribuer des boutons du volant ou d’une manette à Master Gain, à d’autres réglages, au changement de profil et à <strong>Start / Stop Logging</strong>.</li>
+<li>Les boutons fonctionnent dès que LMU est lancé (garage, stands, menus ou piste), même si FFB-HUB n’est pas la fenêtre active. Les réglages qui ne se changent qu’à l’arrêt affichent un message si vous appuyez en roulant.</li>
+<li><strong>Enregistrement :</strong> avec un seul bouton attribué, il démarre et arrête l’enregistrement. Attribuez un deuxième bouton si vous voulez un bouton pour démarrer et un autre pour arrêter.</li>
+<li><strong>Les messages à l’écran</strong> confirment chaque changement. Au début d’un enregistrement, un cercle rouge et « STARTED RECORDING » s’affichent ; à la fin, un carré gris et « STOPPED RECORDING » avec le nom du fichier enregistré. Ils apparaissent par-dessus le jeu en mode sans bordures ou fenêtré, pas en plein écran exclusif ni en VR. Vous pouvez les désactiver avec « Show overlay confirmation » dans l’onglet Button Bindings.</li>
+</ul>
+</section>
+<section>
+<h2 id="recording-a-log-to-report-a-problem">Enregistrer un log pour signaler un problème</h2>
+<p>Si vous rencontrez un problème ou si quelque chose vous déplaît dans le volant, enregistrez un log (journal) au moment où cela se produit : il nous aide à voir ce qui s’est passé et à le corriger rapidement.</p>
+<ol>
+<li>
+<p><strong>Attribuez un bouton du volant à Start / Stop Logging (recommandé) :</strong></p>
+<ul>
+<li>
+<p>Ouvrez l’onglet <strong>Button Bindings</strong> et cherchez <strong>Start / Stop Logging</strong>.</p>
+</li>
+<li>
+<p>Cliquez sur <strong>Click to assign</strong> dans la colonne <strong>Increase / Toggle / On</strong>, puis appuyez sur un bouton de votre volant (<code>Esc</code> annule).</p>
+</li>
+<li>
+<p>Avec <strong>un seul bouton</strong> attribué, il démarre et arrête : appuyez une fois en roulant pour lancer l’enregistrement dès que vous sentez le problème, et une deuxième fois pour l’arrêter.</p>
+</li>
+<li>
+<p>Si vous préférez deux boutons séparés, attribuez-en un deuxième sous <strong>Decrease / Off</strong>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Messages de confirmation à l’écran</p>
+<ul>
+<li>
+<p>Facultatif : l’application affiche des messages à l’écran pour confirmer le début et la fin de l’enregistrement d’un log.</p>
+</li>
+<li>
+<p>Ils s’affichent par-dessus le jeu en mode Borderless. Si ce n’est pas le cas, vérifiez que <strong>Show overlay confirmation</strong> est coché dans <strong>Button Bindings</strong>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Trouvez le log et envoyez-le-nous :</strong></p>
+<ul>
+<li>Les logs sont enregistrés dans le dossier <strong><code>logs</code></strong>, à côté de <code>FFBHUB.exe</code>. Si vous changez de voiture ou de circuit pendant l’enregistrement, l’application commence un nouveau fichier.</li>
+<li><strong>Faites des enregistrements courts :</strong> démarrez juste avant le problème et arrêtez peu après. Un log grossit d’environ 15 MB par minute de conduite. Deux à dix minutes qui contiennent le problème suffisent en général ; des enregistrements plus longs, jusqu’à une course entière, sont aussi les bienvenus.</li>
+<li>Mettez les nouveaux fichiers, ou tout le dossier <strong><code>logs</code></strong>, dans un zip. Déposez le zip sur un site de partage de fichiers (par exemple Google Drive, OneDrive ou Dropbox) et autorisez toute personne qui a le lien à l’ouvrir.</li>
+<li>Collez le lien dans notre <a href="contact.html">formulaire de contact</a> et décrivez le problème. Vous pouvez aussi l’envoyer sur <a href="https://discord.gg/r52NvJJgjp">Discord</a> ou dans un <a href="https://github.com/coasting-nc/LMUFFB/issues">ticket GitHub</a>.</li>
+<li>GitHub limite chaque pièce jointe à <strong>25 MB</strong> (moins de deux minutes de conduite) : là aussi, utilisez un lien.</li>
+</ul>
+</li>
+</ol>
+</section>
+</div></div>
+<p class="note">Cette traduction est nouvelle et peut contenir des erreurs. <a href="contact.html">Aidez-nous à l’améliorer</a>, ou écrivez en français sur <a href="https://discord.gg/nSp5QFH2dX">Discord</a>.</p>
+</div></main>
+<div class="night"><footer><a class="brand" href="index.html"><img src="../assets/logo.png" alt="" width="36" height="36">FFB-HUB <small>anciennement lmuFFB</small></a><a href="guides.html" aria-current="true">Guides</a><a href="https://github.com/coasting-nc/LMUFFB/releases">Nouveautés</a><a class="mail" href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Nous écrire</a><a href="privacy.html#contact">Contact professionnel</a><a href="privacy.html">Confidentialité</a><a class="ico" href="https://discord.gg/nSp5QFH2dX" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><a class="btn give" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg>Soutenir par un don</a><small class="copy">© 2026 Erwin Moss</small></footer></div>
+<script src="../assets/site.js?v=ae00ed62"></script>
+</body>
+</html>

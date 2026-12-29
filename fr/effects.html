@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tous les effets et réglages du retour de force expliqués · FFB-HUB</title>
+<meta name="description" content="Ce que chaque effet de FFB-HUB fait ressentir dans Le Mans Ultimate et RaceRoom, dans quel sens le régler et à quoi faire attention.">
+<link rel="canonical" href="https://www.ffbhubsim.com/fr/effects.html">
+<link rel="alternate" hreflang="en" href="https://www.ffbhubsim.com/effects.html">
+<link rel="alternate" hreflang="fr" href="https://www.ffbhubsim.com/fr/effects.html">
+<link rel="alternate" hreflang="x-default" href="https://www.ffbhubsim.com/effects.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="FFB-HUB">
+<meta property="og:title" content="Tous les effets et réglages du retour de force expliqués · FFB-HUB">
+<meta property="og:description" content="Ce que chaque effet de FFB-HUB fait ressentir dans Le Mans Ultimate et RaceRoom, dans quel sens le régler et à quoi faire attention.">
+<meta property="og:url" content="https://www.ffbhubsim.com/fr/effects.html">
+<meta property="og:image" content="https://www.ffbhubsim.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FFB-HUB, anciennement lmuFFB : l’application FFB pour le sim racing">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preload" href="../assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=c7099d1d">
+<script>try{if(localStorage.getItem('ffbhub-theme')==='dark')document.documentElement.setAttribute('data-dark','')}catch{}</script>
+</head>
+<body>
+<div class="band"><div class="wrap"><span>Vous aimez FFB-HUB ?</span><a class="btn small" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg><span class="long">Soutenir par un don</span><span class="short">Faire un don</span></a></div></div>
+<div class="stripe amber plain" id="top"><div class="wrap">
+  <header class="top"><a class="brand" href="index.html" aria-label="FFB-HUB, page d’accueil"><img src="../assets/logo.png" alt="" width="44" height="44"></a>
+    <nav aria-label="Menu principal"><a href="index.html#why">Pourquoi FFB-HUB</a><a href="index.html#adjust">Régler en roulant</a><a href="index.html#setup">Démarrage rapide</a><a href="guides.html" aria-current="true">Guides</a><a href="index.html#videos">Vidéos</a><a class="mail" href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Nous écrire</a></nav><a class="btn small give" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg>Faire un don</a><a class="ico" href="https://discord.gg/nSp5QFH2dX" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><details class="lang"><summary aria-label="Langue : français"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M2.4 10h15.200M10 2.400c5 4.600 5 10.600 0 15.200c-5-4.600-5-10.600 0-15.200"/></svg>FR</summary><div><a href="../effects.html" lang="en" hreflang="en">English</a><a href="effects.html" lang="fr" aria-current="true">Français</a></div></details><button class="ico theme" type="button" aria-label="Thème sombre"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 2.4a7.6 7.6 0 0 1 0 15.2z" fill="currentColor" stroke="none"/></svg></button></header>
+</div></div>
+<main><div class="guides read">
+<p class="up"><a href="guides.html">Guides</a></p>
+<h1>Tous les effets de FFB-HUB et comment les régler</h1>
+<div class="find"><label for="find">Trouvez un réglage</label><input id="find" type="search" autocomplete="off" placeholder="Par exemple : Brake Feel"><p class="none" role="status"></p></div>
+<div class="intro"><blockquote>
+<p>Mise à jour : décembre 2026 (FFB-HUB 0.8.401). Écrit pour Le Mans Ultimate (LMU) ; <a href="#raceroom-only-controls">RaceRoom</a> a sa propre partie. Chaque réglage de l’application a aussi une infobulle : passez la souris dessus.</p>
+</blockquote>
+<blockquote>
+<p><strong>Votre sécurité :</strong> un volant à retour de force peut bouger brusquement et vous blesser. Lisez d’abord <a href="setup.html#your-safety">Votre sécurité</a>. Ce guide décrit des options et leurs inconvénients ; ce que vous essayez relève de votre décision.</p>
+</blockquote>
+<p><strong>Utilisez ce guide pour chercher un réglage.</strong> Il présente tous les réglages dans l’ordre des onglets de l’application : ce que vous ressentez, dans quel sens les bouger, et à quoi faire attention. Vous débutez, ou vous ne savez pas quoi changer en premier ? Commencez par le <a href="tuning.html">guide de réglage</a>. Si vous savez ce que vous voulez corriger mais pas avec quel réglage, commencez par le <a href="troubleshooting.html">guide de dépannage</a>.</p>
+<p><strong>Astuce :</strong> vous pouvez donner à un chatbot le lien de cette page et celui du <a href="troubleshooting.html">guide de dépannage</a>. Décrivez ce que vous ressentez et demandez-lui quels réglages changer ; demandez-lui de répondre uniquement d’après ces deux pages.</p></div>
+<details class="toc small"><summary>Sur cette page</summary><ul><li><a href="#how-the-effects-fit-together">Comment les effets se combinent</a></li><li><a href="#try-one-effect-at-a-time">Essayer un effet à la fois</a></li><li><a href="#the-easy-view">La vue Easy</a></li><li><a href="#general-tab">Onglet General</a></li><li><a href="#quick-access-tab">Onglet Quick Access</a></li><li><a href="#front-axle-tab">Onglet Front Axle</a></li><li><a href="#cornering-and-rear-axle-tab">Onglet Cornering and Rear Axle</a></li><li><a href="#power-oversteer-tab">Onglet Power Oversteer</a></li><li><a href="#grip-tab">Onglet Grip</a></li><li><a href="#braking-tab">Onglet Braking</a></li><li><a href="#vibrations-tab">Onglet Vibrations</a></li><li><a href="#advanced-tab">Onglet Advanced</a></li><li><a href="#safety-tab">Onglet Safety</a></li><li><a href="#raceroom-only-controls">Réglages propres à RaceRoom</a></li></ul></details>
+<div class="cols"><nav class="toc" aria-label="Sur cette page"><ul><li><a href="#how-the-effects-fit-together">Comment les effets se combinent</a></li><li><a href="#try-one-effect-at-a-time">Essayer un effet à la fois</a></li><li><a href="#the-easy-view">La vue Easy</a></li><li><a href="#general-tab">Onglet General</a></li><li><a href="#quick-access-tab">Onglet Quick Access</a></li><li><a href="#front-axle-tab">Onglet Front Axle</a></li><li><a href="#cornering-and-rear-axle-tab">Onglet Cornering and Rear Axle</a></li><li><a href="#power-oversteer-tab">Onglet Power Oversteer</a></li><li><a href="#grip-tab">Onglet Grip</a></li><li><a href="#braking-tab">Onglet Braking</a></li><li><a href="#vibrations-tab">Onglet Vibrations</a></li><li><a href="#advanced-tab">Onglet Advanced</a></li><li><a href="#safety-tab">Onglet Safety</a></li><li><a href="#raceroom-only-controls">Réglages propres à RaceRoom</a></li></ul></nav>
+<div class="doc">
+<section>
+<h2 id="how-the-effects-fit-together">Comment les effets se combinent</h2>
+<p>Ce que vous ressentez se compose de quatre couches :</p>
+<ol>
+<li><strong>La force de direction de la voiture</strong>, qui vient du jeu. C’est la base de tous les profils : le poids, le retour au centre, la route.</li>
+<li><strong>Les informations de poids</strong>, ajoutées par-dessus : un poids qui monte en virage (Cornering Feel, Cornering Weight, Direction Change Weight) et au freinage (Brake Feel), et une direction qui s’allège quand l’avant n’a plus d’adhérence (Understeer Effect).</li>
+<li><strong>Les informations de glisse et les effets Kick</strong> : de brèves poussées et des forces vers le contre-braquage quand l’arrière commence à décrocher (Rotation Kick, Braking Kick, Power Kick, SoP Self-Aligning Torque).</li>
+<li><strong>Les vibrations</strong> : blocage des roues, ABS, patinage, textures de la route et des glisses, moteur et changements de rapport.</li>
+</ol>
+<p>Trois règles simples :</p>
+<ul>
+<li><strong>Un effet très fort masque les autres.</strong> Plusieurs petits changements valent en général mieux qu’un grand.</li>
+<li><strong>Tout s’additionne.</strong> Si les virages les plus exigeants atteignent la limite de votre volant, les détails disparaissent. Baissez <strong>Master Gain</strong> pour que chaque information garde de la place.</li>
+<li><strong>Le lissage coûte du temps.</strong> Chaque réglage de lissage affiche le délai qu’il ajoute. Gardez le lissage aussi bas que cela vous reste agréable.</li>
+</ul>
+</section>
+<section>
+<h2 id="try-one-effect-at-a-time">Essayer un effet à la fois</h2>
+<p>Pour découvrir ce que fait un effet, chargez <strong>Game Force Base</strong>, augmentez uniquement cet effet, et provoquez la situation exprès. Faites-le dans une session d’essais privée, sur un circuit avec de larges zones de dégagement, comme le Paul Ricard. Commencez avec une force de volant basse et gardez les pouces hors des branches.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Pour sentir</th>
+<th>Augmentez</th>
+<th>Faites ceci</th>
+<th>Ce que vous devriez remarquer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L’avant qui n’a plus d’adhérence</td>
+<td data-col="Augmentez"><strong>Understeer Effect</strong></td>
+<td data-col="Faites ceci">Dans un virage moyen, continuez à braquer au-delà du point où la voiture suit</td>
+<td data-col="Ce que vous devriez remarquer">La direction s’allège. Débraquez un peu et le poids revient</td>
+</tr>
+<tr>
+<td>L’arrière qui glisse</td>
+<td data-col="Augmentez"><strong>SoP Self-Aligning Torque</strong></td>
+<td data-col="Faites ceci">Antipatinage désactivé, plein gaz dans un virage lent en 2e</td>
+<td data-col="Ce que vous devriez remarquer">Le volant tire vers le contre-braquage</td>
+</tr>
+<tr>
+<td>L’arrière qui commence à pivoter</td>
+<td data-col="Augmentez"><strong>Rotation Kick</strong></td>
+<td data-col="Faites ceci">Sur une large zone de dégagement, braquez d’un côté puis vite de l’autre</td>
+<td data-col="Ce que vous devriez remarquer">Une brève poussée quand l’arrière décroche, aucune dans un virage stabilisé</td>
+</tr>
+<tr>
+<td>Les pneus qui frottent</td>
+<td data-col="Augmentez"><strong>Slide Rumble</strong></td>
+<td data-col="Faites ceci">À 80–100 km/h sur une zone de dégagement, tournez vite le volant et maintenez-le</td>
+<td data-col="Ce que vous devriez remarquer">Un grondement pendant que les pneus glissent, aucun en virage normal</td>
+</tr>
+<tr>
+<td>Les roues bloquées</td>
+<td data-col="Augmentez"><strong>Lockup Vibration</strong></td>
+<td data-col="Faites ceci">ABS désactivé, freinez à fond depuis une vitesse élevée</td>
+<td data-col="Ce que vous devriez remarquer">Une forte vibration jusqu’à ce que vous relâchiez un peu le frein</td>
+</tr>
+<tr>
+<td>Le patinage</td>
+<td data-col="Augmentez"><strong>Spin Vibration</strong></td>
+<td data-col="Faites ceci">Antipatinage désactivé, plein gaz en 1re</td>
+<td data-col="Ce que vous devriez remarquer">Un ronronnement qui monte à mesure que les roues patinent</td>
+</tr>
+<tr>
+<td>L’ABS qui agit</td>
+<td data-col="Augmentez"><strong>ABS Pulse</strong></td>
+<td data-col="Faites ceci">ABS activé, freinez à fond</td>
+<td data-col="Ce que vous devriez remarquer">Une pulsation rapide. Aucune sur les voitures sans ABS</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Quand plusieurs choses arrivent ensemble :</strong></p>
+<ul>
+<li><strong>Freinage en entrée de virage :</strong> la direction s’alourdit à mesure que l’avant se charge. Si elle devient soudain légère, vous en avez trop demandé aux pneus avant.</li>
+<li><strong>Glisse à l’accélération :</strong> le volant tire vers le contre-braquage pendant que le ronronnement de patinage se fait sentir.</li>
+<li><strong>L’arrière raccroche :</strong> la force change vite de sens. Remettez aussitôt le volant droit.</li>
+</ul>
+<p>Rechargez ensuite votre profil habituel.</p>
+</section>
+<section>
+<h2 id="the-easy-view">La vue Easy</h2>
+<p>La vue <strong>Easy</strong> (<strong>Easy</strong> et <strong>Advanced</strong>, en haut à gauche ; quand la fenêtre est étroite ou la ligne du profil repliée, les boutons montrent un curseur pour Easy et trois pour Advanced) présente les réglages essentiels sur une seule page. Quelques curseurs déplacent chacun plusieurs réglages liés de la vue Advanced, en gardant l’équilibre du profil. Changer de vue ne modifie jamais un réglage.</p>
+<p><strong>Les panneaux se replient.</strong> Cliquez sur le nom d’un panneau, dans l’une ou l’autre vue, pour le replier ou l’ouvrir. Un panneau replié montre ses valeurs les plus importantes, et ses réglages restent actifs. Dans la vue Easy, <strong>Strength</strong> et <strong>Steering</strong> sont repliés au départ ; Strength montre quand même le curseur <strong>Master Gain</strong>. Un panneau s’ouvre de lui-même quand quelque chose y demande votre attention. Les boutons à côté du profil se replient aussi, avec la flèche devant <strong>Profile</strong> ; le menu <strong>Profile</strong> les contient également.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce que vous ressentez</th>
+<th>Comment régler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Invert FFB Signal</strong></td>
+<td data-col="Ce que vous ressentez">Corrige un volant qui s’éloigne du centre</td>
+<td data-col="Comment régler">Activé par défaut. Ne le changez que si la force va dans le mauvais sens, avec une force faible et les mains à l’écart. Le réglage d’inversion de LMU ne compte pas pour FFB-HUB</td>
+</tr>
+<tr>
+<td><strong>Wheelbase Max Torque</strong></td>
+<td data-col="Ce que vous ressentez">Rien directement : indique à l’application la force de votre volant</td>
+<td data-col="Comment régler">Mettez le maximum que votre volant donne vraiment</td>
+</tr>
+<tr>
+<td><strong>Master Gain</strong></td>
+<td data-col="Ce que vous ressentez">Tout est plus fort ou plus faible</td>
+<td data-col="Comment régler">Votre réglage principal de la force. Voir <a href="troubleshooting.html#strength">volants puissants et peu puissants</a></td>
+</tr>
+<tr>
+<td><strong>Steering Shaft Gain</strong> (ou <strong>In-Game FFB Gain</strong>)</td>
+<td data-col="Ce que vous ressentez">La force de direction du jeu par rapport aux effets ajoutés</td>
+<td data-col="Comment régler">Augmentez pour sentir davantage la voiture elle-même, baissez pour faire ressortir les effets</td>
+</tr>
+<tr>
+<td><strong>Car Steering Strength</strong></td>
+<td data-col="Ce que vous ressentez">Cette voiture uniquement, plus légère ou plus lourde</td>
+<td data-col="Comment régler">100 % au départ ; une valeur plus haute rend cette voiture plus lourde. Retenu pour chaque voiture</td>
+</tr>
+<tr>
+<td><strong>Steering Smoothness</strong></td>
+<td data-col="Ce que vous ressentez">À gauche : tous les détails de la route, au plus vite. À droite : un grain de route plus calme, puis des vibreurs et des secousses d’ABS plus doux, un peu plus tard</td>
+<td data-col="Comment régler">Déplacez vers la droite si la route est granuleuse ou les vibreurs durs</td>
+</tr>
+<tr>
+<td><strong>Understeer Effect</strong></td>
+<td data-col="Ce que vous ressentez">La direction s’allège quand les pneus avant n’ont plus d’adhérence</td>
+<td data-col="Comment régler">Augmentez pour un avertissement plus clair ; baissez si vous sentez un sous-virage qui n’existe pas</td>
+</tr>
+<tr>
+<td><strong>Game Force Only</strong></td>
+<td data-col="Ce que vous ressentez">Uniquement la force du jeu, tous les effets désactivés</td>
+<td data-col="Comment régler">Pour comparer. Laissez-le désactivé pour utiliser le profil</td>
+</tr>
+<tr>
+<td><strong>Cornering Cues</strong></td>
+<td data-col="Ce que vous ressentez">D’abord du poids à l’entrée en virage, puis un poids qui augmente avec l’appui</td>
+<td data-col="Comment régler">Augmentez pour des virages plus lourds et plus parlants ; baissez si c’est trop lourd ou si le volant tremble dans les lignes droites rapides</td>
+</tr>
+<tr>
+<td><strong>Rear Step-out Cue</strong></td>
+<td data-col="Ce que vous ressentez">Avec quelle force le volant vous indique que l’arrière décroche</td>
+<td data-col="Comment régler">Augmentez pour sentir les glisses plus tôt ; baissez si le volant se met à trembler</td>
+</tr>
+<tr>
+<td><strong>Kerb Calming</strong></td>
+<td data-col="Ce que vous ressentez">Atténue l’effet de contre-braquage de l’arrière sur les vibreurs</td>
+<td data-col="Comment régler">Augmentez si les vibreurs tirent le volant sur le côté</td>
+</tr>
+<tr>
+<td><strong>Brake Feel</strong></td>
+<td data-col="Ce que vous ressentez">Une direction plus lourde au freinage, plus légère à l’accélération</td>
+<td data-col="Comment régler">Augmentez pour plus de poids au freinage ; baissez si l’entrée en virage est lourde</td>
+</tr>
+<tr>
+<td><strong>Lockup Vibration</strong>, <strong>Lockup Strength</strong></td>
+<td data-col="Ce que vous ressentez">Une vibration quand les pneus atteignent et dépassent la limite de freinage</td>
+<td data-col="Comment régler">Baissez si le freinage est trop chargé</td>
+</tr>
+<tr>
+<td><strong>ABS Pulse</strong></td>
+<td data-col="Ce que vous ressentez">La vibration d’ABS de l’application, seulement quand l’ABS de la voiture agit</td>
+<td data-col="Comment régler">Désactivé dans la plupart des profils intégrés. Pour adoucir les secousses d’ABS du jeu, augmentez plutôt Steering Smoothness</td>
+</tr>
+<tr>
+<td><strong>Kick Strength</strong></td>
+<td data-col="Ce que vous ressentez">Les brèves poussées quand la voiture commence à pivoter : au freinage, en braquant et à l’accélération</td>
+<td data-col="Comment régler">100 % est la force des profils intégrés pour volants direct drive. Baissez sur un volant peu puissant si ces poussées sont trop dures, ou si le volant tremble</td>
+</tr>
+<tr>
+<td><strong>Global Vibrations Strength</strong></td>
+<td data-col="Ce que vous ressentez">Vibrations de la route, des glisses, du patinage et du talonnage ensemble</td>
+<td data-col="Comment régler">Baissez si les vibrations couvrent la direction</td>
+</tr>
+<tr>
+<td><strong>Engine Vibration</strong>, <strong>Gear Shift</strong></td>
+<td data-col="Ce que vous ressentez">Ronronnement du moteur et à-coups des changements de rapport, pour l’immersion</td>
+<td data-col="Comment régler">Désactivés par défaut ; activez-les et réglez leur force selon votre goût</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="general-tab">Onglet General</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce que vous ressentez</th>
+<th>Comment régler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FFB Device</strong></td>
+<td data-col="Ce que vous ressentez">—</td>
+<td data-col="Comment régler">Votre volant. Pas un pédalier ni un boîtier de boutons</td>
+</tr>
+<tr>
+<td><strong>Invert FFB Signal</strong></td>
+<td data-col="Ce que vous ressentez">Le sens de la force</td>
+<td data-col="Comment régler">Voir la vue Easy</td>
+</tr>
+<tr>
+<td><strong>Wheelbase Max Torque</strong></td>
+<td data-col="Ce que vous ressentez">—</td>
+<td data-col="Comment régler">Le maximum que votre volant donne vraiment ; moins que sa valeur annoncée si vous avez baissé la force dans son propre logiciel. Ne l’augmentez pas pour avoir de la marge : utilisez <strong>Strength Margin</strong>. Une valeur incorrecte change l’amortissement, et avec certains profils anciens ou partagés, la direction aussi</td>
+</tr>
+<tr>
+<td><strong>Minimum Vibration Strength</strong></td>
+<td data-col="Ce que vous ressentez">Garde les vibrations perceptibles sur un volant peu puissant ou avec une force basse</td>
+<td data-col="Comment régler">Commencez à 0 ; augmentez si les vibrations sont trop faibles. Appartient à votre volant, pas au profil</td>
+</tr>
+<tr>
+<td><strong>Master Gain</strong></td>
+<td data-col="Ce que vous ressentez">Tout</td>
+<td data-col="Comment régler">Réglage principal de la force</td>
+</tr>
+<tr>
+<td><strong>Steering Scale</strong></td>
+<td data-col="Ce que vous ressentez">La direction, les informations sur les mouvements de la voiture et les vibrations de ce profil ensemble ; l’amortissement reste le même</td>
+<td data-col="Comment régler">100 % correspond au couple de votre volant. Pour plus de vibrations par rapport à la direction, augmentez Global Vibrations Strength</td>
+</tr>
+<tr>
+<td><strong>Strength Margin</strong></td>
+<td data-col="Ce que vous ressentez">Direction, informations et vibrations plus faibles, amortissement inchangé</td>
+<td data-col="Comment régler">Utilisez-le pour rendre l’amortissement relativement plus fort, ou pour avoir de la marge. La plupart des profils intégrés utilisent 0 %</td>
+</tr>
+<tr>
+<td><strong>Min Force</strong></td>
+<td data-col="Ce que vous ressentez">Renforce les très petites forces autour du centre</td>
+<td data-col="Comment régler">Uniquement pour les volants qui ont une vraie zone morte (certains volants à courroie ou à engrenages). 0 sur les volants direct drive</td>
+</tr>
+<tr>
+<td><strong>Stationary Damping</strong></td>
+<td data-col="Ce que vous ressentez">Résistance à l’arrêt ou à basse vitesse ; diminue avec la vitesse</td>
+<td data-col="Comment régler">Augmentez si le volant tremble ou ballotte dans les stands</td>
+</tr>
+<tr>
+<td><strong>Smart Hands-off Protection (Preview)</strong></td>
+<td data-col="Ce que vous ressentez">Prévu pour stabiliser le volant quand il oscille tout seul à haute vitesse</td>
+<td data-col="Comment régler">Laissez à 0. Il n’arrête pas toujours l’oscillation, et il peut résister un peu aux corrections rapides. Essayez plutôt <strong>Shake Guard</strong></td>
+</tr>
+<tr>
+<td><strong>Hands-off Smoothing</strong></td>
+<td data-col="Ce que vous ressentez">Avec quelle douceur cette protection réagit</td>
+<td data-col="Comment régler">Laissez la valeur recommandée de 15 ms</td>
+</tr>
+<tr>
+<td><strong>Shake Guard</strong>, <strong>Guard Strength</strong></td>
+<td data-col="Ce que vous ressentez">Calme Cornering Feel et les informations de l’arrière seulement pendant que le volant tremble tout seul</td>
+<td data-col="Comment régler">Activez-le si le volant oscille dans les lignes droites rapides ou en sortie de virage. Désactivé par défaut</td>
+</tr>
+<tr>
+<td><strong>Center Feel</strong>, <strong>Fade</strong>, <strong>Center Feel Smoothing</strong></td>
+<td data-col="Ce que vous ressentez">Un peu de poids autour du centre, qui disparaît après quelques degrés</td>
+<td data-col="Comment régler">Désactivé dans tous les profils intégrés. Essayez d’abord les 400 Hz de LMU, puis ajoutez-en un peu si le centre reste flou</td>
+</tr>
+<tr>
+<td><strong>Steering lock from the game</strong></td>
+<td data-col="Ce que vous ressentez">Le bon angle de braquage</td>
+<td data-col="Comment régler">Laissez activé</td>
+</tr>
+<tr>
+<td><strong>Force Meter</strong></td>
+<td data-col="Ce que vous ressentez">Montre combien de fois la force atteint la limite de votre volant</td>
+<td data-col="Comment régler">View &gt; Force Meter le garde à l’écran. S’il l’atteint souvent, baissez Master Gain</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="quick-access-tab">Onglet Quick Access</h2>
+<p>Des raccourcis vers les réglages les plus souvent changés (Brake Feel, Understeer Effect, SoP Self-Aligning Torque, Rotation Kick, Braking Kick, Car Steering Strength), ainsi que <strong>Recently Introduced Settings</strong> : les nouveaux réglages des versions récentes, pour les trouver et les essayer vite. Chaque curseur ici est le même réglage que dans son propre onglet.</p>
+<p><strong>Detail Boost</strong> (Cornering Weight, Cornering Feel, Rear Align) renforce les virages légers et moyens, tandis que les virages les plus exigeants gardent à peu près leur force habituelle. 1.00× signifie désactivé. Des valeurs élevées renforcent aussi les changements de direction rapides et les vibreurs.</p>
+</section>
+<section>
+<h2 id="front-axle-tab">Onglet Front Axle</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce que vous ressentez</th>
+<th>Comment régler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Steer Torque Source</strong></td>
+<td data-col="Ce que vous ressentez">D’où vient la force de direction</td>
+<td data-col="Comment régler"><strong>Shaft Torque</strong> (par défaut) : la force de direction de la voiture ; les réglages FFB de LMU ne la changent pas. <strong>In-Game FFB</strong> : le retour de force de LMU, après ses réglages Strength, Sensitivity, Minimum Steering Torque et Smoothing. Les deux sont aussi détaillés et aussi vifs l’un que l’autre, hormis l’effet du Smoothing de LMU</td>
+</tr>
+<tr>
+<td><strong>Steering Shaft Gain</strong> / <strong>In-Game FFB Gain</strong></td>
+<td data-col="Ce que vous ressentez">La force de direction du jeu</td>
+<td data-col="Comment régler">Augmentez pour sentir davantage la voiture elle-même</td>
+</tr>
+<tr>
+<td><strong>Car Strength</strong></td>
+<td data-col="Ce que vous ressentez">La force de direction pour la voiture</td>
+<td data-col="Comment régler">Uniquement avec Shaft Torque et quand Self-adjusting Strength est désactivé. Laissez en général la valeur du profil intégré</td>
+</tr>
+<tr>
+<td><strong>Car Steering Strength</strong></td>
+<td data-col="Ce que vous ressentez">Cette voiture uniquement</td>
+<td data-col="Comment régler">100 % au départ ; une valeur plus haute est plus lourde. Retenu pour chaque voiture, avec tous les profils</td>
+</tr>
+<tr>
+<td><strong>Keep Game Steering Weight</strong></td>
+<td data-col="Ce que vous ressentez">Le poids de la direction du jeu reste tel quel</td>
+<td data-col="Comment régler">Si la case est cochée, Understeer Effect, Brake Feel et Dip Compression Feel ne le changent plus</td>
+</tr>
+<tr>
+<td><strong>Game Force Only</strong></td>
+<td data-col="Ce que vous ressentez">Uniquement la force du jeu</td>
+<td data-col="Comment régler">Pour comparer</td>
+</tr>
+<tr>
+<td><strong>Steering Smoothing</strong></td>
+<td data-col="Ce que vous ressentez">Une force de direction plus lisse, un peu plus tard</td>
+<td data-col="Comment régler">Gardez une valeur basse. Quelques ms adoucissent le grain ou les secousses d’ABS du jeu</td>
+</tr>
+<tr>
+<td><strong>Steering Force Response</strong></td>
+<td data-col="Ce que vous ressentez">En combien de temps la force de direction arrive au volant</td>
+<td data-col="Comment régler"><strong>Direct</strong> : le plus vif et le plus granuleux. <strong>Responsive</strong> : route et vibreurs plus doux, presque sans délai. <strong>Smooth</strong> : le plus doux, environ 5 ms plus tard avec LMU à 400 Hz (7,5 ms à 100 Hz)</td>
+</tr>
+<tr>
+<td><strong>Kerb Softening (Preview)</strong></td>
+<td data-col="Ce que vous ressentez">Adoucit les chocs secs sur les vibreurs, les bas-côtés et l’herbe ; la route ne change pas</td>
+<td data-col="Comment régler">Commencez à 100 % si les vibreurs sont durs ; baissez s’ils deviennent trop discrets</td>
+</tr>
+<tr>
+<td><strong>Grain Smoothing (Preview)</strong></td>
+<td data-col="Ce que vous ressentez">Calme le grain fin sur une route normale ; les vibreurs, l’herbe et les graviers gardent toute leur force</td>
+<td data-col="Comment régler">Augmentez si la route est granuleuse, surtout à 400 Hz. Le délai est affiché</td>
+</tr>
+<tr>
+<td><strong>Understeer Effect</strong></td>
+<td data-col="Ce que vous ressentez">La direction s’allège quand l’avant n’a plus d’adhérence. La direction de LMU le fait déjà ; l’effet rend surtout cela plus marqué et plus net, pas plus précoce</td>
+<td data-col="Comment régler">Augmentez pour un avertissement plus clair ; baissez si elle s’allège sans sous-virage, ou si le volant est presque vide quand l’avant glisse</td>
+</tr>
+<tr>
+<td><strong>Understeer Mode</strong></td>
+<td data-col="Ce que vous ressentez">Legacy, ou <strong>Progressive Understeer (Preview)</strong> : une direction qui s’allège peu à peu à l’approche de la limite</td>
+<td data-col="Comment régler">Essayez les deux</td>
+</tr>
+<tr>
+<td><strong>Understeer Curve</strong></td>
+<td data-col="Ce que vous ressentez">À quel moment la direction s’allège</td>
+<td data-col="Comment régler">En dessous de 1.0, elle s’allège tôt et doucement ; au-dessus de 1.0, plus tard, avec plus de marge</td>
+</tr>
+<tr>
+<td><strong>Onset Timing</strong>, <strong>Response Delay</strong></td>
+<td data-col="Ce que vous ressentez">Un début plus tôt ou plus tard, une montée plus vive ou plus douce</td>
+<td data-col="Comment régler">Par petites étapes. Un Response Delay plus bas est plus net</td>
+</tr>
+<tr>
+<td><strong>Adapt to Each Car (Preview)</strong></td>
+<td data-col="Ce que vous ressentez">Affine le point où la direction s’allège pour chaque voiture, après quelques virages à la limite</td>
+<td data-col="Comment régler">Facultatif</td>
+</tr>
+<tr>
+<td><strong>Understeer Scrub (Preview)</strong></td>
+<td data-col="Ce que vous ressentez">Une texture de frottement quand l’avant glisse bien au-delà de sa limite</td>
+<td data-col="Comment régler">0 = désactivé</td>
+</tr>
+<tr>
+<td><strong>Dip Compression Feel</strong></td>
+<td data-col="Ce que vous ressentez">Un poids supplémentaire et un léger choc sourd dans les creux et les compressions. Dans LMU, il reste discret quand la voiture retombe après un vibreur</td>
+<td data-col="Comment régler">Désactivé par défaut ; pour l’immersion</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="cornering-and-rear-axle-tab">Onglet Cornering and Rear Axle</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce que vous ressentez</th>
+<th>Comment régler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cornering Weight</strong>, <strong>Cornering Weight Curve</strong></td>
+<td data-col="Ce que vous ressentez">Un poids qui monte quand la voiture prend appui en virage, comparable d’une catégorie à l’autre</td>
+<td data-col="Comment régler">Augmentez pour mieux sentir à quel point vous attaquez. Des valeurs élevées peuvent atteindre la limite du volant avec les voitures à fort appui</td>
+</tr>
+<tr>
+<td><strong>Cornering Feel</strong></td>
+<td data-col="Ce que vous ressentez">La charge latérale de la voiture dans la direction</td>
+<td data-col="Comment régler">De petites valeurs suffisent en général. Trop, et le volant peut osciller dans les lignes droites rapides et en sortie de virage, ou devenir pâteux</td>
+</tr>
+<tr>
+<td><strong>Cornering Feel Smoothing</strong>, <strong>Cornering Feel Range</strong></td>
+<td data-col="Ce que vous ressentez">Un Cornering Feel plus calme ; jusqu’où il continue de monter dans les virages exigeants</td>
+<td data-col="Comment régler">Le lissage ajoute un délai</td>
+</tr>
+<tr>
+<td><strong>Direction Change Weight</strong>, <strong>Full Weight Angle</strong></td>
+<td data-col="Ce que vous ressentez">Du poids dans les changements de direction rapides, qui monte peu à peu en s’éloignant du centre</td>
+<td data-col="Comment régler">Augmentez si les corrections rapides semblent vides ; augmentez l’angle pour un début de braquage plus léger</td>
+</tr>
+<tr>
+<td><strong>SoP Self-Aligning Torque</strong> (Rear Align)</td>
+<td data-col="Ce que vous ressentez">Une force vers le contre-braquage quand les pneus arrière commencent à glisser</td>
+<td data-col="Comment régler">Augmentez pour sentir dans quel sens braquer. Trop, et le volant peut osciller en sortie de virage rapide</td>
+</tr>
+<tr>
+<td><strong>Rear Align Version</strong></td>
+<td data-col="Ce que vous ressentez"><strong>Legacy</strong> (par défaut) : prévient un peu plus tôt. <strong>New (Preview)</strong> : tire dès que l’arrière décroche et augmente avec la glisse ; les virages stabilisés sont plus légers</td>
+<td data-col="Comment régler">Essayez les deux</td>
+</tr>
+<tr>
+<td><strong>Slide Pull</strong></td>
+<td data-col="Ce que vous ressentez">New (Preview) uniquement : avec quelle force une glisse tire</td>
+<td data-col="Comment régler">1.00× est la valeur prévue</td>
+</tr>
+<tr>
+<td><strong>Kerb Calming</strong></td>
+<td data-col="Ce que vous ressentez">Atténue l’information de l’arrière sur les vibreurs</td>
+<td data-col="Comment régler">Augmentez si les vibreurs tirent le volant à gauche et à droite</td>
+</tr>
+<tr>
+<td><strong>Cornering Feel Boost (Slide)</strong></td>
+<td data-col="Ce que vous ressentez">Un poids supplémentaire pendant une glisse, pour en sentir l’ampleur</td>
+<td data-col="Comment régler">Des valeurs très élevées ne semblent pas naturelles</td>
+</tr>
+<tr>
+<td><strong>Rotation Kick</strong></td>
+<td data-col="Ce que vous ressentez">Une brève poussée quand l’arrière commence à pivoter : la première information de glisse. Stabilise aussi le volant en sortie de virage</td>
+<td data-col="Comment régler">Baissez si les vibreurs, les bosses ou les lignes droites rapides sont durs ou font trembler</td>
+</tr>
+<tr>
+<td><strong>Activation Threshold</strong>, <strong>Kick Response</strong></td>
+<td data-col="Ce que vous ressentez">À quel point la voiture doit pivoter brusquement pour déclencher l’effet ; à quel point la poussée est nette</td>
+<td data-col="Comment régler">Augmentez le seuil si les bosses ou la vitesse le déclenchent</td>
+</tr>
+<tr>
+<td><strong>Grip Smoothing</strong></td>
+<td data-col="Ce que vous ressentez">Des sensations d’adhérence plus calmes, sans retarder une perte soudaine</td>
+<td data-col="Comment régler">Recommandé : 30–60 ms</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="power-oversteer-tab">Onglet Power Oversteer</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce que vous ressentez</th>
+<th>Comment régler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Power Kick: Gain</strong></td>
+<td data-col="Ce que vous ressentez">Une poussée vers le contre-braquage quand l’arrière décroche brusquement à l’accélération</td>
+<td data-col="Comment régler">Augmentez pour sentir plus tôt les glisses à l’accélération. Baissez avec les voitures que vous faites glisser exprès</td>
+</tr>
+<tr>
+<td><strong>Threshold</strong>, <strong>TC Slip Target</strong></td>
+<td data-col="Ce que vous ressentez">À quel moment l’effet réagit</td>
+<td data-col="Comment régler">Des valeurs plus basses réagissent plus tôt</td>
+</tr>
+<tr>
+<td><strong>Curve</strong>, <strong>Snap</strong></td>
+<td data-col="Ce que vous ressentez">Comment l’effet monte ; une poussée supplémentaire au début</td>
+<td data-col="Comment régler">Snap à 0 pour une poussée plus douce</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="grip-tab">Onglet Grip</h2>
+<p>Ces réglages changent la façon dont plusieurs effets jugent l’adhérence à la fois. <strong>Laissez-les aux valeurs du profil intégré, sauf si vous savez pourquoi vous les changez.</strong></p>
+<p>Les quatre premiers réglages n’apparaissent que quand quelque chose les utilise : <strong>Understeer Effect</strong> au-dessus de 0 en mode <strong>Legacy</strong>, ou <strong>Cornering Feel Boost (Slide)</strong> au-dessus de 0. Sinon, l’onglet affiche une courte note à la place, et vos valeurs sont conservées. Avec le profil par défaut, ils sont masqués.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce que vous ressentez</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable Load-aware Grip</strong></td>
+<td data-col="Ce que vous ressentez">Une adhérence qui dépend de la charge de chaque pneu. Plus réaliste, mais parfois granuleux sur certains volants direct drive</td>
+</tr>
+<tr>
+<td><strong>Grip Signal Smoothing</strong></td>
+<td data-col="Ce que vous ressentez">Des sensations d’adhérence plus calmes sur les bosses et les vibreurs, pour Understeer Effect et l’information de l’arrière</td>
+</tr>
+<tr>
+<td><strong>Cornering Grip Peak</strong></td>
+<td data-col="Ce que vous ressentez">Jusqu’où la voiture tourne avant que la direction s’allège. Augmentez si le volant est trop léger à la limite</td>
+</tr>
+<tr>
+<td><strong>Braking Grip Peak</strong></td>
+<td data-col="Ce que vous ressentez">Le glissement au freinage ou à l’accélération où l’adhérence est maximale</td>
+</tr>
+<tr>
+<td><strong>Enable Grip Limit Detection</strong> et ses curseurs</td>
+<td data-col="Ce que vous ressentez">Permet à l’application de trouver elle-même la limite d’adhérence quand les pneus et la piste changent. Quand il est activé, les deux réglages Grip Peak ne sont pas utilisés</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="braking-tab">Onglet Braking</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce que vous ressentez</th>
+<th>Comment régler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brake Feel</strong></td>
+<td data-col="Ce que vous ressentez">Une direction plus lourde au freinage, plus légère à l’accélération</td>
+<td data-col="Comment régler">Augmentez pour mieux sentir la charge au freinage. Baissez si l’entrée en virage est lourde : il s’ajoute à Cornering Feel quand vous relâchez le frein</td>
+</tr>
+<tr>
+<td><strong>Do not lighten FFB under power</strong></td>
+<td data-col="Ce que vous ressentez">Brake Feel ne fait qu’ajouter du poids</td>
+<td data-col="Comment régler">Cochez si le volant est léger à l’accélération en sortie</td>
+</tr>
+<tr>
+<td><strong>Even Brake Feel across car classes</strong></td>
+<td data-col="Ce que vous ressentez">Un poids au freinage à peu près égal dans toutes les catégories</td>
+<td data-col="Comment régler">Activé dans les profils intégrés qui utilisent Brake Feel</td>
+</tr>
+<tr>
+<td><strong>Brake Feel Smoothing</strong>, <strong>Onset</strong>, <strong>Curve</strong></td>
+<td data-col="Ce que vous ressentez">Un poids au freinage plus lisse, plus tardif ou de forme différente</td>
+<td data-col="Comment régler">0 pour l’information la plus précoce</td>
+</tr>
+<tr>
+<td><strong>Lockup Vibration</strong>, <strong>Lockup Strength</strong></td>
+<td data-col="Ce que vous ressentez">Une vibration quand les pneus atteignent et dépassent la limite de freinage</td>
+<td data-col="Comment régler">Baissez si le freinage est trop chargé. Global Vibrations Strength ne le change pas</td>
+</tr>
+<tr>
+<td><strong>Lock-up Mode</strong></td>
+<td data-col="Ce que vous ressentez">Legacy, ou <strong>Progressive Lock-up Cues (Preview)</strong></td>
+<td data-col="Comment régler">Essayez les deux</td>
+</tr>
+<tr>
+<td><strong>Feedback Style</strong></td>
+<td data-col="Ce que vous ressentez"><strong>Warning Only</strong> : discret jusqu’à ce que vous freiniez trop. <strong>Threshold + Warning</strong> : calme au freinage maximal, plus fort au-delà. <strong>Full Progressive</strong> : avec en plus une montée légère avant la limite</td>
+<td data-col="Comment régler">Choisissez celui qui vous aide à freiner à la limite</td>
+</tr>
+<tr>
+<td><strong>Approach</strong>, <strong>At-the-Limit</strong>, <strong>Over-Braking</strong>, <strong>Lock-Up Alarm Balance</strong></td>
+<td data-col="Ce que vous ressentez">La force de chaque étape</td>
+<td data-col="Comment régler">Baissez une étape que vous trouvez trop chargée</td>
+</tr>
+<tr>
+<td><strong>Lock-up Slip (start – full)</strong></td>
+<td data-col="Ce que vous ressentez">Quand l’avertissement commence et quand il atteint sa pleine force</td>
+<td data-col="Comment régler">Déplacez les repères vers la droite pour des avertissements plus tardifs</td>
+</tr>
+<tr>
+<td><strong>Warning Timing</strong></td>
+<td data-col="Ce que vous ressentez">Des avertissements plus tôt ou plus tard</td>
+<td data-col="Comment régler">Par petites étapes</td>
+</tr>
+<tr>
+<td><strong>Texture Feel / Tone</strong> (Progressive), <strong>Vibration Pitch</strong> (Legacy)</td>
+<td data-col="Ce que vous ressentez">Un choc plus sourd ou un bourdonnement plus fin</td>
+<td data-col="Comment régler">Adaptez-le à votre volant : voir <a href="#vibration-pitch">hauteur des vibrations</a></td>
+</tr>
+<tr>
+<td><strong>Rear Lock-up Emphasis</strong> / <strong>Rear Boost</strong></td>
+<td data-col="Ce que vous ressentez">Des blocages plus forts à l’arrière qu’à l’avant</td>
+<td data-col="Comment régler">Baissez si les blocages de l’arrière sont trop forts</td>
+</tr>
+<tr>
+<td><strong>Front Wheel Lightening</strong></td>
+<td data-col="Ce que vous ressentez">Une direction plus légère quand les roues avant se bloquent en virage</td>
+<td data-col="Comment régler">Facultatif</td>
+</tr>
+<tr>
+<td><strong>Lock-Onset Kick</strong></td>
+<td data-col="Ce que vous ressentez">Une impulsion nette quand une roue commence à se bloquer</td>
+<td data-col="Comment régler">Facultatif</td>
+</tr>
+<tr>
+<td><strong>Kerb Calming</strong> (blocage des roues)</td>
+<td data-col="Ce que vous ressentez">Les bosses et les vibreurs ne déclenchent pas l’avertissement léger</td>
+<td data-col="Comment régler">Augmentez si les vibreurs le déclenchent</td>
+</tr>
+<tr>
+<td><strong>Brake Load Cap</strong></td>
+<td data-col="Ce que vous ressentez">Laisse la vibration de blocage augmenter quand la charge au freinage est forte</td>
+<td data-col="Comment régler">1.0 = la même quelle que soit la charge</td>
+</tr>
+<tr>
+<td><strong>Braking Kick: Gain</strong></td>
+<td data-col="Ce que vous ressentez">Une poussée vers le contre-braquage quand l’arrière s’allège au freinage ou au lever de pied</td>
+<td data-col="Comment régler">Augmentez pour sentir les glisses en entrée de virage. Gardez <strong>Threshold</strong> et <strong>Unload Sens.</strong> à 1.0 : un seuil bas avec une sensibilité élevée peut faire osciller le volant</td>
+</tr>
+<tr>
+<td><strong>ABS Pulse</strong>, <strong>Pulse Gain</strong>, <strong>Pulse Frequency</strong></td>
+<td data-col="Ce que vous ressentez">La vibration d’ABS de l’application quand l’ABS de la voiture agit. Rien sur les voitures sans ABS</td>
+<td data-col="Comment régler">Désactivé par défaut</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="vibrations-tab">Onglet Vibrations</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce que vous ressentez</th>
+<th>Comment régler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Global Vibrations Strength</strong></td>
+<td data-col="Ce que vous ressentez">La route, les glisses, le patinage et le talonnage ensemble</td>
+<td data-col="Comment régler">Baissez si les vibrations couvrent la direction</td>
+</tr>
+<tr>
+<td><strong>Vibration Load Limit</strong></td>
+<td data-col="Ce que vous ressentez">Évite que Road Details et Slide Rumble deviennent violents avec beaucoup d’appui</td>
+<td data-col="Comment régler">Baissez s’ils secouent fort à haute vitesse</td>
+</tr>
+<tr>
+<td><strong>Enable Self-adjusting Tyre Feel</strong></td>
+<td data-col="Ce que vous ressentez">Vibrations de la route, des glisses et du blocage aussi fortes sur toutes les voitures</td>
+<td data-col="Comment régler">Laissez activé</td>
+</tr>
+<tr>
+<td><strong>Slide Rumble</strong>, <strong>Gain</strong>, <strong>Damping</strong>, <strong>Pitch</strong></td>
+<td data-col="Ce que vous ressentez">Un grondement quand les pneus glissent ou frottent</td>
+<td data-col="Comment régler">Augmentez pour sentir les glisses comme une texture</td>
+</tr>
+<tr>
+<td><strong>Road Details</strong>, <strong>Road Gain</strong>, <strong>Road Smoothing</strong></td>
+<td data-col="Ce que vous ressentez">Les fissures et les bosses de la route</td>
+<td data-col="Comment régler">Environ la moitié de la force donne une idée de la route ; au maximum, cela peut être granuleux</td>
+</tr>
+<tr>
+<td><strong>Spin Vibration</strong>, <strong>Spin Strength</strong>, <strong>Spin Pitch</strong></td>
+<td data-col="Ce que vous ressentez">Un ronronnement quand les roues motrices patinent</td>
+<td data-col="Comment régler">Désactivez-le s’il vous gêne</td>
+</tr>
+<tr>
+<td><strong>Wheelspin Force Reduction</strong></td>
+<td data-col="Ce que vous ressentez">Une direction plus légère pendant le patinage</td>
+<td data-col="Comment régler">0 % (désactivé) recommandé : il peut masquer des informations pendant que vous rattrapez une glisse</td>
+</tr>
+<tr>
+<td><strong>Engine Vibration</strong>, <strong>Strength</strong>, <strong>Pitch</strong>, <strong>Rev Limiter Kick</strong>, <strong>Load Feel</strong>, <strong>Style</strong>, <strong>Hum When Standing Still</strong></td>
+<td data-col="Ce que vous ressentez">Le moteur dans le volant</td>
+<td data-col="Comment régler">Pour l’immersion uniquement ; désactivé par défaut</td>
+</tr>
+<tr>
+<td><strong>Gear Shift</strong>, <strong>Strength</strong>, <strong>Style</strong>, <strong>Downshift Feel</strong>, <strong>Click When Standing Still</strong></td>
+<td data-col="Ce que vous ressentez">Un à-coup au changement de rapport</td>
+<td data-col="Comment régler">Pour l’immersion uniquement ; désactivé par défaut</td>
+</tr>
+<tr>
+<td><strong>Bottoming Effect</strong>, <strong>Strength</strong>, <strong>Style</strong></td>
+<td data-col="Ce que vous ressentez">Des frottements ou des chocs quand la voiture talonne</td>
+<td data-col="Comment régler">Désactivez-le si les chocs sont trop forts</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="vibration-pitch">Hauteur des vibrations</h3>
+<p>La hauteur (« pitch ») est la rapidité avec laquelle une vibration secoue le volant ; la force est son intensité. Une hauteur basse se sent comme un choc sourd ou un grondement, une hauteur élevée comme un bourdonnement fin. Chaque volant transmet certaines hauteurs mieux que d’autres : il n’y a donc pas de valeur idéale unique.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Vibration</th>
+<th>Réglage</th>
+<th>Ce qui se passe tout seul</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blocage des roues</td>
+<td data-col="Réglage"><strong>Texture Feel / Tone</strong>, ou <strong>Vibration Pitch</strong> en mode Legacy (onglet Braking)</td>
+<td data-col="Ce qui se passe tout seul">Les blocages de l’arrière ont une hauteur plus basse que ceux de l’avant, pour que vous puissiez les distinguer. En mode Legacy, la hauteur monte aussi avec votre vitesse</td>
+</tr>
+<tr>
+<td>ABS</td>
+<td data-col="Réglage"><strong>Pulse Frequency</strong> (onglet Braking)</td>
+<td data-col="Ce qui se passe tout seul">Rien : elle reste où vous l’avez réglée, à toute vitesse</td>
+</tr>
+<tr>
+<td>Le patinage</td>
+<td data-col="Réglage"><strong>Spin Pitch</strong></td>
+<td data-col="Ce qui se passe tout seul">Monte à mesure que les roues patinent plus vite</td>
+</tr>
+<tr>
+<td>Glisse</td>
+<td data-col="Réglage"><strong>Slide Pitch</strong></td>
+<td data-col="Ce qui se passe tout seul">Monte à mesure que les pneus glissent plus vite</td>
+</tr>
+<tr>
+<td>Moteur</td>
+<td data-col="Réglage"><strong>Engine Pitch</strong></td>
+<td data-col="Ce qui se passe tout seul">Suit le régime du moteur</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>C’est bourdonnant, dur ou fatigant :</strong> baissez la hauteur. Les volants à courroie ou à engrenages sont souvent plus agréables avec une hauteur plus basse.</li>
+<li><strong>C’est flou ou lent :</strong> augmentez la hauteur. Les volants direct drive restituent plus nettement une hauteur élevée.</li>
+<li><strong>Vous la sentez à peine :</strong> augmentez d’abord la force de cette vibration, puis essayez une autre hauteur.</li>
+<li><strong>Deux vibrations se ressemblent :</strong> donnez à l’une une hauteur plus basse et à l’autre une hauteur plus élevée.</li>
+</ul>
+<p>Changez une hauteur à la fois, par petites étapes, et enregistrez le profil. Les profils conservent leurs réglages de hauteur.</p>
+</section>
+<section>
+<h2 id="advanced-tab">Onglet Advanced</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce que vous ressentez</th>
+<th>Comment régler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Force Response</strong></td>
+<td data-col="Ce que vous ressentez">En combien de temps chaque force arrive au volant</td>
+<td data-col="Comment régler"><strong>Instant</strong> : le plus vif, avec le plus de détails ; les profils de conduite intégrés l’utilisent. <strong>Direct</strong> : aucun délai ajouté, comme dans les versions précédentes ; essayez-le si Instant est dur sur les vibreurs ou si votre volant a des problèmes. Les deux ne diffèrent qu’avec LMU à 400 Hz. <strong>Responsive</strong> : environ 2,5 ms plus tard, plus lisse. <strong>Smooth</strong> : environ 6 ms plus tard, le plus doux</td>
+</tr>
+<tr>
+<td><strong>Texture Response</strong></td>
+<td data-col="Ce que vous ressentez">En combien de temps les vibrations suivent la voiture</td>
+<td data-col="Comment régler">Responsive recommandé</td>
+</tr>
+<tr>
+<td><strong>Car Motion Response</strong></td>
+<td data-col="Ce que vous ressentez">En combien de temps Cornering Feel, Cornering Weight et Brake Feel suivent la voiture</td>
+<td data-col="Comment régler"><strong>Direct</strong> (par défaut) est le plus vif ; les choix plus doux sont plus calmes et plus tardifs</td>
+</tr>
+<tr>
+<td><strong>Speed (mute – full)</strong></td>
+<td data-col="Ce que vous ressentez">Vibrations coupées à très basse vitesse</td>
+<td data-col="Comment régler">Laissez tel quel</td>
+</tr>
+<tr>
+<td><strong>Window Troubleshooting</strong></td>
+<td data-col="Ce que vous ressentez">La façon dont la fenêtre se redessine</td>
+<td data-col="Comment régler">Uniquement si les overlays d’autres programmes clignotent. Vos forces ne changent pas</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="safety-tab">Onglet Safety</h2>
+<p>Ces réglages adoucissent certains à-coups soudains, par exemple quand le jeu saccade. Ils ne peuvent pas arrêter toutes les forces soudaines : suivez donc <a href="setup.html#your-safety">les conseils de sécurité</a> aussi quand ils sont activés. <strong>Laissez-les aux valeurs recommandées</strong>, sauf si on vous demande de les changer dans un signalement.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce que cela fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Safety Duration</strong>, <strong>Gain Reduction</strong>, <strong>Safety Smoothing</strong>, <strong>Recovery Ramp Time</strong></td>
+<td data-col="Ce que cela fait">Combien de temps et à quel point la force est adoucie après un à-coup ou un accident. <strong>Recovery Ramp Time</strong> règle seulement avec quelle douceur la force revient après un accident ; sur les vibreurs, il ne change rien</td>
+</tr>
+<tr>
+<td><strong>Safety on Stuttering</strong>, <strong>Stutter Threshold</strong></td>
+<td data-col="Ce que cela fait">Adoucit la force quand le jeu saccade</td>
+</tr>
+<tr>
+<td><strong>Jolt Guard</strong>, <strong>Instant Jolt Guard</strong></td>
+<td data-col="Ce que cela fait">À quel point un à-coup doit être brusque pour que la force soit adoucie</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2 id="raceroom-only-controls">Réglages propres à RaceRoom</h2>
+<p>RaceRoom a ses propres profils intégrés (une nouvelle installation démarre sur <strong>Pure Steering (DD Default)</strong>) ; nous les améliorons encore. Les valeurs de LMU ne se transposent pas. La plupart des effets ont les mêmes noms et donnent les mêmes sensations ; ceux-ci diffèrent :</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Ce que vous ressentez</th>
+<th>Comment régler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Steer Torque Source</strong></td>
+<td data-col="Ce que vous ressentez"><strong>Steering Rack</strong> (recommandé) : la force de direction de la voiture ; les réglages FFB de RaceRoom ne la changent pas. <strong>Game FFB</strong> : le retour de force de RaceRoom, qui suit ses réglages</td>
+<td data-col="Comment régler">Gardez Steering Rack, sauf si vous voulez les sensations propres à RaceRoom</td>
+</tr>
+<tr>
+<td><strong>Master Gain</strong>, <strong>Steering Rack Gain</strong>, <strong>Game FFB Gain</strong></td>
+<td data-col="Ce que vous ressentez">Force</td>
+<td data-col="Comment régler">Steering Scale, Strength Margin et Car Strength n’existent que pour LMU</td>
+</tr>
+<tr>
+<td><strong>Steering Smoothing</strong></td>
+<td data-col="Ce que vous ressentez">Lisse le grain dans la force de RaceRoom</td>
+<td data-col="Comment régler">Désactivé, la force reste brute ; le délai est affiché</td>
+</tr>
+<tr>
+<td><strong>Understeer Smoothing</strong>, <strong>Understeer Release</strong></td>
+<td data-col="Ce que vous ressentez">Une direction qui s’allège plus doucement quand l’adhérence diminue et quand elle revient</td>
+<td data-col="Comment régler">Une valeur plus basse est plus vive</td>
+</tr>
+<tr>
+<td><strong>Cornering Cues</strong> (Easy)</td>
+<td data-col="Ce que vous ressentez">Un poids qui suit l’appui en virage et la charge des pneus</td>
+<td data-col="Comment régler">100 % correspond au plus fort des profils intégrés pour volants direct drive</td>
+</tr>
+<tr>
+<td><strong>Rear Step-out Cue</strong> (Easy)</td>
+<td data-col="Ce que vous ressentez">L’arrière qui commence à glisser, y compris tôt à l’accélération</td>
+<td data-col="Comment régler">Comme ci-dessus</td>
+</tr>
+<tr>
+<td><strong>Kick Strength</strong> (Easy)</td>
+<td data-col="Ce que vous ressentez">Les effets Kick en braquant, au freinage et à l’accélération</td>
+<td data-col="Comment régler">Comme ci-dessus</td>
+</tr>
+<tr>
+<td><strong>Slide Onset Kick</strong></td>
+<td data-col="Ce que vous ressentez">Une poussée vers le contre-braquage quand la voiture commence à glisser en roue libre</td>
+<td data-col="Comment régler"></td>
+</tr>
+<tr>
+<td><strong>Power Slide Early Cue</strong></td>
+<td data-col="Ce que vous ressentez">Une poussée précoce quand l’accélération fait décrocher l’arrière en virage</td>
+<td data-col="Comment régler"></td>
+</tr>
+<tr>
+<td><strong>Power Kick</strong>, <strong>Braking Kick</strong></td>
+<td data-col="Ce que vous ressentez">Les effets Kick à l’accélération et au freinage</td>
+<td data-col="Comment régler"></td>
+</tr>
+<tr>
+<td><strong>TC Pulse</strong></td>
+<td data-col="Ce que vous ressentez">Une vibration quand l’antipatinage coupe la puissance</td>
+<td data-col="Comment régler">Une valeur basse suffit</td>
+</tr>
+<tr>
+<td><strong>Stationary Damping</strong></td>
+<td data-col="Ce que vous ressentez">Résistance à l’arrêt</td>
+<td data-col="Comment régler"></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</div></div>
+<p class="note">Cette traduction est nouvelle et peut contenir des erreurs. <a href="contact.html">Aidez-nous à l’améliorer</a>, ou écrivez en français sur <a href="https://discord.gg/nSp5QFH2dX">Discord</a>.</p>
+</div></main>
+<div class="night"><footer><a class="brand" href="index.html"><img src="../assets/logo.png" alt="" width="36" height="36">FFB-HUB <small>anciennement lmuFFB</small></a><a href="guides.html" aria-current="true">Guides</a><a href="https://github.com/coasting-nc/LMUFFB/releases">Nouveautés</a><a class="mail" href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Nous écrire</a><a href="privacy.html#contact">Contact professionnel</a><a href="privacy.html">Confidentialité</a><a class="ico" href="https://discord.gg/nSp5QFH2dX" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><a class="btn give" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg>Soutenir par un don</a><small class="copy">© 2026 Erwin Moss</small></footer></div>
+<script src="../assets/site.js?v=ae00ed62"></script>
+</body>
+</html>

@@ -5,7 +5,7 @@
 
   // Words that this script writes into translated pages.
   // Made by scripts/make_website_pages.py from the texts of each language
-  const said = {"fr": {"Lighter": "Plus léger", "Heavier": "Plus lourd", "In between": "Entre les deux", "Switch to light": "Passer au thème clair", "Switch to dark": "Passer au thème sombre", "Ask": "Demander", "Copied": "Copié", "Not copied": "Non copié", "Copy question and open": "Copier la question et ouvrir", "Copy question": "Copier la question", "(at)": "(arobase)", "(dot)": "(point)", "Copy address": "Copier l’adresse", "Write an email": "Écrire un e-mail", "Copy failed": "Échec de la copie"}};
+  const said = {"fr": {"Lighter": "Plus léger", "Heavier": "Plus lourd", "In between": "Entre les deux", "Switch to light": "Passer au thème clair", "Switch to dark": "Passer au thème sombre", "Ask": "Demander", "Copied": "Copié", "Not copied": "Non copié", "Copy question and open": "Copier la question et ouvrir", "Copy question": "Copier la question", "(at)": "(arobase)", "(dot)": "(point)", "Copy address": "Copier l’adresse", "Write an email": "Écrire un e-mail", "Copy failed": "Échec de la copie", "found": "résultat(s)", "Nothing found.": "Aucun résultat.", "Ask us": "Posez-nous la question"}};
   const T = s => said[root.lang]?.[s] || s;
 
   // Each part runs on its own: if one fails in some browser or on some page, the others still work
@@ -184,7 +184,7 @@
       // Search: first in the questions and names; in the full text when that finds less than three
       const find = $('#find');
       if (find) {
-        const none = $('.find .none'), low = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ');
+        const none = $('.find .none'), low = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ');
         const items = $$('.qa, .doc tbody tr', doc).filter(e => !e.parentElement.closest('.qa')).map(e => ({ e, name: low($('summary, td', e).textContent), all: low(e.textContent) }));
         const search = () => {
           const words = low(find.value).split(' ').filter(Boolean), on = words.length > 0;
@@ -194,8 +194,8 @@
           $('.read').classList.toggle('finding', on);
           $$('.doc section, .doc .tab').forEach(b => { b.hidden = on && !items.some(i => !i.e.hidden && b.contains(i.e)); });
           if (!on) none.textContent = '';
-          else if (hits.length) none.textContent = hits.length + ' found';
-          else none.innerHTML = 'Nothing found. <a href="contact.html">Ask us</a>';
+          else if (hits.length) none.textContent = hits.length + ' ' + T('found');
+          else none.innerHTML = `${T('Nothing found.')} <a href="contact.html">${T('Ask us')}</a>`;
           mark();
         };
         find.addEventListener('input', search); if (find.value) search();

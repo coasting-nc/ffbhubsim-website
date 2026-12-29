@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dépannage du retour de force dans LMU et RaceRoom · FFB-HUB</title>
+<meta name="description" content="Direction trop lourde ou trop légère, volant qui oscille, aucune force, vibreurs trop durs ? Trouvez votre problème de retour de force dans Le Mans Ultimate ou RaceRoom, et ce qu’il faut changer.">
+<link rel="canonical" href="https://www.ffbhubsim.com/fr/troubleshooting.html">
+<link rel="alternate" hreflang="en" href="https://www.ffbhubsim.com/troubleshooting.html">
+<link rel="alternate" hreflang="fr" href="https://www.ffbhubsim.com/fr/troubleshooting.html">
+<link rel="alternate" hreflang="x-default" href="https://www.ffbhubsim.com/troubleshooting.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="FFB-HUB">
+<meta property="og:title" content="Dépannage du retour de force dans LMU et RaceRoom · FFB-HUB">
+<meta property="og:description" content="Direction trop lourde ou trop légère, volant qui oscille, aucune force, vibreurs trop durs ? Trouvez votre problème de retour de force dans Le Mans Ultimate ou RaceRoom, et ce qu’il faut changer.">
+<meta property="og:url" content="https://www.ffbhubsim.com/fr/troubleshooting.html">
+<meta property="og:image" content="https://www.ffbhubsim.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FFB-HUB, anciennement lmuFFB : l’application FFB pour le sim racing">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preload" href="../assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=c7099d1d">
+<script>try{if(localStorage.getItem('ffbhub-theme')==='dark')document.documentElement.setAttribute('data-dark','')}catch{}</script>
+</head>
+<body>
+<div class="band"><div class="wrap"><span>Vous aimez FFB-HUB ?</span><a class="btn small" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg><span class="long">Soutenir par un don</span><span class="short">Faire un don</span></a></div></div>
+<div class="stripe amber plain" id="top"><div class="wrap">
+  <header class="top"><a class="brand" href="index.html" aria-label="FFB-HUB, page d’accueil"><img src="../assets/logo.png" alt="" width="44" height="44"></a>
+    <nav aria-label="Menu principal"><a href="index.html#why">Pourquoi FFB-HUB</a><a href="index.html#adjust">Régler en roulant</a><a href="index.html#setup">Démarrage rapide</a><a href="guides.html" aria-current="true">Guides</a><a href="index.html#videos">Vidéos</a><a class="mail" href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Nous écrire</a></nav><a class="btn small give" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg>Faire un don</a><a class="ico" href="https://discord.gg/nSp5QFH2dX" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><details class="lang"><summary aria-label="Langue : français"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M2.4 10h15.200M10 2.400c5 4.600 5 10.600 0 15.200c-5-4.600-5-10.600 0-15.200"/></svg>FR</summary><div><a href="../troubleshooting.html" lang="en" hreflang="en">English</a><a href="troubleshooting.html" lang="fr" aria-current="true">Français</a></div></details><button class="ico theme" type="button" aria-label="Thème sombre"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 2.4a7.6 7.6 0 0 1 0 15.2z" fill="currentColor" stroke="none"/></svg></button></header>
+</div></div>
+<main><div class="guides read">
+<p class="up"><a href="guides.html">Guides</a></p>
+<h1>Dépannage de FFB-HUB : questions et réponses</h1>
+<div class="find"><label for="find">Trouvez votre problème</label><input id="find" type="search" autocomplete="off" placeholder="Par exemple : trop lourd"><p class="none" role="status"></p></div>
+<div class="intro"><blockquote>
+<p>Mise à jour : décembre 2026 (FFB-HUB 0.8.401). Ce guide concerne surtout Le Mans Ultimate (LMU) ; les réponses pour RaceRoom sont signalées, et la partie <a href="#raceroom">RaceRoom</a> rassemble les différences. Les profils intégrés de RaceRoom sont encore en cours d’amélioration.</p>
+</blockquote>
+<blockquote>
+<p><strong>Votre sécurité :</strong> un volant à retour de force peut bouger brusquement et vous blesser. Lisez d’abord <a href="setup.html#your-safety">Votre sécurité</a>. Ce guide décrit des options et leurs inconvénients ; ce que vous essayez relève de votre décision.</p>
+</blockquote>
+<p>Trouvez votre question ci-dessous et essayez la réponse. Chaque réponse indique ce qu’il faut changer en premier, puis ce qu’il faut essayer ensuite. Pour savoir en détail ce que fait un réglage, cherchez-le dans le <a href="effects.html">guide de tous les effets</a>. Pour l’ordre des réglages, voir le <a href="tuning.html">guide de réglage</a>.</p>
+<p><strong>Astuce :</strong> vous pouvez donner à un chatbot le lien de cette page et celui du <a href="effects.html">guide de tous les effets</a>. Décrivez ensuite ce que vous ressentez, votre volant, la voiture et votre profil, et demandez-lui ce qu’il faut changer. Demandez-lui de répondre uniquement d’après ces deux pages.</p>
+<p><strong>Un réglage ou un onglet n’est pas là ?</strong> Cliquez sur <strong>Advanced</strong> en haut à gauche de l’application (<a href="#i-cannot-find-a-setting-or-a-tab">en savoir plus</a>).</p></div>
+<details class="toc small"><summary>Sur cette page</summary><ul><li><a href="#before-you-change-anything">Avant de changer quoi que ce soit</a></li><li><a href="#setting-up">Installation</a></li><li><a href="#strength">Force</a></li><li><a href="#kerbs-road-and-grain">Vibreurs, route et grain</a></li><li><a href="#oscillation-and-shaking">Oscillations et tremblements</a></li><li><a href="#braking">Freinage</a></li><li><a href="#grip-and-slides">Adhérence et glisses</a></li><li><a href="#vibrations-and-immersion">Vibrations et immersion</a></li><li><a href="#messages-from-the-app">Messages de l’application</a></li><li><a href="#the-app-window">La fenêtre de l’application</a></li><li><a href="#profiles-updates-and-logs">Profils, mises à jour et logs</a></li><li><a href="#raceroom">RaceRoom</a></li><li><a href="#if-nothing-here-helps">Si rien ici ne vous aide</a></li></ul></details>
+<div class="cols"><nav class="toc" aria-label="Sur cette page"><ul><li><a href="#before-you-change-anything">Avant de changer quoi que ce soit</a></li><li><a href="#setting-up">Installation</a></li><li><a href="#strength">Force</a></li><li><a href="#kerbs-road-and-grain">Vibreurs, route et grain</a></li><li><a href="#oscillation-and-shaking">Oscillations et tremblements</a></li><li><a href="#braking">Freinage</a></li><li><a href="#grip-and-slides">Adhérence et glisses</a></li><li><a href="#vibrations-and-immersion">Vibrations et immersion</a></li><li><a href="#messages-from-the-app">Messages de l’application</a></li><li><a href="#the-app-window">La fenêtre de l’application</a></li><li><a href="#profiles-updates-and-logs">Profils, mises à jour et logs</a></li><li><a href="#raceroom">RaceRoom</a></li><li><a href="#if-nothing-here-helps">Si rien ici ne vous aide</a></li></ul></nav>
+<div class="doc">
+<section>
+<h2 id="before-you-change-anything">Avant de changer quoi que ce soit</h2>
+<ol>
+<li><strong>Gardez une copie de votre profil</strong> (Duplicate), pour pouvoir toujours revenir en arrière.</li>
+<li><strong>Changez un seul réglage à la fois</strong>, testez avec la même voiture, le même circuit et le même virage, et remettez l’ancienne valeur si cela n’aide pas.</li>
+<li><strong>Partez d’un profil intégré.</strong> La plupart des problèmes sont plus faciles à résoudre à partir d’un profil intégré que d’un profil très modifié. <strong>e-Sports (smooth)</strong> est le profil par défaut.</li>
+<li><strong>Baissez la force de votre volant</strong> avant d’essayer tout ce qui pourrait rendre les forces plus fortes ou laisser le volant bouger plus librement, surtout avec un volant direct drive.</li>
+</ol>
+</section>
+<section>
+<h2 id="setting-up">Installation</h2>
+
+<details class="qa"><summary><h3 id="does-ffb-hub-work-with-my-wheel-and-my-game">FFB-HUB fonctionne-t-il avec mon volant et mon jeu ?</h3></summary>
+<div><ul>
+<li><strong>Volants :</strong> FFB-HUB fonctionne avec les volants à retour de force reconnus par Windows, du Logitech G29, G920 ou G923 aux bases direct drive puissantes. Il ne fonctionne pas avec les manettes, comme celle de la Xbox. Pour un volant moins puissant, commencez par <a href="#i-have-a-weak-wheel-about-5-nm-or-a-belt-or-gear-wheel-and-the-built-ins-feel-light">ces réglages</a>.</li>
+<li><strong>Logiciel du volant</strong> (Pit House, SimPro Manager, Fanatec et autres) : FFB-HUB n’a pas besoin qu’il soit ouvert. Votre volant peut en avoir besoin pour charger ses propres réglages. Voir <a href="#should-i-turn-off-my-wheelbase-softwares-effects">quels effets du volant désactiver</a>.</li>
+<li><strong>Jeux :</strong> Le Mans Ultimate et RaceRoom, sous Windows. Les autres jeux ne sont pas encore pris en charge ; d’autres sont prévus. Linux n’est pas pris en charge.</li>
+<li><strong>VR :</strong> elle fonctionne. Les messages de FFB-HUB ne s’affichent pas dans le casque : attribuez donc <strong>Master Gain</strong> à des boutons du volant pour changer la force en roulant.</li>
+</ul>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#does-ffb-hub-work-with-my-wheel-and-my-game"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="my-wheel-disconnects-while-driving">Mon volant se déconnecte en roulant</h3></summary>
+<div><p>Vérifiez d’abord si c’est le volant lui-même qui se déconnecte (Windows émet le son de déconnexion, ou le logiciel du volant le perd aussi) ou si c’est seulement la force qui s’arrête.</p>
+<p>Si le volant lui-même se déconnecte :</p>
+<ol>
+<li>Branchez-le directement sur le PC, sans hub USB, et essayez un autre port et un autre câble.</li>
+<li>Mettez à jour le firmware et le logiciel du volant.</li>
+<li>Si cela a commencé quand vous avez réglé LMU sur 400 Hz, fermez LMU et mettez <strong>Plugin Mask</strong> sur <strong>2</strong> (200 Hz), ou remettez-le sur <strong>4</strong> (100 Hz). N’utilisez que 1, 2 ou 4.</li>
+<li><strong>Si votre volant a des LED ou un écran :</strong> désactivez les options de LMU qui les concernent (<strong>Use LED</strong> et <strong>Use Hardware Display</strong> ; les noms peuvent varier selon les versions). Cela a résolu le problème d’un Thrustmaster T598 qui se déconnectait dans LMU.</li>
+<li>Dans LMU, mettez <strong>Force Response</strong> (onglet Advanced) sur <strong>Direct</strong>, s’il est sur autre chose, et essayez à nouveau. Nous ne savons pas encore si cela aide contre les déconnexions.</li>
+<li>Faites une session sans FFB-HUB. Si le volant se déconnecte encore, l’application n’est pas en cause.</li>
+</ol>
+<p>Si cela n’arrive qu’avec FFB-HUB, indiquez-nous votre volant, son firmware et votre version de FFB-HUB, et <a href="#how-do-i-record-a-log-to-report-a-problem">envoyez un log</a> d’une session où cela s’est produit.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#my-wheel-disconnects-while-driving"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="my-pedals-stick-or-lag-while-ffb-hub-runs">Mes pédales se bloquent ou réagissent en retard quand FFB-HUB est ouvert</h3></summary>
+<div><p>Quelques pilotes l’ont signalé avec d’anciennes versions, et nous n’en connaissons pas encore la cause. Essayez dans cet ordre :</p>
+<ol>
+<li>Mettez FFB-HUB à jour.</li>
+<li>Mettez <strong>Force Response</strong> (onglet Advanced) sur <strong>Direct</strong>, s’il est sur autre chose.</li>
+<li>Branchez les pédales sur leur propre port USB du PC, pas sur un hub partagé avec le volant.</li>
+</ol>
+<p>Si cela continue, indiquez-nous votre volant, vos pédales et la façon dont elles sont branchées, et <a href="#how-do-i-record-a-log-to-report-a-problem">envoyez un log</a> d’une session où cela s’est produit.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#my-pedals-stick-or-lag-while-ffb-hub-runs"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="which-in-game-ffb-settings-should-i-use-in-lmu">Quels réglages FFB utiliser dans LMU ?</h3></summary>
+<div><p><strong>Réponse courte : ceux que vous voulez.</strong> Avec la source par défaut <strong>Shaft Torque</strong> (onglet Front Axle, Steer Torque Source), les réglages FFB de LMU ne changent pas ce que vous ressentez avec FFB-HUB : vous pouvez garder ceux que vous utilisez sans l’application. Inutile de les modifier chaque fois que vous passez de FFB-HUB au retour de force de LMU, ou l’inverse. Inutile aussi de désactiver le retour de force de LMU ou de mettre son Strength à 0 % ; d’anciens guides et vidéos le disaient, mais ce conseil n’est plus valable.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Réglage de LMU</th>
+<th>Faut-il le changer ?</th>
+<th>Ce qu’il change avec FFB-HUB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strength, Steering Torque Sensitivity, Minimum Steering Torque, Smoothing</strong></td>
+<td data-col="Faut-il le changer ?"><strong>Non</strong>, avec Shaft Torque</td>
+<td data-col="Ce qu’il change avec FFB-HUB">Rien que vous puissiez sentir. Un détail : quand vous conduisez une voiture que FFB-HUB ne connaît pas encore, il apprend la force de cette voiture tant que Sensitivity est à 100 % et Minimum Steering Torque à 0 % dans LMU (Strength peut avoir n’importe quelle valeur au-dessus de 0 %). Avec d’autres valeurs, il utilise une force typique de la catégorie de la voiture, et vous pouvez régler vous-même <strong>Car Steering Strength</strong> si cette voiture est trop lourde ou trop légère. La nouvelle force s’applique une fois la voiture à l’arrêt, jamais en roulant, et une note dans l’application vous en informe.</td>
+</tr>
+<tr>
+<td>Les mêmes réglages, avec la source <strong>In-Game FFB</strong></td>
+<td data-col="Faut-il le changer ?"><strong>Comme vous voulez</strong></td>
+<td data-col="Ce qu’il change avec FFB-HUB">Avec In-Game FFB, les réglages de LMU modifient la force que vous ressentez, comme sans l’application. Pour la force brute de LMU, utilisez Strength 100 %, Sensitivity 100 %, Minimum Steering Torque 0 % et Smoothing 0, et réglez la force dans FFB-HUB.</td>
+</tr>
+<tr>
+<td><strong>Use Constant Steering Force Effect</strong> (absent de certaines versions de LMU ; les utilisateurs de LMU 1.5 ne le trouvent plus)</td>
+<td data-col="Faut-il le changer ?"><strong>Non.</strong> Le désactiver est facultatif</td>
+<td data-col="Ce qu’il change avec FFB-HUB">Pendant que vous roulez, c’est FFB-HUB qui commande le volant. LMU peut le reprendre un instant quand vous quittez la voiture ou y montez, ou quand un menu prend la main, et FFB-HUB le récupère en quelques millièmes de seconde. Désactiver cette option peut éviter un petit à-coup à ces moments-là ; nous n’avons pas constaté de différence perceptible.</td>
+</tr>
+<tr>
+<td><strong>Use vendor specific Force Feedback</strong> et <strong>TRUEFORCE</strong> (volants Logitech)</td>
+<td data-col="Faut-il le changer ?"><strong>Oui, si</strong> vous ne sentez aucune force de FFB-HUB, ou une deuxième force. Sinon, non</td>
+<td data-col="Ce qu’il change avec FFB-HUB">Quand ces options sont activées, LMU peut garder le contrôle d’un volant Logitech : la force de FFB-HUB n’arrive alors pas, ou LMU ajoute ses propres vibrations. <strong>Redémarrez LMU après les avoir changées.</strong> Vous pouvez les réactiver quand vous roulez sans FFB-HUB.</td>
+</tr>
+<tr>
+<td><strong>Télémétrie 400 Hz</strong> (Plugin Mask = 1 dans le fichier Settings.JSON de LMU)</td>
+<td data-col="Faut-il le changer ?"><strong>Facultatif, recommandé</strong></td>
+<td data-col="Ce qu’il change avec FFB-HUB">Une force plus nette et plus vive. Le <a href="setup.html#installation--configuration">guide d’installation</a> donne les étapes, et l’application affiche un message tant que LMU tourne à 100 Hz. 100 Hz convient aussi.</td>
+</tr>
+<tr>
+<td><strong>Invert Force Feedback</strong></td>
+<td data-col="Faut-il le changer ?"><strong>Non</strong></td>
+<td data-col="Ce qu’il change avec FFB-HUB">Rien que vous puissiez sentir avec FFB-HUB. Laissez-le comme il doit être quand vous roulez sans l’application, et utilisez <strong>Invert FFB Signal</strong> dans FFB-HUB.</td>
+</tr>
+<tr>
+<td><strong>Affichage sans bordures (Borderless)</strong> (ou VR)</td>
+<td data-col="Faut-il le changer ?"><strong>Recommandé</strong></td>
+<td data-col="Ce qu’il change avec FFB-HUB">Il évite que le jeu se réduise et permet aux messages de FFB-HUB de s’afficher par-dessus le jeu. Il ne change pas la force.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si vous sentez deux forces qui se combattent, ou si le volant se comporte bizarrement après un passage aux stands, voir <a href="#the-wheel-feels-like-two-forces-are-fighting">on dirait que deux forces se combattent</a>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#which-in-game-ffb-settings-should-i-use-in-lmu"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-wheels-rotation-does-not-change-with-the-car">La rotation du volant ne change pas avec la voiture</h3></summary>
+<div><p>FFB-HUB ne change pas l’angle de rotation de votre volant. <strong>Steering lock from the game</strong> lit seulement l’angle de braquage de la voiture. Réglez la rotation dans le logiciel de votre volant.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-wheels-rotation-does-not-change-with-the-car"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="which-wheel-rotation-should-i-use-540-800-900">Quelle rotation du volant utiliser (540, 800, 900) ?</h3></summary>
+<div><p><strong>Elles conviennent toutes à FFB-HUB.</strong> L’application ne change pas la rotation, et la rotation ne change pas la force de direction que donne l’application.</p>
+<ul>
+<li><strong>Pour commencer :</strong> mettez la même valeur dans LMU et dans le logiciel de votre volant, par exemple 900 dans les deux.</li>
+<li><strong>Direction plus vive ou plus calme :</strong> s’il faut moins tourner votre volant pour braquer complètement la voiture, elle réagit davantage au même mouvement. Cela peut sembler plus direct, ou nerveux. Plus de rotation donne plus de calme.</li>
+<li><strong>Essayez un changement à la fois,</strong> avec la même voiture et dans les mêmes virages, car cela modifie davantage le comportement de la voiture que la sensation de la force.</li>
+</ul>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#which-wheel-rotation-should-i-use-540-800-900"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-wheel-has-no-force-at-all">Le volant n’a aucune force</h3></summary>
+<div><p><strong>Un volant Logitech dans LMU ?</strong> Essayez d’abord ceci : désactivez <strong>Use vendor specific Force Feedback</strong> et <strong>TRUEFORCE</strong> dans les réglages de retour de force de LMU, puis fermez et relancez LMU. Remettez <strong>Master Gain</strong> à sa valeur habituelle avant de tester, car la force peut revenir d’un coup.</p>
+<ol>
+<li>Vérifiez que <strong>FFB Device</strong> (onglet General, Game and Wheel) est bien votre vrai volant, pas un pédalier, un boîtier de boutons ou un périphérique virtuel comme <strong>vJoy</strong>.</li>
+<li>Vérifiez que la ligne d’état indique <strong>Connected to LMU</strong> (ou RaceRoom), et que vous êtes en piste dans le jeu, pas dans un menu.</li>
+<li>Vérifiez <strong>Master Gain</strong> et la force réglée dans le logiciel de votre volant : aucun des deux ne doit être très bas.</li>
+<li>Si l’application affiche <strong>« Windows offers no force feedback for this wheel »</strong>, voir <a href="#windows-offers-no-force-feedback-for-this-wheel">cette question</a>.</li>
+<li>Fermez les autres programmes qui pourraient prendre le contrôle du volant.</li>
+<li>Si cela fonctionne avec une jante mais pas avec une autre, voir <a href="#no-force-with-another-brands-rim-or-an-adapter">la question suivante</a>.</li>
+</ol>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-wheel-has-no-force-at-all"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="no-force-with-another-brands-rim-or-an-adapter">Aucune force avec une jante d’une autre marque ou un adaptateur</h3></summary>
+<div><p>Un utilisateur d’un Logitech G Pro avait une force normale avec la jante Logitech, mais aucune force de FFB-HUB avec la jante d’une autre marque montée sur un adaptateur, alors que l’application indiquait que le volant était connecté. L’étape 2 a résolu son problème. Le redémarrage est important : sans lui, le changement peut rester sans effet. Si l’étape 2 n’aide pas, les autres étapes montrent où la force s’arrête :</p>
+<ol>
+<li><strong>Remettez Master Gain et Invert FFB Signal à vos valeurs habituelles</strong> avant de tester. Si vous aviez augmenté Master Gain parce que vous ne sentiez rien, le volant peut être très fort quand la force revient.</li>
+<li><strong>Dans les réglages de retour de force de LMU,</strong> désactivez <strong>Use vendor specific Force Feedback</strong> et <strong>TRUEFORCE</strong>, si votre version de LMU les propose. Fermez ensuite LMU et relancez-le.</li>
+<li><strong>Débranchez le câble USB de la jante,</strong> si elle en a un, et redémarrez la base, le jeu et l’application. Les boutons de la jante ne fonctionneront pas pendant ce test.</li>
+<li><strong>Testez sans l’application ni le jeu :</strong> fermez les deux, tapez <code>joy.cpl</code> dans le menu Démarrer, sélectionnez votre volant, cliquez sur <strong>Propriétés</strong> et essayez les effets de test dans l’onglet <strong>Retour de force</strong> (« Force Feedback »). Tenez le volant.</li>
+<li><strong>Si le test ne donne rien non plus,</strong> aucune application ne peut atteindre le volant avec cette jante. Mettez à jour la base et l’adaptateur dans le logiciel du volant, et posez la question au fabricant.</li>
+<li><strong>Dites-nous quelle étape a aidé,</strong> ou envoyez-nous un log court avec chaque jante.</li>
+</ol>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#no-force-with-another-brands-rim-or-an-adapter"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-app-says-it-cannot-set-up-or-save-its-settings-folder">L’application dit qu’elle ne peut pas créer ou enregistrer son dossier de réglages</h3></summary>
+<div><p>Le dossier de FFB-HUB se trouve à un endroit où Windows ne le laisse pas écrire, par exemple dans <code>C:\Program Files</code>, ou dans un dossier synchronisé par un service de cloud. <strong>Déplacez tout le dossier FFB-HUB vers un dossier normal</strong>, comme Documents ou Téléchargements, et relancez l’application.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-app-says-it-cannot-set-up-or-save-its-settings-folder"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-wheel-feels-like-two-forces-are-fighting">On dirait que deux forces se combattent dans le volant</h3></summary>
+<div><p>Un autre programme envoie probablement aussi des forces au volant. Une force qui disparaît toutes les quelques secondes peut avoir la même cause. Essayez dans cet ordre :</p>
+<ol>
+<li>Dans LMU, désactivez <strong>Use Constant Steering Force Effect</strong> (si votre version de LMU le propose) et, avec un volant Logitech, <strong>TRUEFORCE</strong> et <strong>Use vendor specific Force Feedback</strong>. Redémarrez ensuite LMU.</li>
+<li>Dans RaceRoom, désactivez le retour de force de RaceRoom, ou mettez son FFB Strength à 0 %.</li>
+<li>Fermez tout autre programme qui envoie des forces au volant.</li>
+<li>Si cela a commencé après un passage aux stands, allez au menu puis revenez en piste.</li>
+<li>Si cela continue, mettez pour un test le FFB Strength de LMU à 0 %, avec la source Shaft Torque. Si cela règle le problème, dites-le-nous avec un log : cela nous aide à trouver la cause.</li>
+</ol>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-wheel-feels-like-two-forces-are-fighting"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-force-goes-the-wrong-way-the-wheel-pushes-away-from-centre">La force va dans le mauvais sens (le volant s’éloigne du centre)</h3></summary>
+<div><p>Changez <strong>Invert FFB Signal</strong> dans FFB-HUB (onglet General, ou panneau <strong>Strength</strong> de la vue Easy ; cliquez sur le nom du panneau s’il est replié) à l’arrêt, avec une force faible et les mains à l’écart du volant, puis vérifiez à basse vitesse avant de rouler normalement. Il est activé par défaut, et la plupart des volants en ont besoin : essayez donc d’abord le volant tel quel.</p>
+<p><strong>Dans LMU, vous n’avez rien à changer :</strong> son réglage <strong>Invert Force Feedback</strong> ne compte que quand vous roulez sans FFB-HUB. Il ne change pas la force que donne l’application, laissez-le donc tel quel.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-force-goes-the-wrong-way-the-wheel-pushes-away-from-centre"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="does-ffb-hub-change-my-wheel-or-lmu-for-good-how-do-i-go-back">FFB-HUB modifie-t-il mon volant ou LMU de façon définitive ? Comment revenir en arrière ?</h3></summary>
+<div><p><strong>Non. Vous pouvez revenir en arrière à tout moment.</strong></p>
+<ul>
+<li><strong>Votre volant :</strong> FFB-HUB n’enregistre rien dans la base ni dans son logiciel (par exemple Pit House). Vos réglages y restent tels que vous les avez faits. Si vous voulez y essayer d’autres valeurs pour FFB-HUB, enregistrez d’abord les valeurs actuelles comme préréglage.</li>
+<li><strong>Les réglages de retour de force de LMU :</strong> FFB-HUB ne les modifie pas, et vous n’avez pas besoin de les modifier non plus.</li>
+<li><strong>Le réglage 400 Hz de LMU</strong> est la seule chose qui reste quand FFB-HUB est fermé, et seulement si vous l’avez activé. Voir <a href="#how-do-i-go-back-from-400-hz-to-100-hz">comment revenir à 100 Hz</a>.</li>
+</ul>
+<p>Pour rouler à nouveau avec le retour de force de LMU, fermez FFB-HUB puis lancez LMU. Si vous avez désactivé des options Logitech dans LMU pour FFB-HUB, réactivez-les.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#does-ffb-hub-change-my-wheel-or-lmu-for-good-how-do-i-go-back"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="should-i-turn-off-my-wheelbase-softwares-effects">Faut-il désactiver les effets du logiciel de ma base ?</h3></summary>
+<div><p><strong>Pour avoir le plus de détails, essayez-les à 0 ou très bas, puis rajoutez ce qui vous plaît.</strong> Cela concerne l’amplification des détails ou de la texture, l’amortissement (damper), la friction, l’inertie et le lissage. FFB-HUB met déjà la force en forme, et le volant est plus net quand la base n’ajoute rien. Il peut aussi devenir moins granuleux : un utilisateur de MOZA R5 a obtenu nettement plus de détails et n’a plus senti de grain en mettant à 0 tous les effets de Pit House.</p>
+<p><strong>Damper, friction et inertie sont un compromis, et une affaire de goût.</strong> À 0, ou très bas, vous pouvez sentir plus de détails. Certains pilotes préfèrent le volant plus calme et plus lourd qu’on obtient en en gardant un peu.</p>
+<p><strong>Ils calment aussi le volant : les baisser touche donc à la sécurité.</strong> Avec moins de damper et de friction, le volant peut bouger plus vite et osciller plus facilement, par exemple quand vous le lâchez, dans un tête-à-queue ou dans un accident. Ils ne limitent pas la force la plus élevée : c’est le rôle de la force ou de la limite de couple dans le logiciel de votre volant. Si le fabricant de votre volant recommande un minimum, gardez-le. Si vous voulez essayer des valeurs plus basses :</p>
+<ol>
+<li><strong>Baissez d’abord la force,</strong> et changez un réglage à la fois, par petites étapes.</li>
+<li>Roulez lentement, puis à vitesse normale. Si le volant oscille tout seul ou devient plus difficile à contrôler, revenez à vos anciennes valeurs.</li>
+<li>Remontez ensuite la force étape par étape.</li>
+</ol>
+<p>Pour décider ce que vous gardez :</p>
+<ol>
+<li>Prenez les mêmes virages avec les valeurs basses, puis avec vos valeurs habituelles.</li>
+<li>Soyez attentif aux petites choses : la texture de la route, le tout début d’une glisse, la vibration près de la limite de freinage. Sont-elles plus faibles avec vos valeurs ?</li>
+<li>Gardez ce que vous préférez : les détails ou le toucher. Des valeurs très basses peuvent ne faire aucune différence perceptible, car vos mains stabilisent déjà le volant.</li>
+</ol>
+<p>Si un problème apparaît quand tout est désactivé, réglez-le d’abord dans FFB-HUB, car ses réglages conservent plus de détails :</p>
+<ul>
+<li><strong>Route granuleuse :</strong> voir <a href="#the-road-feels-grainy-especially-with-lmu-at-400-hz">la route est granuleuse</a>.</li>
+<li><strong>Le volant oscille tout seul :</strong> essayez <strong>Shake Guard</strong> (onglet General). S’il oscille encore, ajoutez un peu de damper dans le logiciel du volant.</li>
+</ul>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#should-i-turn-off-my-wheelbase-softwares-effects"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+</section>
+<section>
+<h2 id="strength">Force</h2>
+
+<details class="qa"><summary><h3 id="everything-is-too-heavy-or-too-light">Tout est trop lourd, ou trop léger</h3></summary>
+<div><p>Utilisez <strong>Master Gain</strong>. Il agit sur tout à la fois : la direction, les informations ajoutées et les vibrations. Gardez <strong>Wheelbase Max Torque</strong> au maximum que votre volant donne vraiment ; ne l’utilisez pas pour régler la force. La plus grande partie de la force n’en dépend pas, mais l’amortissement, si.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#everything-is-too-heavy-or-too-light"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-steering-is-far-too-heavy-right-after-i-installed-the-app">La direction est beaucoup trop lourde juste après l’installation</h3></summary>
+<div><p>Dans les versions 0.8.40 à 0.8.302, une nouvelle installation pouvait démarrer avec beaucoup trop de force dans Le Mans Ultimate. Moins votre volant est puissant, plus l’effet était marqué. Les versions plus récentes démarrent correctement, mais elles ne changent pas les réglages que vous avez déjà. Pour corriger cela :</p>
+<ol>
+<li>Tenez fermement le volant, ou baissez sa force dans son propre logiciel, jusqu’à ce que ce soit corrigé.</li>
+<li>Vérifiez que <strong>Wheelbase Max Torque</strong> (onglet General) correspond à votre volant.</li>
+<li>Si vous avez changé d’autres réglages, notez-les.</li>
+<li>Avec LMU sélectionné dans l’application, choisissez à nouveau votre profil LMU intégré dans la liste, par exemple <strong>e-Sports (smooth)</strong>. S’il est déjà sélectionné, choisissez-en d’abord un autre, puis le vôtre. Cela remet la bonne force pour votre volant.</li>
+<li>Réglez la force qui vous convient avec <strong>Master Gain</strong>.</li>
+</ol>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-steering-is-far-too-heavy-right-after-i-installed-the-app"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="should-i-use-master-gain-or-steering-scale-to-set-the-strength">Faut-il régler la force avec Master Gain ou Steering Scale ?</h3></summary>
+<div><p>Utilisez <strong>Master Gain</strong> pour la force générale. Il rend tout plus fort ou plus faible en même temps : le profil garde donc son caractère. <strong>Steering Scale</strong> (onglet General) change ensemble la direction, les informations sur les mouvements de la voiture (Cornering Feel, l’arrière et la rotation) et les vibrations du profil, mais pas l’amortissement ; laissez-le à la valeur du profil, sauf si vous voulez changer cet équilibre. Pour une direction plus légère avec les mêmes informations et vibrations, baissez <strong>Steering Shaft Gain</strong> : cela aide aussi si les petits détails deviennent trop faibles avec un Master Gain bas. Gardez <strong>Wheelbase Max Torque</strong> à la vraie valeur de votre volant.</p>
+<p>La valeur en Nm sous Steering Scale (Effective scale) est une référence, pas la force que vous sentez : Master Gain et Strength Margin la réduisent, et les effets ajoutés viennent en plus. Le <strong>Force Meter</strong> (onglet General) montre quelle part de la force de votre volant est utilisée et combien de fois elle atteint la limite. Voir le <a href="https://github.com/coasting-nc/LMUFFB/blob/main/docs/user_guides/FFB_Strength_UI_Guide.md">guide des réglages de force</a>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#should-i-use-master-gain-or-steering-scale-to-set-the-strength"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="i-have-a-strong-wheel-about-2025-nm-and-the-built-ins-feel-heavy">J’ai un volant puissant (environ 20–25 Nm) et les profils intégrés sont lourds</h3></summary>
+<div><p>Baissez <strong>Master Gain</strong> d’environ 30 % : de 40 % à environ 28 % dans e-Sports (smooth), Clear Cues All-Round, e-Sports et Immersive ; de 44 % à environ 31 % dans Balanced Feel et Pure Cornering. Les pilotes qui ont un volant puissant se sont arrêtés à environ 5 Nm quand la direction est la plus lourde. Gardez Wheelbase Max Torque à sa vraie valeur.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#i-have-a-strong-wheel-about-2025-nm-and-the-built-ins-feel-heavy"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="i-have-a-weak-wheel-about-5-nm-or-a-belt-or-gear-wheel-and-the-built-ins-feel-light">J’ai un volant peu puissant (environ 5 Nm, ou à courroie ou à engrenages) et les profils intégrés sont légers</h3></summary>
+<div><p>Augmentez <strong>Master Gain</strong> par petites étapes, jusqu’à environ 80–100 %. Des valeurs plus hautes donnent plus de poids dans les virages normaux, mais la force plafonne alors à la limite du volant dans les virages les plus exigeants. Si les vibrations de la route, du blocage des roues ou d’autres vibrations sont trop faibles, augmentez <strong>Minimum Vibration Strength</strong> (onglet General, Wheelbase Configuration ; LMU uniquement). Dans RaceRoom, augmentez plutôt la vibration qui vous manque, par exemple <strong>Road Details</strong> ou <strong>Slide Rumble</strong>. Avec un Thrustmaster T300 ou un volant semblable à courroie ou à engrenages (par exemple Logitech G29, G920 ou G923), essayez aussi le profil <strong>T300 Default</strong> ; avec un volant direct drive peu puissant, gardez les autres profils intégrés.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#i-have-a-weak-wheel-about-5-nm-or-a-belt-or-gear-wheel-and-the-built-ins-feel-light"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="one-car-feels-heavier-or-lighter-than-the-others">Une voiture est plus lourde ou plus légère que les autres</h3></summary>
+<div><p><strong>Dans RaceRoom,</strong> changez <strong>Car Steering Strength</strong> pour cette voiture (onglet Front Axle ou vue Easy, aussi en roulant, ou avec un bouton du volant). Chaque voiture part à 100 %, la force que RaceRoom lui donne, et une valeur plus haute rend la direction plus lourde. Seule la direction change ; les effets Kick, les glisses et les vibrations gardent leur force. L’application retient la valeur pour cette voiture sur votre ordinateur, avec tous les profils. Si <strong>toutes</strong> les voitures sont trop lourdes ou trop légères, utilisez plutôt <strong>Master Gain</strong>.</p>
+<p><strong>Dans LMU,</strong> chaque voiture part automatiquement d’une force comparable. Si une voiture reste différente, changez <strong>Car Steering Strength</strong> pour cette voiture (onglet Front Axle ou vue Easy, aussi en roulant, ou avec un bouton du volant). 100 % correspond à la force automatique, et une valeur plus haute rend la direction plus lourde. (Dans les versions antérieures à ce changement, le curseur fonctionnait dans l’autre sens ; vos voitures gardent la force que vous leur aviez donnée.) L’application retient la valeur pour cette voiture sur votre ordinateur, avec tous les profils. Si <strong>toutes</strong> les voitures sont trop lourdes ou trop légères, utilisez plutôt <strong>Master Gain</strong>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#one-car-feels-heavier-or-lighter-than-the-others"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-wheel-pulls-to-the-centre-too-much-in-long-fast-corners">Le volant tire trop vers le centre dans les longs virages rapides</h3></summary>
+<div><p>Baissez d’abord <strong>Cornering Feel</strong>, par petites étapes (par exemple de 17 à 10 %) : avec e-Sports (smooth), c’est l’effet le plus fort dans ces virages. Si c’est encore trop, baissez <strong>SoP Self-Aligning Torque Strength</strong>, mais gardez-en un peu, car il vous renseigne aussi sur l’arrière. Si le volant est trop lourd dans tous les virages, baissez plutôt <strong>Master Gain</strong>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-wheel-pulls-to-the-centre-too-much-in-long-fast-corners"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="crashes-hit-the-wheel-too-hard">Les accidents frappent trop fort dans le volant</h3></summary>
+<div><p>Baissez la force maximale ou la limite de couple dans le logiciel de votre volant : elle agit sur toutes les forces, accidents compris. Baisser <strong>Master Gain</strong> adoucit aussi les accidents, en même temps que tout le reste. Aucun réglage ne rend un accident sans danger pour vos mains : quand il est inévitable, lâchez le volant et gardez les mains et les pouces à l’écart.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#crashes-hit-the-wheel-too-hard"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="details-disappear-in-fast-corners-the-wheel-hits-a-flat-wall">Les détails disparaissent dans les virages rapides ; le volant bute contre un « mur »</h3></summary>
+<div><p>La force atteint sa limite. Baissez un peu <strong>Master Gain</strong>, ou baissez l’effet ajouté le plus fort (souvent <strong>Cornering Feel</strong> ou <strong>Cornering Weight</strong>, ou <strong>Cornering Cues</strong> dans la vue Easy). Le <strong>Force Meter</strong> (onglet General ; View &gt; Force Meter le garde à l’écran) montre combien de fois la limite est atteinte.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#details-disappear-in-fast-corners-the-wheel-hits-a-flat-wall"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-steering-is-strong-but-the-added-effects-are-faint-or-the-other-way-round">La direction est forte mais les effets ajoutés sont faibles (ou l’inverse)</h3></summary>
+<div><p>Changez l’équilibre avec <strong>Steering Shaft Gain</strong> (ou <strong>In-Game FFB Gain</strong> avec la source In-Game FFB) : baissez-le pour avoir plus d’effets par rapport à la direction, augmentez-le pour avoir plus de direction. <strong>Game Force Only</strong> (Front Axle, ou vue Easy) permet de sentir la force du jeu seule, pour comparer.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-steering-is-strong-but-the-added-effects-are-faint-or-the-other-way-round"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-steering-got-weaker-after-a-visit-to-the-pits-or-after-the-race-finished">La direction est plus faible après un passage aux stands, ou après la fin de la course</h3></summary>
+<div><p>Quelques pilotes ont signalé une direction plus faible, ou absente, après un arrêt aux stands ou après la ligne d’arrivée. <strong>Commencez par mettre à jour :</strong> les versions jusqu’à la 0.7.945 pouvaient affaiblir la direction après la fin d’une course, et c’est corrigé. Si cela arrive encore, enregistrez un log (voir <a href="#how-do-i-record-a-log-to-report-a-problem">enregistrer un log</a>) et signalez-le. Retourner au menu puis en piste rétablit en général la force.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-steering-got-weaker-after-a-visit-to-the-pits-or-after-the-race-finished"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="i-lowered-the-strength-in-my-wheels-own-software-what-do-i-enter-as-wheelbase-max-torque">J’ai baissé la force dans le logiciel de mon volant. Que mettre dans Wheelbase Max Torque ?</h3></summary>
+<div><p>Ce que votre volant donne avec ce réglage : un volant de 25 Nm à 60 % donne 15 Nm. <strong>Tools &gt; Quick Setup: Your Wheel...</strong> demande les deux valeurs et fait le calcul. Refaites-le quand vous changez la force dans le logiciel du volant. Cela sert dans Le Mans Ultimate ; RaceRoom n’en a pas besoin.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#i-lowered-the-strength-in-my-wheels-own-software-what-do-i-enter-as-wheelbase-max-torque"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="i-set-wheelbase-max-torque-higher-to-get-more-headroom-and-the-effects-became-weak">J’ai augmenté Wheelbase Max Torque pour avoir plus de marge, et les effets sont devenus faibles</h3></summary>
+<div><p>Remettez <strong>Wheelbase Max Torque</strong> au maximum que votre volant donne vraiment. Une valeur bien supérieure rend l’amortissement beaucoup plus faible, et avec certains profils anciens ou partagés, la direction aussi. Pour avoir plus de marge, baissez plutôt <strong>Master Gain</strong> ou augmentez <strong>Strength Margin</strong>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#i-set-wheelbase-max-torque-higher-to-get-more-headroom-and-the-effects-became-weak"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+</section>
+<section>
+<h2 id="kerbs-road-and-grain">Vibreurs, route et grain</h2>
+
+<details class="qa"><summary><h3 id="kerbs-feel-too-harsh-sharp-jolts">Les vibreurs sont trop durs (chocs secs)</h3></summary>
+<div><ol>
+<li>Essayez <strong>Kerb Softening (Preview)</strong> (onglet Front Axle, sous Steering Smoothing). Il agit sur les vibreurs, les bas-côtés et l’herbe, et laisse la route telle qu’elle était. Il adoucit les chocs secs. Les secousses plus longues, quand vous roulez sur un vibreur, restent ; un <strong>Master Gain</strong> plus bas les réduit, en même temps que tout le reste. Commencez à 100 %.</li>
+<li>Avec LMU à 400 Hz, mettez <strong>Force Response</strong> (onglet Advanced) sur <strong>Direct</strong> s’il est sur <strong>Instant</strong>. Direct est comme dans les versions précédentes ; Instant laisse passer davantage de chocs courts et secs.</li>
+<li>Ou mettez <strong>Steering Force Response</strong> (Front Axle) sur <strong>Responsive</strong> au lieu de Direct : des vibreurs plus doux, presque sans délai.</li>
+<li>Pour les vibreurs les plus doux, choisissez <strong>Smooth</strong> : toute la force de direction arrive alors environ 5 ms plus tard avec LMU à 400 Hz (7,5 ms à 100 Hz). Le délai est affiché sous le réglage.</li>
+<li>Dans la vue Easy, déplacez <strong>Steering Smoothness</strong> vers la droite.</li>
+</ol>
+<p><strong>Kerb Calming</strong> calme seulement l’effet de contre-braquage de l’arrière sur les vibreurs ; il n’adoucit pas les chocs eux-mêmes. Certaines voitures, par exemple la BMW M4 et la Corvette LMGT3, ont dans LMU des chocs plus forts sur les vibreurs que d’autres GT3.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#kerbs-feel-too-harsh-sharp-jolts"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-road-feels-grainy-especially-with-lmu-at-400-hz">La route est granuleuse, surtout avec LMU à 400 Hz</h3></summary>
+<div><p>À 400 Hz, le jeu envoie des détails plus fins. Essayez dans cet ordre :</p>
+<ol>
+<li><strong>Steering Force Response</strong> et <strong>Force Response</strong> sur <strong>Responsive</strong> au lieu de Direct ou Instant.</li>
+<li><strong>Grain Smoothing (Preview)</strong> (Front Axle) : calme le grain fin sur une route normale et garde toute la force des vibreurs, de l’herbe et des graviers. Il ajoute un petit délai, affiché sous le curseur.</li>
+<li><strong>Steering Smoothness</strong> vers la droite dans la vue Easy.</li>
+</ol>
+<p>Revenir aux 100 Hz de LMU convient aussi ; le message sur les 400 Hz n’est qu’un conseil.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-road-feels-grainy-especially-with-lmu-at-400-hz"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-wheel-rattles-or-clicks-like-a-coin-in-a-washing-machine">Le volant cliquette, comme une pièce de monnaie dans un lave-linge</h3></summary>
+<div><p>Mettez <strong>Force Response</strong> (onglet Advanced) sur <strong>Responsive</strong>, ajoutez un peu de <strong>Kerb Softening (Preview)</strong> et de <strong>Grain Smoothing (Preview)</strong>. Un utilisateur d’AccuForce a dit que le bruit était alors « très, très faible ». Les profils intégrés n’ont pas ces réglages : ils utilisent tous <strong>Instant</strong> pour Force Response, et seul <strong>Latest Features (Preview)</strong> a Grain Smoothing activé. <strong>Responsive</strong> fait arriver toutes les forces environ 2,5 ms plus tard.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-wheel-rattles-or-clicks-like-a-coin-in-a-washing-machine"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="i-feel-a-rhythmic-pulsing-when-coasting-through-corners">Je sens une pulsation régulière en roue libre dans les virages</h3></summary>
+<div><p>Dans LMU, une pulsation qui suit la vitesse des roues avant vient de la force de direction de la voiture dans le jeu, pas d’un effet de FFB-HUB ; elle est là même avec <strong>Game Force Only</strong>. Si elle vous gêne, baissez les bandes autour de 25–30 Hz dans l’égaliseur du logiciel de votre base, s’il en a un. Les informations sur l’adhérence, le sous-virage et les glisses sont bien en dessous de ces bandes : vous n’en perdez aucune.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#i-feel-a-rhythmic-pulsing-when-coasting-through-corners"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="kerbs-feel-numb-or-the-wheel-feels-numb-over-bumps">Je ne sens pas les vibreurs, ou le volant est mou sur les bosses</h3></summary>
+<div><p><strong>Dans LMU, si tout le volant est devenu mou un instant sur un gros vibreur,</strong> utilisez une version postérieure à la 0.8.302 : la direction y reste présente sur le vibreur.</p>
+<p>Baissez <strong>Kerb Softening</strong> et <strong>Kerb Calming</strong> si vous les aviez augmentés, et mettez <strong>Steering Force Response</strong> sur <strong>Direct</strong> pour avoir le plus de détails. Avec certaines voitures, la force de LMU elle-même transmet peu les vibreurs ; <strong>Road Details</strong> (onglet Vibrations) y ajoute une texture de route et de vibreurs.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#kerbs-feel-numb-or-the-wheel-feels-numb-over-bumps"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+</section>
+<section>
+<h2 id="oscillation-and-shaking">Oscillations et tremblements</h2>
+
+<details class="qa"><summary><h3 id="the-wheel-shakes-by-itself-on-fast-straights-or-jerks-when-leaving-fast-corners">Le volant tremble tout seul dans les lignes droites rapides, ou donne des à-coups en sortie de virage rapide</h3></summary>
+<div><p>Ces étapes aident aussi quand le volant oscille en revenant au centre.</p>
+<ol>
+<li>Tenez le volant à haute vitesse : la plupart des volants oscillent quand on les lâche. S’il oscille si fort que vous ne pouvez plus le contrôler, lâchez-le, restez à distance et éteignez le volant.</li>
+<li>Baissez <strong>Rotation Kick</strong> (par exemple à 10–15 %) et <strong>SoP Self-Aligning Torque</strong>. Dans la vue Easy, baissez <strong>Rear Step-out Cue</strong> et <strong>Kick Strength</strong>.</li>
+<li>Baissez <strong>Cornering Feel</strong> s’il est élevé.</li>
+<li>Baissez <strong>Direction Change Weight</strong> si les premiers degrés de braquage sont eux aussi lourds.</li>
+<li>Essayez <strong>Shake Guard</strong> (onglet General) : il ne calme le volant que quand celui-ci se met à osciller tout seul.</li>
+</ol>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-wheel-shakes-by-itself-on-fast-straights-or-jerks-when-leaving-fast-corners"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="in-raceroom-the-wheel-sways-or-gets-pushed-at-bumps-on-straights">Dans RaceRoom, le volant se balance ou est poussé sur les bosses en ligne droite</h3></summary>
+<div><p>Les bosses pouvaient pousser lentement un volant puissant sur le côté, surtout avec un <strong>Road Gain</strong> élevé. Dans les versions postérieures à la 0.8.302, Road Details le fait moins, et les petits détails de la route ressortent un peu mieux.</p>
+<ol>
+<li>Mettez l’application à jour. Vous n’avez pas besoin de changer votre profil.</li>
+<li>Si le volant se balance encore, baissez <strong>Road Gain</strong> (onglet Vibrations) et voyez si cela s’améliore. Vous saurez ainsi si c’est la cause.</li>
+<li>Si rien ne change avec Road Details désactivé, essayez les étapes de la réponse précédente.</li>
+</ol>
+<p>S’il se balance encore après cela, envoyez-nous un log de quelques tours et indiquez votre volant et votre voiture.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#in-raceroom-the-wheel-sways-or-gets-pushed-at-bumps-on-straights"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-wheel-shakes-in-a-straight-line-at-very-high-speed-for-example-in-a-hypercar">Le volant tremble en ligne droite à très haute vitesse (par exemple en Hypercar)</h3></summary>
+<div><p>Augmentez <strong>Activation Threshold</strong> sous Rotation Kick (onglet Cornering and Rear Axle), ou baissez <strong>Rotation Kick</strong>. Avec un seuil de 0, l’effet réagit aux plus petits mouvements à haute vitesse.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-wheel-shakes-in-a-straight-line-at-very-high-speed-for-example-in-a-hypercar"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-wheel-pulses-or-twitches-in-one-slow-tight-corner">Le volant donne des pulsations ou des à-coups dans un virage lent et serré</h3></summary>
+<div><p>Par exemple dans la dernière chicane de Spa : quelques pulsations par seconde quand vous braquez beaucoup. Activez <strong>Game Force Only</strong> et reprenez le virage. Si les pulsations sont encore là, elles viennent de la voiture dans LMU, pas d’un effet de FFB-HUB. Dans les enregistrements de deux pilotes avec la McLaren LMGT3, elles étaient bien plus fortes dans les tours où l’entrée était la plus lente et le braquage le plus grand : essayez donc de freiner un peu plus tôt et de moins tourner le volant. Un <strong>Master Gain</strong> plus élevé ne les renforce qu’autant que tout le reste.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-wheel-pulses-or-twitches-in-one-slow-tight-corner"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-wheel-wobbles-on-banking-or-fast-corners-after-i-changed-the-braking-kick">Le volant oscille sur le banking ou dans les virages rapides depuis que j’ai changé le Braking Kick</h3></summary>
+<div><p>Remettez <strong>Braking Kick Threshold</strong> et <strong>Unload Sens.</strong> à 1.0, comme dans les profils intégrés. Un seuil bas avec un Unload Sens. élevé fait s’activer et se couper l’effet sans arrêt. Augmentez plutôt <strong>Braking Kick Gain</strong> en douceur.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-wheel-wobbles-on-banking-or-fast-corners-after-i-changed-the-braking-kick"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="violent-shaking-or-oscillation-in-general">Tremblements ou oscillations violents en général</h3></summary>
+<div><p><strong>Arrêtez-vous d’abord.</strong> Si vous ne pouvez plus contrôler le volant, lâchez-le, restez à distance et éteignez-le ou appuyez sur son arrêt d’urgence.</p>
+<p>Baissez ensuite nettement <strong>Master Gain</strong> et vérifiez que <strong>Wheelbase Max Torque</strong> correspond à votre volant. Si vous aviez baissé l’amortissement ou la friction dans le logiciel de votre volant, remettez-les. Baissez ensuite les effets Kick et <strong>SoP Self-Aligning Torque</strong>. Si cela arrive encore avec un profil intégré, enregistrez un log et signalez-le.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#violent-shaking-or-oscillation-in-general"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="my-cockpit-or-rig-shakes-or-buzzes">Mon cockpit ou mon châssis tremble ou bourdonne</h3></summary>
+<div><p>Chaque châssis a une fréquence à laquelle il bourdonne facilement : même de fines vibrations le font alors trembler. Vérifiez d’abord que toutes les vis sont bien serrées. Essayez ensuite un changement à la fois :</p>
+<ol>
+<li><strong>Si le logiciel de votre volant a un égaliseur</strong> (par exemple MOZA Pit House), baissez d’abord le curseur le plus haut en fréquence, puis le suivant, jusqu’à ce que les tremblements cessent. Laissez les curseurs les plus bas en fréquence : ils transmettent l’essentiel de la route et de la vibration de freinage. Tous les curseurs à 100 %, c’est un point de départ, pas une obligation.</li>
+<li><strong>Surtout sur les vibreurs :</strong> dans LMU, augmentez <strong>Kerb Softening (Preview)</strong> (onglet Front Axle). Si les vibreurs font encore bourdonner, essayez aussi un peu de <strong>Steering Smoothing</strong> (même onglet) : la direction réagit alors légèrement plus tard et perd un peu de détails de la route.</li>
+<li><strong>Aussi sur une route normale :</strong> dans LMU, augmentez <strong>Grain Smoothing (Preview)</strong> (onglet Front Axle). Il ajoute un petit délai, affiché sous le curseur.</li>
+<li><strong>Seulement quand une vibration de l’application est active :</strong> baissez celle-ci, par exemple <strong>Lockup Strength</strong> (onglet Braking) si cela tremble au freinage.</li>
+</ol>
+<p>Si c’est le volant lui-même qui oscille de gauche à droite, ces étapes n’aident pas : voir <a href="#the-wheel-shakes-by-itself-on-fast-straights-or-jerks-when-leaving-fast-corners">le volant tremble tout seul</a>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#my-cockpit-or-rig-shakes-or-buzzes"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-wheel-shakes-when-stopped-or-at-very-low-speed">Le volant tremble à l’arrêt ou à très basse vitesse</h3></summary>
+<div><p>Augmentez <strong>Stationary Damping</strong> (onglet General).</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-wheel-shakes-when-stopped-or-at-very-low-speed"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+</section>
+<section>
+<h2 id="braking">Freinage</h2>
+
+<details class="qa"><summary><h3 id="too-much-vibration-while-braking">Trop de vibrations au freinage</h3></summary>
+<div><ul>
+<li>Baissez <strong>Lockup Strength</strong> (onglet Braking, ou vue Easy), par exemple à 20 %. Sur <strong>Lock-up Slip</strong>, déplacez le repère de gauche vers la droite pour que la vibration commence plus tard, et le repère de droite vers la droite pour qu’elle atteigne sa pleine force plus tard.</li>
+<li><strong>Pas de vibration d’ABS sur une voiture ?</strong> <strong>ABS Pulse</strong> ne fonctionne que quand l’ABS de la voiture agit. Une voiture sans ABS, ou dont l’ABS est réglé sur 0, n’en donne aucune ; pour celles-ci, utilisez <strong>Lockup Vibration</strong>.</li>
+<li><strong>Un cliquetis quand l’ABS agit</strong> peut avoir deux origines. Baissez d’abord <strong>Pulse Gain</strong> à côté de <strong>ABS Pulse</strong> (onglet Braking), la vibration d’ABS de l’application, ou désactivez <strong>ABS Pulse</strong> (aussi dans la vue Easy). Si le cliquetis reste, il est dans la force de direction du jeu : déplacez <strong>Steering Smoothness</strong> vers la droite dans la vue Easy, ou augmentez <strong>Steering Smoothing</strong> (Front Axle) à environ 8 ms.</li>
+</ul>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#too-much-vibration-while-braking"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-steering-is-very-heavy-under-braking-and-at-turn-in">La direction est très lourde au freinage et à l’entrée en virage</h3></summary>
+<div><p>Baissez <strong>Brake Feel</strong>. Brake Feel et Cornering Feel s’additionnent quand vous relâchez le frein et commencez à braquer, surtout dans les virages lents : réglez-les donc ensemble, sur un virage entier. Si la direction devient aussi légère quand vous accélérez en sortie, cochez <strong>Do not lighten FFB under power</strong>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-steering-is-very-heavy-under-braking-and-at-turn-in"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="braking-feels-stronger-in-gt3-or-lmp2-cars-than-in-other-classes">Le freinage est plus lourd en GT3 ou en LMP2 que dans les autres catégories</h3></summary>
+<div><p>Cochez <strong>Even Brake Feel across car classes</strong> (onglet Braking). Les profils intégrés qui utilisent Brake Feel l’ont déjà.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#braking-feels-stronger-in-gt3-or-lmp2-cars-than-in-other-classes"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-wheel-goes-light-under-hard-braking-in-a-straight-line">Le volant devient léger lors d’un gros freinage en ligne droite</h3></summary>
+<div><p>Baissez <strong>Understeer Effect</strong>, et vérifiez si vous bloquez une roue avant (<strong>Front Wheel Lightening</strong>, dans l’onglet Braking, allège la direction quand les roues avant se bloquent).</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-wheel-goes-light-under-hard-braking-in-a-straight-line"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="brake-feel-smoothing-is-at-0-but-its-latency-shows-red">Brake Feel Smoothing est à 0, mais son délai s’affiche en rouge</h3></summary>
+<div><p>Vous avez la version 0.8.302 ou une version plus ancienne, où <strong>Weight Shift Smoothing</strong> (onglet Grip) retarde aussi Brake Feel et compte dans cette valeur. Mettez-le à 0 et le délai passe à 0. Dans les versions plus récentes, Brake Feel n’a que son propre curseur. La mise à jour conserve vos sensations : l’ancienne valeur apparaît donc dans <strong>Brake Feel Smoothing</strong> ; mettez-le à 0 pour sentir le freinage le plus tôt possible. Si <strong>Brake Feel</strong> lui-même est à 0 ou presque, vous ne remarquerez guère de différence.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#brake-feel-smoothing-is-at-0-but-its-latency-shows-red"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="i-keep-locking-the-wheels-under-braking">Je bloque sans arrêt les roues au freinage</h3></summary>
+<div><p>FFB-HUB ne peut pas changer vos freins ; il peut seulement vous aider à sentir le blocage plus tôt. Activez <strong>Lockup Vibration</strong>, ou essayez le profil <strong>Clean Steering + Lock-Up</strong>, et relâchez un peu la pédale quand la vibration commence. Si vous bloquez les roues quelle que soit la pression sur la pédale, vérifiez la calibration de la pédale et les réglages de frein de la voiture dans le jeu.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#i-keep-locking-the-wheels-under-braking"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+</section>
+<section>
+<h2 id="grip-and-slides">Adhérence et glisses</h2>
+
+<details class="qa"><summary><h3 id="i-get-no-warning-before-the-front-washes-out">Rien ne me prévient avant que le train avant décroche</h3></summary>
+<div><p>Augmentez un peu <strong>Understeer Effect</strong> (onglet Front Axle, ou vue Easy). La plupart des profils intégrés le laissent désactivé ou bas, car certains pilotes le ressentent comme un faux sous-virage. Si vous utilisez beaucoup de <strong>Cornering Feel</strong> ou de <strong>Cornering Weight</strong>, leur poids supplémentaire peut masquer en partie l’allègement de l’avant : augmentez Understeer Effect, ou baissez-les un peu. Si la direction s’allège trop tôt, baissez-le à nouveau, ou essayez <strong>Understeer Curve</strong> au-dessus de 1.0 pour qu’elle s’allège plus tard.</p>
+<p>Dans LMU, la direction s’allège déjà d’elle-même quand l’avant élargit, même avec Understeer Effect à 0. L’effet rend cela plus net et plus marqué. Si le volant vous semble vide une fois que l’avant glisse, baissez-le. Dans RaceRoom, la direction du jeu s’allège beaucoup moins : l’effet y change donc davantage les choses.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#i-get-no-warning-before-the-front-washes-out"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-steering-goes-light-when-there-is-no-understeer">La direction s’allège alors qu’il n’y a pas de sous-virage</h3></summary>
+<div><p>Baissez <strong>Understeer Effect</strong>, puis <strong>Brake Feel</strong> si cela arrive au freinage.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-steering-goes-light-when-there-is-no-understeer"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="i-feel-the-rear-slide-too-late-so-i-catch-it-late-or-overcorrect">Je sens l’arrière glisser trop tard : je le rattrape tard ou je corrige trop</h3></summary>
+<div><p>L’application ajoute des informations qui vous indiquent que l’arrière décroche, en plus de la force de direction du jeu. Partez de <strong>e-Sports (smooth)</strong>, qui prévient tôt pour l’arrière. Si vous préférez les sensations du jeu, chargez plutôt <strong>Clean Steering</strong> (surtout la force du jeu, avec des informations légères). Ensuite, dans la vue <strong>Easy</strong> :</p>
+<ol>
+<li>Augmentez <strong>Rear Step-out Cue</strong> : la force vers le contre-braquage quand l’arrière glisse. Elle vous indique dans quel sens corriger.</li>
+<li>Augmentez <strong>Kick Strength</strong> : la brève poussée quand la voiture commence à pivoter, le tout premier avertissement.</li>
+</ol>
+<p>Augmentez-les un peu à la fois, et baissez-les si le volant se met à trembler. Dans la vue Advanced, ce sont <strong>SoP Self-Aligning Torque</strong> et <strong>Rotation Kick</strong> (onglet Cornering and Rear Axle). Sur un volant peu puissant, réglez d’abord la force (voir <a href="#i-have-a-weak-wheel-about-5-nm-or-a-belt-or-gear-wheel-and-the-built-ins-feel-light">volant peu puissant</a>) : on passe facilement à côté d’informations trop faibles. Les deux questions suivantes concernent les glisses à l’accélération, et au lever de pied ou au freinage.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#i-feel-the-rear-slide-too-late-so-i-catch-it-late-or-overcorrect"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-rear-steps-out-under-power-before-i-feel-it">L’arrière décroche à l’accélération avant que je le sente</h3></summary>
+<div><p>Augmentez <strong>Power Kick Gain</strong> (onglet Power Oversteer), ou <strong>Kick Strength</strong> dans la vue Easy. <strong>SoP Self-Aligning Torque</strong> (ou <strong>Rear Step-out Cue</strong> dans la vue Easy) ajoute la force vers le contre-braquage pendant la glisse.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-rear-steps-out-under-power-before-i-feel-it"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-rear-steps-out-when-lifting-off-or-braking-into-a-corner-before-i-feel-it">L’arrière décroche au lever de pied ou au freinage à l’entrée d’un virage avant que je le sente</h3></summary>
+<div><p>Augmentez <strong>Braking Kick Gain</strong> (onglet Braking), ou <strong>Kick Strength</strong> dans la vue Easy, ainsi que <strong>Rear Step-out Cue</strong>. Gardez son Threshold à 1.0 (voir plus haut la question sur les oscillations).</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-rear-steps-out-when-lifting-off-or-braking-into-a-corner-before-i-feel-it"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-wheel-pushes-back-very-hard-when-the-car-spins-and-i-have-to-let-go">Le volant repousse très fort quand la voiture part en tête-à-queue, et je dois le lâcher</h3></summary>
+<div><p>Quand l’arrière décroche, le jeu lui-même fait tourner le volant vite et fort vers le contre-braquage, et les informations de l’application sur l’arrière s’ajoutent à cette force. Pour l’adoucir, baissez ces réglages de l’onglet <strong>Cornering and Rear Axle</strong>, un à la fois et un peu à la fois, avec quelques tête-à-queue après chaque changement :</p>
+<ol>
+<li><strong>SoP Self-Aligning Torque</strong> : la force vers le contre-braquage pendant la glisse (<strong>Rear Step-out Cue</strong> dans la vue Easy). Commencez par lui.</li>
+<li><strong>Rotation Kick</strong> : la brève poussée quand l’arrière commence à décrocher (une partie de <strong>Kick Strength</strong> dans la vue Easy). Baissez-le si c’est le premier à-coup qui pose problème.</li>
+<li><strong>Cornering Feel</strong> : le poids que garde le volant pendant la glisse.</li>
+</ol>
+<p>Dans le logiciel de votre volant, plus d’amortissement ralentit le volant quand il tourne vite, au prix d’une direction un peu plus lourde et plus lente partout. Une force maximale plus basse ou une limite de couple plafonne la force du volant, au prix d’un peu moins de punch dans les moments les plus forts. Le choix vous appartient ; voir <a href="tuning.html#your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others">le logiciel de votre volant</a>. <strong>Master Gain</strong> baisse tout à la fois : ne l’utilisez que si l’ensemble est trop fort.</p>
+<p>Les réglages <strong>Safety</strong> de l’application n’y changent rien : ils réagissent aux saccades du jeu et aux pics de force soudains, pas aux tête-à-queue. Si vous ne pouvez pas tenir confortablement le volant dans un tête-à-queue, lâchez-le et gardez les mains à l’écart jusqu’à ce qu’il s’arrête. Si la force reste trop grande, envoyez-nous votre profil et un log avec un ou deux tête-à-queue, pour que nous voyions quelle partie tire le plus fort.</p>
+<p>Dans RaceRoom, il en va de même pour <strong>Rear Step-out Cue</strong> et <strong>Kick Strength</strong>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-wheel-pushes-back-very-hard-when-the-car-spins-and-i-have-to-let-go"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="which-rear-align-version-should-i-use-legacy-or-new-preview">Quelle version de Rear Align utiliser, Legacy ou New (Preview) ?</h3></summary>
+<div><p><strong>Legacy</strong> est la version par défaut ; des pilotes nous ont dit qu’elle prévient un peu plus tôt d’une glisse de l’arrière. <strong>New (Preview)</strong> tire vers le contre-braquage dès que l’arrière décroche, et la force augmente avec la glisse, mais les virages stabilisés sont plus légers. Essayez les deux et gardez celle que vous préférez.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#which-rear-align-version-should-i-use-legacy-or-new-preview"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-wheel-feels-empty-in-quick-left-right-changes-or-light-at-turn-in">Le volant semble vide dans les changements de direction rapides, ou léger à l’entrée en virage</h3></summary>
+<div><p>Augmentez <strong>Direction Change Weight</strong> (onglet Cornering and Rear Axle), ou <strong>Cornering Cues</strong> dans la vue Easy.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-wheel-feels-empty-in-quick-left-right-changes-or-light-at-turn-in"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="i-want-to-feel-the-outside-front-wheel-load-up-in-corners">Je veux sentir la roue avant extérieure se charger en virage</h3></summary>
+<div><p>Dans l’onglet Cornering and Rear Axle, augmentez <strong>Cornering Weight</strong> un peu à la fois : le volant s’alourdit à mesure que le pneu avant extérieur prend de la charge. S’il devient trop lourd, baissez <strong>Master Gain</strong>. Une valeur trop élevée peut masquer l’allègement de l’avant, ou faire trembler le volant tout seul dans les lignes droites rapides. Pour les creux, voir <a href="#i-cant-feel-dips-or-bumps">creux et bosses</a>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#i-want-to-feel-the-outside-front-wheel-load-up-in-corners"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-centre-feels-vague-on-straights">Le centre est flou en ligne droite</h3></summary>
+<div><p><strong>Dans RaceRoom,</strong> voir <a href="#the-centre-feels-vague-with-steering-rack">le centre est flou avec Steering Rack</a>.</p>
+<p>Activez d’abord la télémétrie 400 Hz de LMU : les petites forces autour du centre ressortent bien mieux. Si vous en voulez encore plus, ajoutez un peu de <strong>Center Feel</strong> (onglet General ; désactivé dans tous les profils intégrés).</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-centre-feels-vague-on-straights"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="how-do-i-get-closer-to-the-feel-of-iracing">Comment me rapprocher des sensations d’iRacing ?</h3></summary>
+<div><p>Augmentez <strong>Cornering Weight</strong> un peu à la fois : le volant s’alourdit alors à mesure que la voiture prend appui en virage. Une valeur trop élevée peut faire trembler le volant tout seul dans les lignes droites rapides. Les deux jeux donnent d’eux-mêmes des sensations différentes : vous vous en rapprochez donc, sans qu’elles soient identiques.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#how-do-i-get-closer-to-the-feel-of-iracing"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+</section>
+<section>
+<h2 id="vibrations-and-immersion">Vibrations et immersion</h2>
+
+<details class="qa"><summary><h3 id="vibrations-overpower-the-steering">Les vibrations couvrent la direction</h3></summary>
+<div><p>Baissez <strong>Global Vibrations Strength</strong>. Le blocage des roues, l’ABS et les informations de direction ont leurs propres réglages (<strong>Lockup Strength</strong>, <strong>ABS Pulse</strong>).</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#vibrations-overpower-the-steering"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="i-want-to-feel-the-engine-and-the-gear-shifts">Je veux sentir le moteur et les changements de rapport</h3></summary>
+<div><p>Activez <strong>Engine Vibration</strong> et <strong>Gear Shift</strong> (onglet Vibrations ou vue Easy), ou chargez le profil <strong>Immersive</strong>. <strong>Hum When Standing Still</strong> et <strong>Click When Standing Still</strong> permettent de les sentir à l’arrêt. Baissez <strong>Shift Strength</strong> si les à-coups sont trop forts.</p>
+<p>Si vous ne sentez aucun à-coup :</p>
+<ol>
+<li>Vérifiez que la case <strong>Gear Shift</strong> est bien cochée, et augmentez <strong>Shift Strength</strong>. Pour les rétrogradages, augmentez aussi <strong>Downshift Feel</strong>.</li>
+<li>Cochez <strong>Click When Standing Still</strong>, arrêtez-vous en piste et passez du point mort à la première. Vous devriez sentir un petit clic.</li>
+<li><strong>Avec une grille en H,</strong> un changement de rapport lent ne donne aucun à-coup pour l’instant : il faut que le rapport suivant soit engagé en une demi-seconde environ.</li>
+</ol>
+<p>Si vous utilisez des palettes et ne sentez toujours rien, <a href="#how-do-i-record-a-log-to-report-a-problem">envoyez-nous un log</a> avec quelques changements de rapport.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#i-want-to-feel-the-engine-and-the-gear-shifts"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="i-cant-feel-dips-or-bumps">Je ne sens pas les creux ou les bosses</h3></summary>
+<div><ul>
+<li><strong>Creux et compressions</strong> (par exemple Reid Park à Mount Panorama) : cochez <strong>Dip Compression Feel</strong> (onglet Cornering and Rear Axle) et réglez-le sur environ 20 à 30 %. À quelques pour cent, vous ne le remarquerez guère. Il n’agit que quand la voiture est plaquée au sol, pas sur les petites bosses.</li>
+<li><strong>Bosses et revêtement :</strong> augmentez <strong>Road Details</strong> (onglet Vibrations).</li>
+<li><strong>Le logiciel de votre volant</strong> peut masquer les deux : une force générale basse, un lissage fort, ou un égaliseur qui baisse les bandes hautes.</li>
+</ul>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#i-cant-feel-dips-or-bumps"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="i-feel-little-difference-to-lmus-own-force-feedback">Je sens peu de différence avec le retour de force de LMU</h3></summary>
+<div><p>À poids égal, les profils intégrés donnent des sensations proches dans les virages stabilisés, et la route peut sembler un peu plus lisse. Les différences sont dans les moments brefs. Vérifiez d’abord que le logiciel de votre volant ne les masque pas : un égaliseur plat, et <a href="#should-i-turn-off-my-wheelbase-softwares-effects">lissage, inertie, damper et friction bas</a>. Cherchez ensuite ceci :</p>
+<ul>
+<li><strong>À l’accélération en sortie de virage lent :</strong> <strong>Power Kick</strong> donne une brève poussée vers le contre-braquage quand les pneus arrière commencent à patiner. Trop faible ? Augmentez <strong>Power Kick Gain</strong>.</li>
+<li><strong>L’arrière qui glisse, pied levé :</strong> <strong>SoP Self-Aligning Torque</strong> tire de plus en plus vers le contre-braquage à mesure que l’arrière part. Augmentez-le un peu pour le sentir plus tôt. Il ajoute aussi un peu de poids en virage.</li>
+<li><strong>Lors d’un gros freinage :</strong> <strong>Lockup Vibration</strong> monte à l’approche de la limite de freinage. Trop faible ? Augmentez <strong>Lockup Strength</strong> par petites étapes.</li>
+<li><strong>Pour mieux sentir la route :</strong> baissez un peu <strong>Cornering Feel</strong>, puis augmentez <strong>Master Gain</strong> jusqu’à retrouver le bon poids.</li>
+</ul>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#i-feel-little-difference-to-lmus-own-force-feedback"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="there-is-no-lock-up-vibration">Aucune vibration quand les roues se bloquent</h3></summary>
+<div><ol>
+<li><strong>Activez Lockup Vibration</strong> (onglet Braking).</li>
+<li><strong>Vérifiez que vous bloquez vraiment une roue.</strong> Les voitures avec ABS bloquent rarement, et des pneus qui crissent signifient souvent que vous êtes à la limite d’adhérence, pas au-delà.</li>
+<li><strong>Trop faible ?</strong> Augmentez <strong>Lockup Strength</strong> étape par étape. Sur un volant plus léger, comme un Thrustmaster T300, la valeur basse des profils e-Sports peut être trop faible pour être sentie. Montez par étapes, et redescendez si la vibration couvre la direction. <strong>Global Vibrations Strength</strong> ne la change pas. Un amortissement, une friction ou une inertie élevés dans le logiciel de votre volant peuvent la masquer : baissez-les donc d’abord.</li>
+<li><strong>Un blocage donne la même sensation qu’un gros freinage normal ?</strong> Avec <strong>Progressive Lock-up Cues (Preview)</strong>, ouvrez <strong>Advanced Lock-up Cue Settings</strong> et augmentez <strong>Lock-Up Alarm Balance</strong> et <strong>Over-Braking Balance</strong>, par exemple à 2. Les blocages ressortent alors davantage, et le freinage normal ne change presque pas. Si le freinage normal reste trop chargé, baissez <strong>Approach Balance</strong>.</li>
+</ol>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#there-is-no-lock-up-vibration"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="bottoming-hits-are-too-strong">Les chocs de talonnage sont trop forts</h3></summary>
+<div><p>Désactivez <strong>Bottoming Effect</strong>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#bottoming-hits-are-too-strong"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+</section>
+<section>
+<h2 id="messages-from-the-app">Messages de l’application</h2>
+
+<details class="qa"><summary><h3 id="the-app-says-lmu-steering-signal-is-not-changing">L’application affiche « LMU steering signal is not changing »</h3></summary>
+<div><p>LMU envoie une force de direction presque constante alors que celle de la voiture change. Ce message n’apparaît qu’avec la source <strong>In-Game FFB</strong>, qui suit la force de LMU. Vérifiez que le retour de force de LMU est activé et que son <strong>Strength</strong> n’est pas à 0 %, ou passez Steer Torque Source (onglet Front Axle) sur <strong>Shaft Torque</strong>, qui ne dépend pas des réglages de LMU. Les versions antérieures à la 0.8.278 pouvaient afficher ce message par erreur à haute vitesse sur des lignes droites bosselées ; mettez à jour si vous avez une version plus ancienne.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-app-says-lmu-steering-signal-is-not-changing"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="can-i-use-ffb-hub-through-vjoy">Peut-on utiliser FFB-HUB avec vJoy ?</h3></summary>
+<div><p>Non. vJoy est une manette virtuelle sans moteur : les forces qu’on lui envoie ne font pas bouger votre volant, même si l’application le montre comme connecté. Il peut rester installé pour les boutons de votre jante :</p>
+<ol>
+<li><strong>Dans FFB-HUB,</strong> choisissez votre vraie base comme <strong>FFB Device</strong> (onglet General, Game and Wheel).</li>
+<li><strong>Dans le jeu,</strong> utilisez la vraie base pour la direction, et vJoy seulement pour les boutons.</li>
+<li>Si l’application indique alors que Windows ne propose pas de retour de force pour la base, voir la question suivante.</li>
+</ol>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#can-i-use-ffb-hub-through-vjoy"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="windows-offers-no-force-feedback-for-this-wheel">Windows ne propose pas de retour de force pour ce volant (« Windows offers no force feedback for this wheel »)</h3></summary>
+<div><p>L’application a trouvé votre volant et Windows l’a ouvert, mais Windows ne propose pas de retour de force pour lui : aucune application ne peut donc lui envoyer de forces. Cela se règle en dehors de l’application, en général dans le logiciel ou le pilote du volant :</p>
+<ol>
+<li><strong>Vérifiez :</strong> tapez <code>joy.cpl</code> dans le menu Démarrer, sélectionnez votre volant et cliquez sur <strong>Propriétés</strong>. Cherchez un onglet <strong>Retour de force</strong> (« Force Feedback ») et essayez ses effets de test.</li>
+<li><strong>Si l’onglet manque ou si le test ne fait pas bouger le volant :</strong> réinstallez le logiciel du volant (pour les volants Logitech : Logitech G HUB). Si cela n’aide pas, ouvrez le <strong>Gestionnaire de périphériques</strong>, désinstallez le volant, débranchez-le et rebranchez-le.</li>
+<li><strong>Laissez le logiciel du volant ouvert</strong>, branchez le volant directement sur le PC (pas sur un hub USB) et fermez les autres programmes qui utilisent le volant.</li>
+<li><strong>La jante d’une autre marque sur une base Logitech Pro ?</strong> Mettez à jour G HUB, puis la base dans G HUB : avec son RS QR Adapter, Logitech demande le <a href="https://support.logi.com/hc/en-my/articles/25811120034071-When-I-connect-the-RS-QR-Adapter-to-my-Pro-Wheel-base-it-does-not-function-correctly-and-G-HUB-displays-loading-resources">firmware 133.6.106 ou plus récent</a>. Si vous avez la jante Logitech, refaites avec elle la vérification de l’étape 1. Si l’onglet <strong>Retour de force</strong> n’apparaît qu’avec cette jante, posez la question à Logitech.</li>
+</ol>
+<p>L’application continue d’essayer et se connecte dès que les forces fonctionnent. Si cela ne marche toujours pas, faites une capture d’écran du message et joignez-la à votre signalement, avec un log.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#windows-offers-no-force-feedback-for-this-wheel"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-app-says-lmu-is-set-to-400-hz-but-sends-fewer-updates">L’application dit que LMU est réglé sur 400 Hz mais envoie moins de mises à jour</h3></summary>
+<div><p>Une valeur un peu inférieure à 400 (le plus souvent au-dessus de 380) est normale. Si elle est plus basse, gardez la fenêtre de FFB-HUB ouverte : la valeur peut baisser quand elle est réduite. Elle peut rester derrière le jeu, et vous pouvez décocher <strong>Always on Top</strong>. Fermez les autres programmes qui utilisent beaucoup le processeur, et vérifiez que vous avez la dernière version. Si la valeur baisse encore avec la fenêtre ouverte, <a href="#how-do-i-record-a-log-to-report-a-problem">enregistrez un log</a> et signalez-le.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-app-says-lmu-is-set-to-400-hz-but-sends-fewer-updates"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-app-shows-a-notice-that-lmu-runs-at-100-hz">L’application affiche un message disant que LMU tourne à 100 Hz</h3></summary>
+<div><p>Par défaut, LMU envoie ses données 100 fois par seconde. À 400 Hz, la force est plus nette et plus vive. Le message contient les étapes et un bouton qui ouvre le dossier des réglages de LMU ; vous pouvez le fermer.</p>
+<ul>
+<li><strong>Le bouton automatique :</strong> cliquez sur <strong>Switch LMU to 400 Hz automatically</strong>, puis fermez LMU. Le changement ne se fait que quand LMU est fermé. Relancez ensuite LMU.</li>
+<li><strong>À la main, et vous ne trouvez pas Plugin Mask ?</strong> Le fichier est long : appuyez sur Ctrl+F dans l’éditeur de texte et cherchez « Plugin Mask », avec l’espace. Vérifiez que vous avez ouvert <strong>Settings.JSON</strong> dans <code>UserData\player</code>. La valeur est <strong>1</strong>. Toujours introuvable, par exemple après une nouvelle installation de LMU ? Redémarrez le PC, rouvrez le fichier et cherchez encore une fois ; cela a suffi pour un pilote.</li>
+</ul>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-app-shows-a-notice-that-lmu-runs-at-100-hz"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="how-do-i-go-back-from-400-hz-to-100-hz">Comment revenir de 400 Hz à 100 Hz ?</h3></summary>
+<div><p>Le 400 Hz est un réglage de LMU, pas de votre volant. Il est facultatif : FFB-HUB fonctionne aussi à 100 Hz. LMU garde ce réglage quand FFB-HUB est fermé, jusqu’à ce que vous le changiez :</p>
+<ol>
+<li>Fermez LMU.</li>
+<li>Ouvrez <strong>Settings.JSON</strong> dans le dossier <code>UserData\player</code> de LMU avec un éditeur de texte.</li>
+<li>Remettez <strong>Plugin Mask</strong> sur <strong>4</strong>, enregistrez le fichier et lancez LMU.</li>
+</ol>
+<p>Juste après le passage automatique, vous pouvez aussi cliquer sur <strong>Undo</strong> dans la même fenêtre.</p>
+<p>Ce réglage est prévu pour les applications qui utilisent les données de LMU. Nous n’avons pas mesuré s’il change le retour de force de LMU. Si LMU vous semble différent sans FFB-HUB, remettez-le sur 4.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#how-do-i-go-back-from-400-hz-to-100-hz"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+</section>
+<section>
+<h2 id="the-app-window">La fenêtre de l’application</h2>
+
+<details class="qa"><summary><h3 id="i-cannot-find-a-setting-or-a-tab">Je ne trouve pas un réglage ou un onglet</h3></summary>
+<div><p>Par exemple <strong>Cornering Feel</strong>, ou l’onglet <strong>Cornering and Rear Axle</strong>. L’application a deux vues, et la vue <strong>Easy</strong> ne montre que les réglages principaux.</p>
+<ol>
+<li>En haut à gauche, au-dessus des onglets, cliquez sur <strong>Advanced</strong>. Dans une fenêtre étroite, ou quand la ligne du profil est repliée, les deux boutons ne montrent que des icônes : un curseur pour <strong>Easy</strong>, trois curseurs pour <strong>Advanced</strong>.</li>
+<li>Tous les onglets apparaissent. Ouvrez celui que cite le guide.</li>
+<li>Cliquez sur <strong>Easy</strong> pour revenir. Changer de vue ne modifie jamais un réglage.</li>
+</ol>
+<p><strong>Vous préférez rester dans la vue Easy ?</strong> Utilisez le curseur le plus proche : <strong>Cornering Cues</strong> pour Cornering Feel, <strong>Rear Step-out Cue</strong> pour SoP Self-Aligning Torque, <strong>Kick Strength</strong> pour les trois effets Kick.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#i-cannot-find-a-setting-or-a-tab"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-app-has-too-many-options">L’application a trop d’options</h3></summary>
+<div><p>Utilisez la vue <strong>Easy</strong> (<strong>Easy</strong> en haut à gauche ; un bouton avec un curseur quand la fenêtre est étroite ou la ligne du profil repliée) : une seule page avec les réglages essentiels, où quelques curseurs règlent chacun plusieurs paramètres liés. Elle s’ouvre d’elle-même quand vous utilisez un profil intégré. Changer de vue ne modifie jamais un réglage.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-app-has-too-many-options"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="other-programs-overlays-racelab-simhub-flicker-while-ffb-hub-runs">Les overlays d’autres programmes (RaceLab, SimHub) clignotent quand FFB-HUB est ouvert</h3></summary>
+<div><p>Depuis la version 0.8.288, la fenêtre ne se redessine pas quand elle est réduite ou couverte, et seulement si nécessaire le reste du temps. Si des overlays clignotent encore, vérifiez que <strong>Redraw the window only when needed</strong> est activé (onglet Advanced, <strong>Window Troubleshooting</strong>), puis essayez ceci :</p>
+<ul>
+<li>Dans RaceLab, activez l’accélération matérielle et la V-Sync des overlays. C’est ce qui a le plus aidé un pilote.</li>
+<li>Réglez G-Sync sur le plein écran uniquement. Cela a réduit le problème pour le même pilote.</li>
+<li>Testez en course, pas seulement en essais : ce pilote ne voyait les clignotements que pendant la course principale.</li>
+</ul>
+<p>Si cela clignote encore, indiquez-nous votre version et si cela arrive aussi quand FFB-HUB est réduit, et envoyez un log de cette course.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#other-programs-overlays-racelab-simhub-flicker-while-ffb-hub-runs"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-window-is-too-small-or-too-large-for-my-screen">La fenêtre est trop petite ou trop grande pour mon écran</h3></summary>
+<div><p>Dans les versions postérieures à la 0.8.302, <strong>View &gt; Interface Size</strong> réduit ou agrandit ensemble le texte et les espacements. Choisissez <strong>Compact</strong>, <strong>Normal</strong> ou <strong>Large</strong>, ou avancez par petits pas avec <strong>Larger</strong> (Ctrl et +) et <strong>Smaller</strong> (Ctrl et -). Ctrl et 0 revient à Normal. Dans une fenêtre étroite, le nom de chaque réglage se place au-dessus de son curseur, et les noms longs continuent sur une deuxième ligne. L’application garde la largeur que vous avez choisie, jusqu’à un minimum de 240 pixels.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-window-is-too-small-or-too-large-for-my-screen"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-window-does-not-open-on-my-second-monitor">La fenêtre ne s’ouvre pas sur mon deuxième écran</h3></summary>
+<div><p>Dans les versions postérieures à la 0.8.302, la fenêtre se rouvre sur l’écran où vous l’avez fermée. Si cet écran n’est pas connecté, elle s’ouvre sur votre écran principal.</p>
+<p>Dans la version 0.8.302 et les précédentes, elle s’ouvre toujours sur votre écran principal. Appuyez sur <strong>Windows + Maj + Flèche gauche</strong> ou <strong>Flèche droite</strong> pour déplacer la fenêtre vers l’écran suivant. Sa taille est conservée.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-window-does-not-open-on-my-second-monitor"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="which-buttons-can-i-use-to-change-settings-while-driving">Quels boutons utiliser pour changer les réglages en roulant ?</h3></summary>
+<div><p>N’importe quel bouton de votre volant, ou d’un boîtier de boutons que Windows reconnaît comme une manette de jeu. Vous n’avez pas besoin d’un volant avec une molette spéciale : deux boutons suffisent, un pour augmenter un réglage et un pour le baisser. Une molette fonctionne aussi si chaque cran envoie un appui de bouton. Les touches du clavier ne fonctionnent pas. Attribuez les boutons dans l’onglet <strong>Button Bindings</strong>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#which-buttons-can-i-use-to-change-settings-while-driving"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="my-button-bindings-do-nothing">Les boutons que j’ai attribués ne font rien</h3></summary>
+<div><ol>
+<li><strong>Vérifiez si la valeur change.</strong> Attribuez un bouton à <strong>Master Gain</strong>, appuyez dessus quelques fois en roulant, puis regardez la valeur dans l’application. En VR et en plein écran exclusif, le message de confirmation ne s’affiche pas par-dessus le jeu : un bouton peut donc fonctionner sans que vous le voyiez.</li>
+<li><strong>Dans RaceRoom, essayez en roulant.</strong> Les boutons n’agissent pas dans les menus du jeu, sauf si la fenêtre de FFB-HUB est au premier plan.</li>
+<li><strong>Attribuez à nouveau le bouton</strong> dans l’onglet <strong>Button Bindings</strong>, avec le volant que vous utilisez pour conduire.</li>
+</ol>
+<p>Si la valeur ne change toujours pas, indiquez-nous votre base, le jeu, votre version de FFB-HUB et si vous roulez en VR, et envoyez un log.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#my-button-bindings-do-nothing"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+</section>
+<section>
+<h2 id="profiles-updates-and-logs">Profils, mises à jour et logs</h2>
+
+<details class="qa"><summary><h3 id="can-the-app-load-a-profile-for-each-car">L’application peut-elle charger un profil pour chaque voiture ?</h3></summary>
+<div><p>Oui, dans les deux jeux. Installez-vous dans la voiture, sélectionnez le profil et choisissez <strong>Profile &gt; Bind to current car</strong>. L’application le charge ensuite chaque fois que vous conduisez ce modèle.</p>
+<p>La plupart des pilotes n’en ont pas besoin : un seul profil convient à la plupart des voitures, et <strong>Car Steering Strength</strong> rend une seule voiture plus légère ou plus lourde. C’est utile si vous voulez des sensations complètement différentes pour une voiture.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#can-the-app-load-a-profile-for-each-car"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="which-profile-should-i-start-with">Par quel profil commencer ?</h3></summary>
+<div><p><strong>e-Sports (smooth)</strong>, le profil par défaut, convient à la plupart des pilotes et des volants. Le <a href="setup.html#choosing-a-profile-for-lmu">guide d’installation</a> compare tous les profils intégrés pour LMU. Le <a href="tuning.html">guide de réglage</a> propose un ordre pour les essayer.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#which-profile-should-i-start-with"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="can-i-keep-only-the-games-own-force-and-add-just-one-effect">Puis-je garder seulement la force du jeu et ajouter un seul effet ?</h3></summary>
+<div><p>Oui. Chargez <strong>Game Force Base</strong> : uniquement la force de direction du jeu, avec tous les effets ajoutés désactivés. Augmentez seulement les effets que vous voulez et enregistrez le profil sous un nouveau nom. Laissez <strong>Game Force Only</strong> décoché : cette case garde tous les effets désactivés, elle sert à comparer, pas à ajouter des effets.</p>
+<p>Pour garder les sensations du jeu et seulement adoucir les vibreurs, chargez <strong>Game Force Base</strong> et augmentez <strong>Kerb Softening</strong>. Si la force est alors trop faible ou trop forte, utilisez <strong>Master Gain</strong>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#can-i-keep-only-the-games-own-force-and-add-just-one-effect"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="how-do-i-share-a-profile-or-use-someone-elses">Comment partager un profil, ou utiliser celui de quelqu’un d’autre ?</h3></summary>
+<div><p>Utilisez <strong>Export</strong> et <strong>Import</strong> dans la barre des profils (si vous n’y voyez pas de boutons, cliquez sur la flèche devant <strong>Profile</strong>). Les profils sont de petits fichiers <code>.toml</code> et gardent leur équilibre sur tous les volants ; l’application vous indique avec quel volant un profil a été fait. Après avoir importé un profil fait avec un volant beaucoup plus ou moins puissant, réglez <strong>Master Gain</strong>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#how-do-i-share-a-profile-or-use-someone-elses"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="a-profile-from-a-video-or-another-driver-feels-dead-too-strong-or-shaky">Le profil d’une vidéo ou d’un autre pilote est mou, trop fort ou tremblant</h3></summary>
+<div><ol>
+<li>Vérifiez que <strong>Wheelbase Max Torque</strong> est la valeur de votre propre volant, pas celle de l’autre pilote.</li>
+<li>Réglez <strong>Master Gain</strong> : ce qui convient à un volant puissant peut sembler vide sur un volant peu puissant, et inversement.</li>
+<li>Si cela ne va toujours pas, chargez un profil intégré et comparez. Un profil fait avec une version beaucoup plus ancienne de l’application peut donner d’autres sensations aujourd’hui, et les volants diffèrent aussi.</li>
+</ol>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#a-profile-from-a-video-or-another-driver-feels-dead-too-strong-or-shaky"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="an-older-video-or-guide-says-something-else">Une ancienne vidéo ou un ancien guide dit autre chose</h3></summary>
+<div><p>Suivez ce guide et le <a href="https://github.com/coasting-nc/LMUFFB">README</a>. L’application a beaucoup changé, et des réglages ont été renommés pour être plus clairs. Le conseil le plus souvent dépassé est de désactiver le retour de force de LMU, ou de mettre son Strength à 0 % ou à 100 % : avec la source par défaut <strong>Shaft Torque</strong>, cela ne change rien (<a href="#which-in-game-ffb-settings-should-i-use-in-lmu">détails</a>). Un profil intégré cité dans une ancienne vidéo n’existe peut-être plus : choisissez l’un des <a href="#which-profile-should-i-start-with">profils intégrés actuels</a>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#an-older-video-or-guide-says-something-else"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="how-do-i-update-without-losing-my-settings">Comment mettre à jour sans perdre mes réglages ?</h3></summary>
+<div><p>Voir <a href="setup.html#updating-to-a-new-version-without-losing-your-settings">Passer à une nouvelle version</a> dans le guide d’installation : copiez le dossier <strong>settings-v2</strong> à côté du nouveau FFBHUB.exe, ou extrayez la nouvelle version par-dessus l’ancienne.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#how-do-i-update-without-losing-my-settings"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="my-profile-feels-different-after-an-update">Mon profil est différent après une mise à jour</h3></summary>
+<div><ol>
+<li>Vérifiez que le profil que vous utilisiez est toujours sélectionné.</li>
+<li>Vérifiez que <strong>Wheelbase Max Torque</strong> (onglet General) est toujours le maximum que votre volant donne vraiment. Certaines versions le redemandent après une mise à jour.</li>
+<li>Si seules certaines voitures sont plus fortes ou plus faibles, utilisez <strong>Car Steering Strength</strong> pour ces voitures : une mise à jour peut mieux égaliser la force entre les voitures.</li>
+<li>Si la direction est plus légère depuis une mise à jour de la 0.8.255 ou d’une version plus ancienne, et que vous utilisez la source <strong>In-Game FFB</strong> (onglet Front Axle) : l’ancienne version pouvait la rendre plus lourde que ne le demandaient vos réglages. Augmentez <strong>Master Gain</strong> jusqu’à retrouver le bon poids.</li>
+<li>Comparez avec un profil intégré, par exemple <strong>e-Sports (smooth)</strong>. Un profil fait pour une version beaucoup plus ancienne peut donner d’autres sensations aujourd’hui.</li>
+</ol>
+<p>Si la différence reste, indiquez-nous la version que vous aviez, la nouvelle, votre volant et la voiture, avec un <a href="#how-do-i-record-a-log-to-report-a-problem">log</a> si possible.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#my-profile-feels-different-after-an-update"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="how-do-i-record-a-log-to-report-a-problem">Comment enregistrer un log pour signaler un problème ?</h3></summary>
+<div><ol>
+<li>Démarrez l’enregistrement avec le bouton d’enregistrement de l’application, ou avec un bouton du volant : attribuez-le à <strong>Start / Stop Logging</strong> (onglet Button Bindings).</li>
+<li>Roulez pendant 2 à 10 minutes. L’enregistrement doit contenir ce que vous voulez améliorer ou corriger.</li>
+<li>Arrêtez l’enregistrement.</li>
+<li>Mettez dans un zip les nouveaux fichiers du dossier <code>logs</code>, à côté de FFBHUB.exe. Une capture d’écran des réglages du logiciel de votre volant aide aussi.</li>
+<li>Déposez le zip sur Google Drive, OneDrive ou Dropbox, et autorisez toute personne qui a le lien à l’ouvrir.</li>
+<li>Collez le lien dans notre <a href="contact.html">formulaire de contact</a>. Indiquez votre jeu, votre volant, la version de l’application, la voiture, le circuit et ce que vous avez ressenti.</li>
+</ol>
+<p>Vous pouvez aussi envoyer le log sur <a href="https://discord.gg/r52NvJJgjp">Discord</a> ou dans un <a href="https://github.com/coasting-nc/LMUFFB/issues">ticket GitHub</a>. Le <a href="setup.html#recording-a-log-to-report-a-problem">guide d’installation</a> montre toutes les étapes.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#how-do-i-record-a-log-to-report-a-problem"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="how-long-should-a-log-be">Quelle doit être la durée d’un log ?</h3></summary>
+<div><p>Deux à dix minutes suffisent en général, si l’enregistrement contient le problème que vous voulez signaler (par exemple quelques tours où il se produit). Cela suffit aussi pour vous proposer des réglages pour votre volant et votre voiture. Des enregistrements plus longs, jusqu’à une course entière, sont aussi les bienvenus, et les logs de toutes les voitures et catégories sont utiles.</p>
+<p>Une longue session dans <strong>RaceRoom</strong> est enregistrée en plusieurs fichiers, avec <code>_part02</code>, <code>_part03</code> et ainsi de suite à la fin du nom. Envoyez-les tous. <strong>Export diagnostic bundle</strong> les réunit pour vous dans un seul dossier.</p>
+<p>Un log grossit d’environ 15 MB par minute de conduite : 10 minutes font environ 150 MB et 30 minutes près d’un demi-gigaoctet. Quand personne ne roule, un log RaceRoom ne grossit presque pas. GitHub accepte des fichiers jusqu’à 25 MB : pour tout ce qui dépasse une minute ou deux, mettez donc le log (ou tout le dossier <code>logs</code>) dans un zip et partagez un lien depuis un site de partage de fichiers (par exemple Google Drive, OneDrive ou Dropbox). Indiquez-nous la voiture, le circuit, le volant et le profil, et ce que vous avez ressenti.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#how-long-should-a-log-be"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-cues-feel-faint-or-i-had-to-raise-many-effects-a-lot">Les effets sont faibles, ou j’ai dû en augmenter beaucoup</h3></summary>
+<div><p>Vérifiez d’abord le logiciel de votre volant. Sa force générale, son égaliseur et ses réglages d’inertie, d’amortissement, de friction et de lissage agissent sur tout ce que l’application envoie. Une force basse à cet endroit et un <strong>Master Gain</strong> bas réduisent la force deux fois (une force basse dans le logiciel du volant peut être une limite de sécurité voulue : augmentez donc d’abord <strong>Master Gain</strong> si vous voulez la garder), et un égaliseur dont les curseurs hauts sont baissés, ou une inertie élevée, atténue les vibrations et les effets Kick de l’application. Les profils intégrés sont faits pour un logiciel de volant proche du neutre. Voir <a href="tuning.html#your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others">le logiciel de votre volant</a> pour savoir quoi essayer, y compris les réglages de MOZA Pit House. Si vous préférez garder les réglages du logiciel de votre volant, augmenter les effets de l’application convient très bien : les curseurs sont là pour cela.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-cues-feel-faint-or-i-had-to-raise-many-effects-a-lot"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+</section>
+<section>
+<h2 id="raceroom">RaceRoom</h2>
+
+<details class="qa"><summary><h3 id="which-in-game-settings-should-i-use-in-raceroom">Quels réglages du jeu utiliser dans RaceRoom ?</h3></summary>
+<div><p>Gardez ceux que vous avez, et mettez <strong>Steer Torque Source</strong> (onglet Front Axle) de l’application sur <strong>Steering Rack</strong> (recommandé). Les réglages FFB de RaceRoom ne changent alors pas ce que vous ressentez, et vous n’avez pas besoin de désactiver son retour de force. Si deux forces semblent se combattre, voir <a href="#the-wheel-feels-like-two-forces-are-fighting">cette réponse</a>. Pour la force, utilisez plutôt <strong>Steering Rack Gain</strong> et <strong>Master Gain</strong>. <strong>Game FFB</strong> suit les réglages FFB de RaceRoom.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#which-in-game-settings-should-i-use-in-raceroom"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="the-centre-feels-vague-with-steering-rack">Le centre est flou avec Steering Rack</h3></summary>
+<div><p>Comparez d’abord les deux sources au même niveau : mettez <strong>Steering Rack Gain</strong> et <strong>Game FFB Gain</strong> (onglet Front Axle) à la même valeur. Avec le FFB Strength de RaceRoom à 0 %, elles donnent alors la même sensation.</p>
+<p>Quand le retour de force de RaceRoom est activé, <strong>Game FFB</strong> peut garder plus de poids autour du centre, selon le Minimum Force de RaceRoom. Il peut aussi être plus nerveux en ligne droite. Les deux sources conviennent : gardez celle que vous préférez. Si le volant est alors bizarre ou trop lourd, RaceRoom le commande peut-être aussi : voir <a href="#the-wheel-feels-like-two-forces-are-fighting">deux forces se combattent</a>.</p>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#the-centre-feels-vague-with-steering-rack"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+<details class="qa"><summary><h3 id="what-is-different-from-lmu">Quelles sont les différences avec LMU ?</h3></summary>
+<div><ul>
+<li><strong>Profils :</strong> RaceRoom a ses propres profils intégrés ; une nouvelle installation démarre sur <strong>Pure Steering (DD Default)</strong>. Les valeurs de LMU ne se transposent pas : partez donc d’un profil intégré pour RaceRoom. Nous les améliorons encore.</li>
+<li><strong>Force :</strong> utilisez <strong>Master Gain</strong> et les gains de direction. Steering Scale, Strength Margin et Car Strength n’existent que pour LMU et sont masqués.</li>
+<li><strong>La vue Easy</strong> montre les curseurs propres à RaceRoom une fois son profil chargé : <strong>Steering Smoothing</strong>, <strong>Cornering Cues</strong>, <strong>Rear Step-out Cue</strong>, <strong>Kick Strength</strong>, Brake Feel, blocage des roues, vibrations d’ABS et de TC, sensations de la route et du moteur.</li>
+<li><strong>Les voitures diffèrent :</strong> RaceRoom n’a pas encore de force par voiture. Avec les mêmes réglages, le poids à l’entrée en virage était bon dans la Tatuus F4, un peu élevé dans une BMW GT3 et très élevé dans une Audi GT3. Un profil par catégorie aide.</li>
+<li><strong>Ordre des réglages et profils intégrés :</strong> voir <a href="tuning.html#raceroom">RaceRoom dans le guide de réglage</a> pour savoir quel profil intégré essayer et dans quel ordre régler.</li>
+<li><strong>Les mêmes idées s’appliquent :</strong> Brake Feel et le poids en virage s’additionnent à l’entrée en virage, les effets Kick préviennent que l’arrière décroche, et ainsi de suite. Les réponses pour LMU ci-dessus vous indiquent quel type de réglage essayer.</li>
+</ul>
+<button class="btn" type="button" data-copy="https://www.ffbhubsim.com/fr/troubleshooting.html#what-is-different-from-lmu"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.500v9.500H7zM13 7V3.500H3.500V13H7"/></svg><span>Copier le lien</span></button></div></details>
+</section>
+<section>
+<h2 id="if-nothing-here-helps">Si rien ici ne vous aide</h2>
+<ol>
+<li>Revenez à votre copie enregistrée, ou à <strong>e-Sports (smooth)</strong>.</li>
+<li>Si le problème reste avec un profil intégré, enregistrez un log : démarrez l’enregistrement dans l’application, roulez pendant 2 à 10 minutes avec le problème, puis arrêtez. <a href="#how-do-i-record-a-log-to-report-a-problem">Toutes les étapes</a>.</li>
+<li>Envoyez-le-nous et demandez de l’aide :
+<ul>
+<li>notre <a href="contact.html">formulaire de contact</a> ;</li>
+<li><a href="https://discord.gg/r52NvJJgjp">Discord</a> ;</li>
+<li>un <a href="https://github.com/coasting-nc/LMUFFB/issues">ticket GitHub</a> ;</li>
+<li>le <a href="https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/">fil du forum LMU</a>.</li>
+</ul>
+</li>
+</ol>
+<p>Quelque chose ici a-t-il résolu votre problème ? Dites-nous quelle étape a aidé, pour que nous puissions améliorer l’application et ce guide.</p>
+</section>
+</div></div>
+<p class="note">Cette traduction est nouvelle et peut contenir des erreurs. <a href="contact.html">Aidez-nous à l’améliorer</a>, ou écrivez en français sur <a href="https://discord.gg/nSp5QFH2dX">Discord</a>.</p>
+</div></main>
+<div class="night"><footer><a class="brand" href="index.html"><img src="../assets/logo.png" alt="" width="36" height="36">FFB-HUB <small>anciennement lmuFFB</small></a><a href="guides.html" aria-current="true">Guides</a><a href="https://github.com/coasting-nc/LMUFFB/releases">Nouveautés</a><a class="mail" href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Nous écrire</a><a href="privacy.html#contact">Contact professionnel</a><a href="privacy.html">Confidentialité</a><a class="ico" href="https://discord.gg/nSp5QFH2dX" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><a class="btn give" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg>Soutenir par un don</a><small class="copy">© 2026 Erwin Moss</small></footer></div>
+<script src="../assets/site.js?v=ae00ed62"></script>
+</body>
+</html>

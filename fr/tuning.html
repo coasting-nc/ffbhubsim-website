@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comment régler le retour de force dans LMU et RaceRoom · FFB-HUB</title>
+<meta name="description" content="Trouvez les sensations qui vous plaisent dans Le Mans Ultimate ou RaceRoom : quel profil FFB-HUB essayer, que changer en premier et comment régler le logiciel de votre volant.">
+<link rel="canonical" href="https://www.ffbhubsim.com/fr/tuning.html">
+<link rel="alternate" hreflang="en" href="https://www.ffbhubsim.com/tuning.html">
+<link rel="alternate" hreflang="fr" href="https://www.ffbhubsim.com/fr/tuning.html">
+<link rel="alternate" hreflang="x-default" href="https://www.ffbhubsim.com/tuning.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="FFB-HUB">
+<meta property="og:title" content="Comment régler le retour de force dans LMU et RaceRoom · FFB-HUB">
+<meta property="og:description" content="Trouvez les sensations qui vous plaisent dans Le Mans Ultimate ou RaceRoom : quel profil FFB-HUB essayer, que changer en premier et comment régler le logiciel de votre volant.">
+<meta property="og:url" content="https://www.ffbhubsim.com/fr/tuning.html">
+<meta property="og:image" content="https://www.ffbhubsim.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FFB-HUB, anciennement lmuFFB : l’application FFB pour le sim racing">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preload" href="../assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=c7099d1d">
+<script>try{if(localStorage.getItem('ffbhub-theme')==='dark')document.documentElement.setAttribute('data-dark','')}catch{}</script>
+</head>
+<body>
+<div class="band"><div class="wrap"><span>Vous aimez FFB-HUB ?</span><a class="btn small" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg><span class="long">Soutenir par un don</span><span class="short">Faire un don</span></a></div></div>
+<div class="stripe amber plain" id="top"><div class="wrap">
+  <header class="top"><a class="brand" href="index.html" aria-label="FFB-HUB, page d’accueil"><img src="../assets/logo.png" alt="" width="44" height="44"></a>
+    <nav aria-label="Menu principal"><a href="index.html#why">Pourquoi FFB-HUB</a><a href="index.html#adjust">Régler en roulant</a><a href="index.html#setup">Démarrage rapide</a><a href="guides.html" aria-current="true">Guides</a><a href="index.html#videos">Vidéos</a><a class="mail" href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Nous écrire</a></nav><a class="btn small give" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg>Faire un don</a><a class="ico" href="https://discord.gg/nSp5QFH2dX" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><details class="lang"><summary aria-label="Langue : français"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M2.4 10h15.200M10 2.400c5 4.600 5 10.600 0 15.200c-5-4.600-5-10.600 0-15.200"/></svg>FR</summary><div><a href="../tuning.html" lang="en" hreflang="en">English</a><a href="tuning.html" lang="fr" aria-current="true">Français</a></div></details><button class="ico theme" type="button" aria-label="Thème sombre"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 2.4a7.6 7.6 0 0 1 0 15.2z" fill="currentColor" stroke="none"/></svg></button></header>
+</div></div>
+<main><div class="guides read">
+<p class="up"><a href="guides.html">Guides</a></p>
+<h1>Guide de réglage : trouver les sensations qui vous plaisent</h1>
+<div class="intro"><blockquote>
+<p>Mise à jour : décembre 2026 (FFB-HUB 0.8.401). Ce guide concerne surtout Le Mans Ultimate (LMU). Pour RaceRoom, les étapes sont les mêmes, mais ses profils intégrés sont encore en cours d’amélioration ; voir <a href="#raceroom">RaceRoom</a>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Votre sécurité :</strong> un volant à retour de force peut bouger brusquement et vous blesser. Lisez d’abord <a href="setup.html#your-safety">Votre sécurité</a>. Ce guide décrit des options et leurs inconvénients ; ce que vous essayez relève de votre décision.</p>
+</blockquote>
+<p><strong>Utilisez ce guide pour trouver les sensations qui vous plaisent :</strong> quel profil essayer, et quoi changer en premier. Pour chercher un réglage précis, utilisez le <a href="effects.html">guide de tous les effets</a>.</p>
+<p><strong>En bref :</strong> préparez le jeu comme indiqué ci-dessous, essayez d’abord les profils intégrés, ajustez quelques curseurs dans la vue Easy, et seulement ensuite affinez les effets un par un à l’aide du <a href="troubleshooting.html">guide de dépannage</a> et du <a href="effects.html">guide de tous les effets</a>. Inutile de créer un profil à partir de zéro : cela prend de longues heures et donne rarement mieux qu’un profil intégré avec quelques changements.</p></div>
+<details class="toc small"><summary>Sur cette page</summary><ul><li><a href="#step-1-set-up-the-game-and-the-wheel-once">Étape 1 : préparer une fois le jeu et le volant</a></li><li><a href="#step-2-try-the-built-in-profiles">Étape 2 : essayer les profils intégrés</a></li><li><a href="#step-3-adjust-a-few-sliders-in-the-easy-view">Étape 3 : ajuster quelques curseurs dans la vue Easy</a></li><li><a href="#step-4-fine-tune-remaining-issues-with-the-two-guides">Étape 4 : régler le reste avec les deux guides</a></li><li><a href="#optional-building-a-profile-layer-by-layer">Facultatif : construire un profil couche par couche</a></li><li><a href="#raceroom">RaceRoom</a></li></ul></details>
+<div class="cols"><nav class="toc" aria-label="Sur cette page"><ul><li><a href="#step-1-set-up-the-game-and-the-wheel-once">Étape 1 : préparer une fois le jeu et le volant</a></li><li><a href="#step-2-try-the-built-in-profiles">Étape 2 : essayer les profils intégrés</a></li><li><a href="#step-3-adjust-a-few-sliders-in-the-easy-view">Étape 3 : ajuster quelques curseurs dans la vue Easy</a></li><li><a href="#step-4-fine-tune-remaining-issues-with-the-two-guides">Étape 4 : régler le reste avec les deux guides</a></li><li><a href="#optional-building-a-profile-layer-by-layer">Facultatif : construire un profil couche par couche</a></li><li><a href="#raceroom">RaceRoom</a></li></ul></nav>
+<div class="doc">
+<section>
+<h2 id="step-1-set-up-the-game-and-the-wheel-once">Étape 1 : préparer une fois le jeu et le volant</h2>
+<p><strong>LMU :</strong></p>
+<ul>
+<li>Avec la source par défaut <strong>Shaft Torque</strong>, <strong>les réglages FFB de LMU ne changent pas ce que vous ressentez</strong> : gardez donc ceux que vous utilisez sans l’application. Inutile de désactiver le retour de force de LMU ou de mettre son Strength à 0 % ; d’anciens guides et vidéos le disaient, mais ce n’est plus valable.</li>
+<li>Facultatif : si votre version de LMU propose <strong>Use Constant Steering Force Effect</strong>, le désactiver peut éviter un petit à-coup quand vous quittez la voiture ou y montez.</li>
+<li><strong>Si vous avez un volant Logitech</strong> et ne sentez aucune force de FFB-HUB, ou une deuxième force, désactivez <strong>Use vendor specific Force Feedback</strong> et <strong>TRUEFORCE</strong> dans LMU, puis <strong>redémarrez LMU</strong>.</li>
+<li>Activez la <strong>télémétrie 400 Hz</strong> pour une force plus nette (voir le <a href="setup.html#installation--configuration">guide d’installation</a>), et lancez le jeu en mode <strong>Borderless</strong> (sans bordures) ou en VR.</li>
+</ul>
+<p>Le <a href="troubleshooting.html#which-in-game-ffb-settings-should-i-use-in-lmu">guide de dépannage</a> explique ce que chaque réglage de LMU change avec FFB-HUB.</p>
+<p><strong>RaceRoom :</strong> gardez vos réglages de retour de force habituels. Avec <strong>Steer Torque Source</strong> de l’application sur <strong>Steering Rack</strong> (recommandé), ils ne changent pas ce que vous ressentez. Si deux forces semblent se combattre, <a href="troubleshooting.html#the-wheel-feels-like-two-forces-are-fighting">désactivez le retour de force de RaceRoom</a>.</p>
+<h3 id="your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others">Le logiciel de votre volant (Pit House, Fanatec, Simucube, Simagic, G HUB et autres)</h3>
+<p>Tout ce que l’application envoie passe par le logiciel de votre volant avant que vous le sentiez. Ses réglages changent les sensations que donnent les profils de l’application : ils méritent donc quelques minutes. Vous n’êtes pas obligé de les changer ; ce sont des suggestions.</p>
+<ul>
+<li><strong>Choisissez où vous réglez la force ; le choix vous appartient.</strong> La force du logiciel du volant et le <strong>Master Gain</strong> de l’application se multiplient : si les deux sont bas (par exemple 35 % et 47 %), la force est réduite deux fois. Ce qu’il faut peser :
+<ul>
+<li><strong>Logiciel du volant haut, application plus bas :</strong> la force du logiciel du volant est souvent réglée haut, à 100 % ou presque, pour garder toute la plage et les détails fins du volant et laisser de la marge avant que les forces les plus élevées plafonnent. <strong>Master Gain</strong> est alors votre réglage de tous les jours. L’inconvénient : la force maximale que le volant peut produire est alors son couple total, ce qui, sur un volant direct drive puissant, peut donner un choc soudain et très fort dans un accident, sur un gros vibreur ou en cas de problème.</li>
+<li><strong>Logiciel du volant plus bas :</strong> une force plus basse (ou une limite de couple plus basse, si le logiciel de votre volant en a une) réduit la force maximale que le volant peut produire, quoi qu’envoient l’application ou le jeu. Beaucoup de propriétaires de volants puissants font ce choix pour la sécurité. L’inconvénient : il vous faudra peut-être un <strong>Master Gain</strong> plus élevé, et sur certains volants les vibrations les plus fines s’affaiblissent.</li>
+<li>Quel que soit votre choix, commencez bas, augmentez la force étape par étape, et gardez les mains et les pouces là où un à-coup soudain ne peut pas les blesser. Suivez avant tout les consignes de sécurité du fabricant de votre volant.</li>
+</ul>
+</li>
+<li><strong>Au début, laissez le logiciel du volant modifier la force le moins possible.</strong> Ses réglages de lissage, d’amortissement, de friction et d’inertie, ainsi que l’égaliseur s’il y en a un, agissent sur tout ce que l’application envoie : plus il y en a, plus les informations de l’application sont molles et lentes. Les profils intégrés sont faits pour un logiciel de volant proche du neutre. Pour avoir le plus de détails, essayez l’amortissement, la friction et l’inertie à 0 ou très bas. L’inconvénient : le volant peut bouger plus vite et osciller plus facilement ; baissez donc la force avant d’essayer, et <a href="troubleshooting.html#should-i-turn-off-my-wheelbase-softwares-effects">avancez par petites étapes</a>. Si vous aimez avoir un peu de poids ou d’amortissement venant du logiciel du volant, gardez-le, et attendez-vous à régler un peu plus fort les vibrations et les effets Kick de l’application.</li>
+<li><strong>Désactivez les vibrations en double.</strong> Beaucoup de logiciels de volant ajoutent leurs propres vibrations d’ABS, de changement de rapport ou de moteur. Si vous activez le même effet dans l’application, désactivez celui du logiciel du volant, pour sentir une seule information claire au lieu de deux.</li>
+<li><strong>Gardez la rotation du volant</strong> (angle de rotation) que vous utilisez dans le jeu.</li>
+</ul>
+<p><strong>MOZA Pit House :</strong></p>
+<ul>
+<li><strong>Game Force Feedback Intensity</strong> est la force du logiciel du volant, et la limite de couple de Pit House plafonne la force maximale (voir le premier point).</li>
+<li><strong>FFB Effect Equalizer :</strong> baisser ses curseurs hauts réduit les vibrations fines : texture de la route, vibration de glisse, vibreurs et autres vibrations de l’application. Commencez avec un égaliseur plat (tout à 100 %) et réglez ces vibrations avec les curseurs de l’application. Si votre cockpit tremble ou bourdonne, gardez bas le curseur le plus haut en fréquence, ou les deux plus hauts : vous ne perdez qu’un peu des détails les plus fins.</li>
+<li><strong>Natural Inertia</strong>, <strong>Natural Damping</strong> et <strong>Natural Friction</strong> ajoutent du poids et ralentissent le volant. Commencez bas ; un Natural Inertia élevé émousse le tout début d’une glisse. En garder un peu est une affaire de goût : après avoir baissé la force, comparez avec 0 (ou la valeur la plus basse) dans les mêmes virages, et vérifiez si vous perdez des détails et si le volant reste facile à contrôler.</li>
+<li>Les vibrations d’<strong>ABS</strong> et de <strong>changement de rapport</strong> de Pit House : ne gardez qu’une seule source pour chacune (voir ci-dessus).</li>
+</ul>
+<p><strong>Fanatec, Simucube, Simagic, Logitech G HUB, Thrustmaster et autres :</strong> les mêmes idées s’appliquent. Cherchez la force générale, les réglages de lissage, d’amortissement, de friction ou d’inertie, et les effets de vibration propres au logiciel.</p>
+<p>Si les effets de l’application sont faibles ou si vous avez dû beaucoup les augmenter, vérifiez d’abord ces réglages : voir <a href="troubleshooting.html#the-cues-feel-faint-or-i-had-to-raise-many-effects-a-lot">la réponse dans le guide de dépannage</a>.</p>
+<p><strong>Dans FFB-HUB :</strong></p>
+<ul>
+<li>Sélectionnez votre volant dans <strong>FFB Device</strong>.</li>
+<li>Mettez <strong>Wheelbase Max Torque</strong> au maximum que votre volant donne vraiment, avec la force réglée dans son propre logiciel. Ne l’utilisez jamais pour régler la force.</li>
+</ul>
+</section>
+<section>
+<h2 id="step-2-try-the-built-in-profiles">Étape 2 : essayer les profils intégrés</h2>
+<p>Au moins un profil intégré devrait déjà vous convenir. Faites quelques tours avec chaque candidat, avec une voiture et sur un circuit que vous connaissez bien, et gardez le meilleur.</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Si vous voulez…</th>
+<th>Essayez</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un bon point de départ polyvalent (par défaut)</td>
+<td data-col="Essayez"><strong>e-Sports (smooth)</strong></td>
+</tr>
+<tr>
+<td>Le même, mais plus léger en virage, avec une vibration de blocage plus forte et un <strong>Power Kick</strong> plus ferme</td>
+<td data-col="Essayez"><strong>e-Sports (smooth) v2 (Preview)</strong></td>
+</tr>
+<tr>
+<td>Les sensations les plus vives et les plus brutes, tous les détails de la route</td>
+<td data-col="Essayez"><strong>e-Sports</strong></td>
+</tr>
+<tr>
+<td>Des informations claires sur une base calme</td>
+<td data-col="Essayez"><strong>Clear Cues All-Round</strong></td>
+</tr>
+<tr>
+<td>Des informations en virage, sans rien d’ajouté par-dessus</td>
+<td data-col="Essayez"><strong>Pure Cornering</strong></td>
+</tr>
+<tr>
+<td>Toutes les informations à un niveau modéré</td>
+<td data-col="Essayez"><strong>Balanced Feel</strong></td>
+</tr>
+<tr>
+<td>Des informations claires sur le freinage et le blocage des roues</td>
+<td data-col="Essayez"><strong>Clean Steering + Lock-Up</strong></td>
+</tr>
+<tr>
+<td>Surtout la direction de la voiture elle-même</td>
+<td data-col="Essayez"><strong>Clean Steering</strong>, <strong>Minimalist Steering</strong> ou <strong>Game Force Base</strong></td>
+</tr>
+<tr>
+<td>Aussi le moteur et les changements de rapport</td>
+<td data-col="Essayez"><strong>Immersive</strong></td>
+</tr>
+<tr>
+<td>Un Thrustmaster T300 ou un volant semblable à courroie ou à engrenages</td>
+<td data-col="Essayez"><strong>T300 Default</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Le <a href="setup.html#choosing-a-profile-for-lmu">guide d’installation</a> décrit chaque profil intégré plus en détail.</p>
+<p><strong>Réglez la force pour votre volant avec Master Gain.</strong> Les profils intégrés utilisent la même part du couple de votre volant, quel que soit le volant :</p>
+<ul>
+<li><strong>Volants puissants (environ 20–25 Nm) :</strong> baissez Master Gain d’environ 30 % (par exemple 40 % → 28 %).</li>
+<li><strong>Volants peu puissants (environ 5 Nm) :</strong> augmentez Master Gain jusqu’à environ 80–100 %, et augmentez <strong>Minimum Vibration Strength</strong> si les vibrations sont faibles.</li>
+<li><strong>Une voiture est différente :</strong> utilisez <strong>Car Steering Strength</strong> pour cette voiture.</li>
+</ul>
+</section>
+<section>
+<h2 id="step-3-adjust-a-few-sliders-in-the-easy-view">Étape 3 : ajuster quelques curseurs dans la vue Easy</h2>
+<p>La vue <strong>Easy</strong> (en haut de la fenêtre) s’ouvre d’elle-même avec un profil intégré. Quelques curseurs règlent chacun pour vous plusieurs paramètres liés, en gardant l’équilibre du profil. Un panneau replié s’ouvre d’un clic sur son nom. La plupart des pilotes n’ont besoin que de ceux-ci :</p>
+<ol>
+<li><strong>Master Gain :</strong> la force générale.</li>
+<li><strong>Steering Smoothness :</strong> vers la droite si la route est granuleuse ou les vibreurs durs ; vers la gauche pour tous les détails.</li>
+<li><strong>Cornering Cues :</strong> plus ou moins de poids en virage.</li>
+<li><strong>Rear Step-out Cue</strong> et <strong>Kick Strength :</strong> à quel moment et avec quelle force le volant vous indique que l’arrière décroche. Baissez-les si le volant tremble tout seul dans les lignes droites rapides.</li>
+<li><strong>Brake Feel</strong> et <strong>Lockup Strength :</strong> le poids et la vibration au freinage.</li>
+</ol>
+<p>Changez un curseur à la fois et reprenez chaque fois les mêmes virages. Pour garder vos changements, enregistrez le profil sous un nouveau nom (les profils intégrés restent tels quels).</p>
+</section>
+<section>
+<h2 id="step-4-fine-tune-remaining-issues-with-the-two-guides">Étape 4 : régler le reste avec les deux guides</h2>
+<p>Si quelque chose ne va toujours pas, ou si vous voulez améliorer un point précis :</p>
+<ul>
+<li>Cherchez ce que vous ressentez dans le <a href="troubleshooting.html">guide de dépannage</a>. Chaque réponse indique quel réglage essayer en premier, et quoi faire ensuite.</li>
+<li>Cherchez n’importe quel réglage dans le <a href="effects.html">guide de tous les effets</a> : ce qu’il fait, dans quel sens le bouger, et à quoi faire attention.</li>
+<li><strong>Astuce :</strong> donnez à un chatbot les liens de ces deux pages, décrivez ce que vous ressentez (volant, voiture, circuit, profil), et demandez-lui quels réglages changer, en répondant uniquement d’après ces deux pages.</li>
+</ul>
+<p>Bonnes habitudes :</p>
+<ul>
+<li><strong>Gardez d’abord une copie</strong> (Duplicate), pour pouvoir toujours revenir en arrière.</li>
+<li><strong>Changez un seul réglage à la fois</strong>, par petites étapes, et remettez l’ancienne valeur si cela n’aide pas.</li>
+<li><strong>Évitez de pousser un seul effet très haut :</strong> il a tendance à masquer les autres.</li>
+<li><strong>Regardez le Force Meter</strong> (onglet General) : si la force atteint souvent la limite de votre volant, baissez Master Gain avant d’augmenter un effet.</li>
+</ul>
+</section>
+<section>
+<h2 id="optional-building-a-profile-layer-by-layer">Facultatif : construire un profil couche par couche</h2>
+<p>Si vous aimez régler et voulez comprendre chaque effet séparément, vous pouvez construire un profil par couches, en testant chaque couche seule. <strong>Cela prend beaucoup de temps et n’est pas nécessaire pour avoir de bonnes sensations.</strong> Partez de <strong>Game Force Base</strong> (uniquement la force du jeu) ou d’un profil intégré, et suivez cet ordre :</p>
+<ol>
+<li><strong>Force :</strong> Master Gain, pour que les virages les plus exigeants ne butent jamais contre un « mur ».</li>
+<li><strong>L’avant :</strong> Steering Shaft Gain pour le poids en ligne droite et dans les courbes douces ; <strong>Understeer Effect</strong> si vous voulez que la direction s’allège à la limite de l’avant.</li>
+<li><strong>Le poids en virage :</strong> <strong>Cornering Weight</strong>, <strong>Cornering Feel</strong> et <strong>Direction Change Weight</strong>. De petites valeurs suffisent en général ; trop, et le volant tremble tout seul dans les lignes droites rapides.</li>
+<li><strong>L’arrière :</strong> <strong>SoP Self-Aligning Torque</strong> pour la force vers le contre-braquage, puis <strong>Rotation Kick</strong>, <strong>Braking Kick</strong> et <strong>Power Kick</strong> pour les premiers avertissements. Gardez ces effets Kick brefs et nets.</li>
+<li><strong>Freinage :</strong> <strong>Brake Feel</strong>, puis <strong>Lockup Vibration</strong>.</li>
+<li><strong>Textures :</strong> <strong>Road Details</strong>, <strong>Slide Rumble</strong>, <strong>Spin Vibration</strong>, et le moteur et les changements de rapport si vous les aimez.</li>
+<li><strong>Finitions :</strong> les vibreurs (<strong>Kerb Softening</strong>, <strong>Steering Force Response</strong>), le grain (<strong>Grain Smoothing</strong>), et la stabilité (<strong>Shake Guard</strong>) seulement si le volant tremble tout seul.</li>
+</ol>
+<p>Le <a href="https://github.com/coasting-nc/LMUFFB/blob/main/docs/user_guides/step_by_step_tuning_guide.md">guide de réglage étape par étape</a> et la <a href="https://www.youtube.com/watch?v=qAvCqoPBkys">vidéo de Dalking</a> (en anglais) montrent cette méthode en détail.</p>
+<h3 id="how-the-slide-cues-work-together">Comment les informations de glisse agissent ensemble</h3>
+<p><strong>Rotation Kick</strong>, <strong>SoP Self-Aligning Torque</strong> et <strong>Cornering Feel Boost (Slide)</strong> vous renseignent sur une glisse l’un après l’autre :</p>
+<ol>
+<li><strong>Rotation Kick :</strong> « l’arrière commence à partir », une brève impulsion qui vient en premier.</li>
+<li><strong>SoP Self-Aligning Torque :</strong> « tournez le volant dans ce sens pour le rattraper », une force qui suit rapidement.</li>
+<li><strong>Cornering Feel Boost (Slide) :</strong> « la voiture a beaucoup d’élan », un poids qui monte un peu plus lentement.</li>
+</ol>
+<p>Trop de Boost rend le volant lourd comme une brique et masque la force vers le contre-braquage ; trop de cette force rend le volant brusque et peut le faire osciller en sortie de virage rapide.</p>
+</section>
+<section>
+<h2 id="raceroom">RaceRoom</h2>
+<p>RaceRoom a été pris en charge après l’écriture de la plupart de ces guides, et ses profils intégrés sont encore en cours d’amélioration. La même méthode fonctionne : préparez une fois le jeu et le volant, essayez les profils intégrés, puis ajustez quelques curseurs.</p>
+<p><strong>À préparer une fois :</strong> laissez <strong>Steer Torque Source</strong> sur <strong>Steering Rack</strong>, et voir <a href="#your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others">le logiciel de votre volant</a>.</p>
+<p><strong>Choisissez un profil intégré</strong> (RaceRoom a les siens ; les valeurs de LMU ne se transposent pas) :</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Si vous voulez…</th>
+<th>Essayez</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La force de direction de la voiture, avec des avertissements précoces quand l’arrière décroche, et presque rien d’autre (par défaut)</td>
+<td data-col="Essayez"><strong>Pure Steering (DD Default)</strong></td>
+</tr>
+<tr>
+<td>Toutes les informations à un niveau modéré : poids en virage, sous-virage, poids au freinage, creux et légères sensations de la route</td>
+<td data-col="Essayez"><strong>Balanced Feel</strong></td>
+</tr>
+<tr>
+<td>Un poids clair en virage et une information quand la voiture commence à glisser, sans vibrations de la route ; réglé pour se rapprocher du profil LMU e-Sports (smooth)</td>
+<td data-col="Essayez"><strong>e-Sports (smooth) (Preview)</strong></td>
+</tr>
+<tr>
+<td>Un poids clair au freinage, les creux, et des informations discrètes sur le blocage des roues et l’ABS</td>
+<td data-col="Essayez"><strong>Steering + Braking Feedback</strong></td>
+</tr>
+<tr>
+<td>Un volant calme : des pics adoucis, des informations légères, des vibreurs discrets</td>
+<td data-col="Essayez"><strong>Calm</strong></td>
+</tr>
+<tr>
+<td>Tous les effets activés, avec les versions les plus récentes</td>
+<td data-col="Essayez"><strong>Latest Features (Preview)</strong></td>
+</tr>
+<tr>
+<td>Uniquement la force de direction de la voiture, pour ajouter vous-même les effets</td>
+<td data-col="Essayez"><strong>Game Force Base</strong></td>
+</tr>
+<tr>
+<td>Un Thrustmaster T300 ou un volant semblable à courroie ou à engrenages</td>
+<td data-col="Essayez"><strong>T300 Default</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Réglez ensuite dans cet ordre, un changement à la fois, quelques tours à chaque fois, avec une voiture et sur un circuit que vous connaissez :</strong></p>
+<ol>
+<li><strong>Force :</strong> <strong>Master Gain</strong> jusqu’à ce que les virages les plus lourds soient fermes sans plafonner à la limite du volant. Si les pics sont trop durs, augmentez un peu <strong>Peak Force Softening</strong>.</li>
+<li><strong>Grain :</strong> si la direction est granuleuse, augmentez un peu <strong>Steering Smoothing</strong> (la vue Easy affiche le délai ajouté).</li>
+<li><strong>Virages et adhérence :</strong> <strong>Cornering Cues</strong> dans la vue Easy, ou séparément <strong>Cornering Feel</strong> (un poids qui monte en virage) et <strong>Understeer Effect</strong> (la direction s’allège quand l’avant perd de l’adhérence).</li>
+<li><strong>L’arrière :</strong> <strong>Rear Step-out Cue</strong> et <strong>Kick Strength</strong> dans la vue Easy, ou séparément <strong>Slide Onset Kick</strong> et les autres effets Kick.</li>
+<li><strong>Creux et bosses :</strong> <strong>Dip Compression Feel</strong> ajoute un bref choc sourd au fond des creux, comme Reid Park à Bathurst ou l’Eau Rouge.</li>
+<li><strong>Vibrations :</strong> <strong>Slide Rumble</strong>, <strong>Road Details</strong> et <strong>Spin Vibration</strong>. Si une vibration est active la plupart du temps, baissez-la en premier.</li>
+<li><strong>Enregistrez</strong> le profil sous un nouveau nom. RaceRoom n’a pas encore de force par voiture : certaines voitures (par exemple l’Audi GT3) peuvent donc être plus lourdes que d’autres ; un profil par catégorie aide.</li>
+</ol>
+<p>Voir les <a href="troubleshooting.html#raceroom">réponses pour RaceRoom</a> dans le guide de dépannage et les <a href="effects.html#raceroom-only-controls">réglages propres à RaceRoom</a>.</p>
+</section>
+</div></div>
+<p class="note">Cette traduction est nouvelle et peut contenir des erreurs. <a href="contact.html">Aidez-nous à l’améliorer</a>, ou écrivez en français sur <a href="https://discord.gg/nSp5QFH2dX">Discord</a>.</p>
+</div></main>
+<div class="night"><footer><a class="brand" href="index.html"><img src="../assets/logo.png" alt="" width="36" height="36">FFB-HUB <small>anciennement lmuFFB</small></a><a href="guides.html" aria-current="true">Guides</a><a href="https://github.com/coasting-nc/LMUFFB/releases">Nouveautés</a><a class="mail" href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Nous écrire</a><a href="privacy.html#contact">Contact professionnel</a><a href="privacy.html">Confidentialité</a><a class="ico" href="https://discord.gg/nSp5QFH2dX" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><a class="btn give" href="https://ffbhub-shop.fourthwall.com"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h10.5v5a4 4 0 0 1-4 4h-2.500a4 4 0 0 1-4-4zM14 8.500h1.200a2.200 2.200 0 0 1 0 4.400H14M6.500 2.500v2M10.500 2.500v2"/></svg>Soutenir par un don</a><small class="copy">© 2026 Erwin Moss</small></footer></div>
+<script src="../assets/site.js?v=ae00ed62"></script>
+</body>
+</html>
