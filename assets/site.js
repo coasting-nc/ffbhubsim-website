@@ -3,9 +3,22 @@
   const root = document.documentElement;
   const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
 
+  // Words that the script writes itself, for the French pages
+  const french = { 'Switch to light': 'Passer au thème clair', 'Switch to dark': 'Passer au thème sombre', 'Lighter': 'Plus léger', 'In between': 'Entre les deux', 'Heavier': 'Plus lourd',
+    'Copied': 'Copié', 'Not copied': 'Non copié', 'Ask': 'Demander', 'Copy question and open': 'Copier la question et ouvrir', 'Copy question': 'Copier la question',
+    '(at)': '(arobase)', '(dot)': '(point)', 'Copy address': 'Copier l’adresse', 'Write an email': 'Écrire un e-mail', 'Copy failed': 'Échec de la copie' };
+  const T = s => root.lang === 'fr' && french[s] || s;
+
+  // The language list closes with a click elsewhere or with Escape
+  const lang = $('.lang');
+  if (lang) {
+    addEventListener('click', e => { if (!lang.contains(e.target)) lang.open = false; });
+    lang.addEventListener('keydown', e => { if (e.key === 'Escape') { lang.open = false; $('summary', lang).focus(); } });
+  }
+
   // Theme: light, unless the visitor chose dark before. Stored only after a choice.
   const themes = $$('.theme');
-  const showTheme = () => { const dark = root.hasAttribute('data-dark'); themes.forEach(b => { b.setAttribute('aria-pressed', dark); b.title = dark ? 'Switch to light' : 'Switch to dark'; }); };
+  const showTheme = () => { const dark = root.hasAttribute('data-dark'); themes.forEach(b => { b.setAttribute('aria-pressed', dark); b.title = T(dark ? 'Switch to light' : 'Switch to dark'); }); };
   themes.forEach(b => b.addEventListener('click', () => {
     const dark = root.toggleAttribute('data-dark'); showTheme();
     try { localStorage.setItem('ffbhub-theme', dark ? 'dark' : 'light'); } catch {}
@@ -40,7 +53,7 @@
   $$('[data-gain]').forEach(box => {
     const input = $('input', box), arc = $('.arc', box);
     $('.rim', box).style.transform = 'rotate(-24deg)';
-    const go = () => { const v = +input.value; ring(arc, .1 + v * .009, 'var(--gauge)'); input.setAttribute('aria-valuetext', v < 34 ? 'Lighter' : v < 67 ? 'In between' : 'Heavier'); };
+    const go = () => { const v = +input.value; ring(arc, .1 + v * .009, 'var(--gauge)'); input.setAttribute('aria-valuetext', T(v < 34 ? 'Lighter' : v < 67 ? 'In between' : 'Heavier')); };
     input.addEventListener('input', go); go();
   });
 
@@ -97,7 +110,7 @@
   $$('[data-copy]').forEach(b => {
     const words = b.lastElementChild, before = words.textContent; let timer = 0;
     const say = t => { words.textContent = t; clearTimeout(timer); timer = setTimeout(() => { words.textContent = before; }, 2000); };
-    b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.copy).then(() => say('Copied'), () => say('Not copied')));
+    b.addEventListener('click', () => navigator.clipboard.writeText(b.dataset.copy).then(() => say(T('Copied')), () => say(T('Not copied'))));
   });
 
   // Guides: ask a chatbot. The link holds the question; where a link cannot carry it, the question is copied
@@ -106,7 +119,7 @@
     const pick = $('select', ask), go = $('a', ask), question = new URL(go.href).searchParams.get('q');
     const copies = () => !pick.value.endsWith('q=');
     const show = () => {
-      go.textContent = !copies() ? 'Ask' : pick.value ? 'Copy question and open' : 'Copy question';
+      go.textContent = T(!copies() ? 'Ask' : pick.value ? 'Copy question and open' : 'Copy question');
       go.href = copies() ? pick.value || '#' : pick.value + encodeURIComponent(question);
     };
     const copy = () => {
@@ -118,7 +131,7 @@
     go.addEventListener('click', e => {
       if (!copies()) return;
       const done = copy(); if (!pick.value || !done) e.preventDefault();
-      go.textContent = done ? 'Copied' : 'Not copied'; setTimeout(show, 2000);
+      go.textContent = T(done ? 'Copied' : 'Not copied'); setTimeout(show, 2000);
     });
   }
 
@@ -168,9 +181,9 @@
     const clear = s => [...s].reverse().map(c => c === ' ' ? c : String.fromCharCode((c.charCodeAt(0) - 97 + 19) % 26 + 97)).join('');
     const [who, site, end] = clear(b.dataset.reach).split(' '), real = () => who + String.fromCharCode(64) + site + '.' + end;
     const box = document.createElement('div'), say = document.createElement('span'), copy = b.cloneNode(false), mail = b.cloneNode(false);
-    box.className = 'reach'; say.className = 'addr'; say.tabIndex = -1; say.textContent = `${who} (at) ${site} (dot) ${end}`;
-    copy.removeAttribute('data-reach'); mail.removeAttribute('data-reach'); copy.textContent = 'Copy address'; mail.textContent = 'Write an email';
-    copy.addEventListener('click', () => navigator.clipboard.writeText(real()).then(() => { copy.textContent = 'Copied'; }, () => { copy.textContent = 'Copy failed'; }));
+    box.className = 'reach'; say.className = 'addr'; say.tabIndex = -1; say.textContent = `${who} ${T('(at)')} ${site} ${T('(dot)')} ${end}`;
+    copy.removeAttribute('data-reach'); mail.removeAttribute('data-reach'); copy.textContent = T('Copy address'); mail.textContent = T('Write an email');
+    copy.addEventListener('click', () => navigator.clipboard.writeText(real()).then(() => { copy.textContent = T('Copied'); }, () => { copy.textContent = T('Copy failed'); }));
     mail.addEventListener('click', () => { location.href = 'mail' + 'to:' + real(); });
     box.append(say, copy, mail); b.replaceWith(box); say.focus();
   }));
@@ -190,8 +203,10 @@
     form.addEventListener('change', show); show(); form.hidden = false;
     form.addEventListener('submit', async e => {
       e.preventDefault(); if (form.ariaBusy === 'true') return;
-      const about = says().nextElementSibling.textContent, data = { access_key: form.dataset.form, from_name: 'FFB-HUB website', About: about };
+      // The subject and the names of the fields stay English in every language
+      const about = { advice: 'Improve my FFB', problem: 'Something doesn’t work', thanks: 'I like it', other: 'Something else' }[says().value], data = { access_key: form.dataset.form, from_name: 'FFB-HUB website', About: about };
       for (const [k, v] of new FormData(form)) if (k !== 'kind' && v.trim()) data[k] = v.trim();
+      if (root.lang !== 'en') data['Language of the page'] = root.lang;
       const words = (data.message || '').replace(/\s+/g, ' '), mark = Math.random().toString(36).slice(2, 6).toUpperCase();
       data.subject = `[Website Form] ${about}: ${words.length > 50 ? words.slice(0, 50) + '…' : words} (${mark})`;
       form.ariaBusy = 'true'; fail.hidden = true; let sent = false;
