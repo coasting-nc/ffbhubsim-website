@@ -221,7 +221,7 @@
   part(() => {
     const form = $('[data-form]');
     if (form) {
-      const done = $('.done'), fail = $('.fail', form), start = Date.now(), says = () => $('[name=kind]:checked', form);
+      const done = $('.done'), fail = $('.unsent', form), read = $('.read input', form), miss = $('.miss', form), start = Date.now(), says = () => $('[name=kind]:checked', form);
       const show = () => {
         const kind = says().value;
         $$('[data-for]', form).forEach(e => { e.hidden = !e.dataset.for.split(' ').includes(kind); });
@@ -231,6 +231,9 @@
       const asked = new URLSearchParams(location.search).get('about');
       $$('[name=kind]', form).forEach(e => { if (e.value === asked) e.checked = true; });
       form.addEventListener('change', show); show(); form.hidden = false;
+      // A forgotten tick: said on the page in its own language, not by the browser in the browser's language
+      read.addEventListener('invalid', e => { e.preventDefault(); miss.hidden = false; if ($('textarea:invalid, input:invalid', form) === read) read.focus(); });
+      read.addEventListener('change', () => { if (read.checked) miss.hidden = true; });
       form.addEventListener('submit', async e => {
         e.preventDefault(); if (form.ariaBusy === 'true') return;
         // The subject and the names of the fields stay English in every language

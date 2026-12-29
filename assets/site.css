@@ -331,6 +331,7 @@ footer .brand small{font-size:.85rem;font-weight:400;color:var(--soft);margin-le
 .write .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .write .check{display:flex;gap:10px;align-items:flex-start}
 .write .check input{flex:none;width:20px;height:20px;margin:2px 0 0;padding:0}
+.write .read{margin:0 0 14px}
 .write details{margin-top:10px}
 .write summary{cursor:pointer;color:var(--soft);text-decoration:underline;padding:4px 0}
 .write ol{margin:8px 0 0;padding-left:26px;list-style:decimal}
