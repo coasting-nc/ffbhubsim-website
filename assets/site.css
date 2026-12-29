@@ -1,5 +1,7 @@
 /* FFB-HUB website. Font: Archivo, SIL Open Font License (Archivo-OFL.txt). */
 @font-face{font-family:Archivo;src:url(Archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* Accented letters: loaded only by pages that use them */
+@font-face{font-family:Archivo;src:url(Archivo-accents.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+A1-A8,U+AA-B6,U+B8-BC,U+BE-D6,U+D8-17F,U+218-21B,U+201A,U+201E}
 :root{--page:#f4f6fa;--panel:#fff;--ink:#0d1320;--soft:#475268;--line:#d3dae6;--field:#1c3fe0;--blue:#1d43dd;--amber:#ffa51f;--focus:#0d1320;color-scheme:light}
 :root[data-dark]{--page:#0b0f18;--panel:#121826;--ink:#f1f4fb;--soft:#a5b0c6;--line:#273146;--field:#1a37bd;--blue:#9db4ff;--focus:#fff;color-scheme:dark}
 *{box-sizing:border-box}
@@ -419,6 +421,12 @@ details.toc{display:none}
 .lang a[aria-current]{background:#ffa51f}
 @media(max-width:700px){.lang summary{font-size:0;gap:0;padding:0 11px}}
 .note{width:min(1080px,100% - 36px);margin:clamp(40px,5vw,70px) auto 0;color:var(--soft)}
+.write .note,.priv .note,.guides .note{width:auto;font-size:1rem}
+/* French needs more room than English: smaller gaps, and the menu folds away earlier */
+html:not([lang=en]) .top nav{gap:clamp(14px,calc(2vw - 8px),22px);margin-left:20px}
+@media(max-width:1240px){html:not([lang=en]) .top nav{display:none}html:not([lang=en]) .top .brand{margin-right:auto}}
+@media(max-width:380px){.top .give{padding:0 10px;margin-right:0}.lang summary{padding:0 9px}}
+@media(max-width:340px){.band .wrap>span{display:none}}
 .guides .safe{margin-top:clamp(40px,5vw,70px);max-width:46em}
 .safe p,.safe ul{margin-top:14px}
 .safe ul{padding-left:22px;list-style:disc}
